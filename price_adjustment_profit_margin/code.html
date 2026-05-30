@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Price Intelligence | Paw World</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fa; /* Cloud White / Surface */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-5 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-12.5 7c-1.4 0-2.5 1.1-2.5 2.5S11.1 19 12.5 19s2.5-1.1 2.5-2.5-1.1-2.5-2.5-2.5zm15 0c-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5 2.5-1.1 2.5-2.5-1.1-2.5-2.5-2.5zM20 20c-3.3 0-6 2.7-6 6 0 1.1.9 2 2 2s2-.9 2-2c0-1.1.9-2 2-2s2 .9 2 2c0 1.1.9 2 2 2s2-.9 2-2c0-3.3-2.7-6-6-6z' fill='%235d4037' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#efdfdf",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#2c160e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#221a1a",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary": "#ffffff",
+                        "outline": "#827470",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#675c5c",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "tertiary": "#1c3433",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#5d4037",
+                        "on-surface-variant": "#504441",
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "primary": "#442a22",
+                        "tertiary-fixed": "#cde8e5",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-container": "#a0bab7",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#efdfdf",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#77574d",
+                        "inverse-primary": "#e7bdb1",
+                        "on-secondary-container": "#6d6262",
+                        "surface-variant": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "outline-variant": "#d4c3be",
+                        "on-primary-container": "#d4ada1",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "on-background": "#191c1d",
+                        "primary-fixed": "#ffdbd0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface paw-pattern min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full bg-surface dark:bg-background shadow-[0px_4px_20px_rgba(93,64,55,0.06)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="pets">pets</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-sm text-primary">Paw World</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48 placeholder:text-outline" placeholder="Search SKUs..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200" data-icon="notifications">notifications</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Price Intelligence</h2>
+<p class="text-on-surface-variant font-body-md">Real-time profit tracking and SKU optimization.</p>
+</div>
+<div class="md:hidden w-full">
+<div class="flex items-center bg-surface-container-low px-4 py-3 rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full" placeholder="Search SKUs..." type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Profit Margin Overview Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<!-- Summary Card 1: Average Margin -->
+<div class="bg-surface-container-lowest p-md rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-surface-container transition-transform hover:scale-[1.02] duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="analytics">analytics</span>
+</div>
+<span class="text-tertiary font-label-md bg-tertiary-fixed rounded-full px-2 py-0.5">+2.4%</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md mb-1">Avg. Profit Margin</h3>
+<p class="font-display-lg text-primary text-[32px]">34.8%</p>
+</div>
+<!-- Summary Card 2: Total Profit Trend -->
+<div class="bg-surface-container-lowest p-md rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-surface-container transition-transform hover:scale-[1.02] duration-300 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant font-label-md mb-1">Monthly Profit</h3>
+<p class="font-display-lg text-primary text-[32px]">$12,450</p>
+</div>
+<div class="absolute bottom-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<img alt="" class="w-full h-full object-cover" data-alt="A clean, minimalist vector line chart representing business growth and profit trends. The chart features a soft brown stroke and a subtle transparent fill, set against a pristine cloud white background to maintain a professional, corporate light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEeBYSiKJOsaoQ6UbtxiMMlgri-iYYGDZ23wHe1SWHlUxEQxJbMawaTN1-0b9aqiYrX-kMDAbeLWcPpcTkeaJDeYkN8xsjrENhfRkTB4XxB_FULO_JO2fXzDNFSCrFOrzTAKYmUs9K6qUgN7RMLvMS7_E7JkE6e3DuOdty-wEeXGv7MsnIbgVulghiVobux9NvTvGLLiKu_OgmwpD2wtGR_y2x5-aWgzP4ruZvEFor8GQHtYtgM0XoBY0IVNQn4rZF72iqhyOnGe8"/>
+</div>
+</div>
+<!-- Summary Card 3: SKU Count -->
+<div class="bg-surface-container-lowest p-md rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-surface-container transition-transform hover:scale-[1.02] duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant font-label-md mb-1">Monitored SKUs</h3>
+<p class="font-display-lg text-primary text-[32px]">1,284</p>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start mb-xl">
+<!-- Pricing Table Section -->
+<section class="lg:col-span-2 space-y-md">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline-sm text-primary">Active Inventory Pricing</h3>
+<button class="text-primary font-label-md flex items-center hover:underline">
+                        View All <span class="material-symbols-outlined text-sm ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] overflow-hidden border border-surface-container">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-md py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Product &amp; SKU</th>
+<th class="px-md py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Current Price</th>
+<th class="px-md py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Cost Price</th>
+<th class="px-md py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Margin</th>
+<th class="px-md py-4 font-label-md text-on-surface-variant text-right uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mr-3">
+<img alt="" class="rounded" data-alt="A high-resolution product studio shot of premium dog food packaging. The branding is elegant with warm brown and dusty rose colors. Soft studio lighting emphasizes the high-quality texture of the bag against a neutral cool-grey background, conveying a high-end pet care product feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHgv2jTeBKX47ORibR7Dxk14ao7MIzujjm9y3s2tV-nQudoCzsUxPvxU84EpYOcGqMJqRPyLG-WuacJ982ECtA_V9EZBlCkJVGkYy6sblQWFKbPVwp6e_Ed3bHhWqNd6u9c4n9Wc0ZcX7U9gna3fdrotauO7kZxTv_ZptvvK5_Tk-NXW5QKwAJTAXBpf9NP3z0i-Kikb8qtUaZlhzsyecOJ-zjpRyP0qr5wRGhB2EIhzX4nzObanLbbdEjpkqZLw4KcE5ht2F8ulw"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Royal Canin Adult 2kg</p>
+<p class="text-caption text-outline">SKU: RC-ADL-02</p>
+</div>
+</div>
+</td>
+<td class="px-md py-5 font-body-md text-on-surface">$45.99</td>
+<td class="px-md py-5 font-body-md text-on-surface">$28.50</td>
+<td class="px-md py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-caption font-bold">38%</span>
+</td>
+<td class="px-md py-5 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md active:scale-95 transition-transform hover:opacity-90">Edit</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mr-3">
+<img alt="" class="rounded" data-alt="A clean, product-focused image of a flea and tick spray bottle for pets. The bottle has a modern label design with brown and soft pink accents. It is shot in bright, natural light with soft shadows, creating an approachable yet clinical pharmacy aesthetic for pet care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKE7NFqiQNh6XZV7qb5vjVLVem57lTPDb6t8d2xteJPsxwny2xExjYFUXjgA6-UKEMZpv5Ty-Hwt-D6TZkF44tbm20D_hS-ckFXHxrVjKnGiaSxnJngDR4pHygmV4RlEXAclJtwDBEfhvNEYynIqlvofh1pLrSlsKeb97y2_L17wPSIuLfF-woe5rxGCCCXVvv11mBYni2QUQDjsN2k6OIlsmVhR25oAGfJa0ROZY35KrrqLj-HKXW1TjwvQp9WrF0UZk-q7Ilrxo"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Ticks &amp; Flea Spray</p>
+<p class="text-caption text-outline">SKU: TF-SPR-250</p>
+</div>
+</div>
+</td>
+<td class="px-md py-5 font-body-md text-on-surface">$18.25</td>
+<td class="px-md py-5 font-body-md text-on-surface">$14.00</td>
+<td class="px-md py-5">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-caption font-bold">23%</span>
+</td>
+<td class="px-md py-5 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md active:scale-95 transition-transform hover:opacity-90">Edit</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mr-3">
+<img alt="" class="rounded" data-alt="A stack of colorful, luxury fabric pet collars. Each collar features high-end metallic hardware. The photo is taken from a top-down perspective on a clean white surface with natural morning sunlight casting soft long shadows, highlighting the craftsmanship and quality of the pet accessories." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADceWbzgm3sWnt3LeCgORdZYnlFPPWOmUBy39BCrueRwZIjmbHcaiHepxme0q7CUYmEaJvdyGTfGEza9ybpqe8b3UulLM25DabA1Z4f85isI5CRukYMPCgHp8cc1egt4N_dI_3FHg3wwzRT7r7Ox-P-idqhCIfHpClJ1rcYdH3dgB6RIe8LElPHfdBSyBW06Z9-5OD4ApJhSTYOB5OB04uz5wTNx8RqCi8ulx3srEXSrDhqADkp0qfCyGf4SNgne6btEoS4aToxT8"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Orthopedic Pet Bed (L)</p>
+<p class="text-caption text-outline">SKU: OR-BED-XL</p>
+</div>
+</div>
+</td>
+<td class="px-md py-5 font-body-md text-on-surface">$89.00</td>
+<td class="px-md py-5 font-body-md text-on-surface">$52.00</td>
+<td class="px-md py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-caption font-bold">41%</span>
+</td>
+<td class="px-md py-5 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md active:scale-95 transition-transform hover:opacity-90">Edit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Smart Suggestions Section -->
+<aside class="space-y-md">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline-sm text-primary">Smart Suggestions</h3>
+</div>
+<div class="space-y-gutter">
+<!-- High Demand Suggestion -->
+<div class="bg-primary text-on-primary p-md rounded-2xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-on-primary-container bg-primary-fixed p-1 rounded-full text-sm" data-icon="trending_up" data-weight="fill">trending_up</span>
+<span class="font-label-md">High Demand Detected</span>
+</div>
+<p class="font-body-md mb-4 leading-snug">Demand for <b>"Salmon Delights Treats"</b> is up 40%. Recommended price increase: <b>+8%</b>.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-on-primary text-primary py-2 rounded-lg font-label-md hover:bg-secondary-fixed transition-colors">Apply Now</button>
+<button class="px-3 bg-primary-container border border-on-primary-container/20 rounded-lg"><span class="material-symbols-outlined text-sm" data-icon="close">close</span></button>
+</div>
+</div>
+<div class="absolute -bottom-4 -right-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="bolt">bolt</span>
+</div>
+</div>
+<!-- Slow Moving Suggestion -->
+<div class="bg-secondary-container border border-outline-variant p-md rounded-2xl">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary p-1 rounded-full text-sm" data-icon="inventory">inventory</span>
+<span class="font-label-md text-on-secondary-container">Inventory Turnover</span>
+</div>
+<p class="font-body-md text-on-secondary-container mb-4"><b>"Winter Pet Jackets"</b> have low turnover. Recommended discount: <b>15%</b> to clear shelf space.</p>
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md hover:opacity-90 transition-opacity">Review Discount</button>
+</div>
+<!-- Market Trend Info -->
+<div class="p-md rounded-2xl border-2 border-dashed border-outline-variant flex flex-col items-center text-center">
+<div class="p-3 bg-surface-container-high rounded-full mb-3">
+<span class="material-symbols-outlined text-outline" data-icon="monitoring">monitoring</span>
+</div>
+<h4 class="font-label-md text-primary mb-1">Market Sync</h4>
+<p class="text-caption text-on-surface-variant">Your prices are currently 4% lower than local competitors. Adjusted margins could yield an extra $1.2k/mo.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-sm bg-surface dark:bg-background shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container rounded-xl px-4 py-1.5">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateY(-2px)';
+                row.style.boxShadow = '0 4px 12px rgba(93, 64, 55, 0.04)';
+                row.style.transition = 'all 0.2s ease';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateY(0)';
+                row.style.boxShadow = 'none';
+            });
+        });
+
+        // Search highlight mock logic
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('tbody tr').forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+    </script>
+</body></html>

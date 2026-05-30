@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jarvis AI - Veterinary Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#944a00",
+                    "outline-variant": "#e0c0b1",
+                    "secondary-container": "#99efe5",
+                    "surface-container-highest": "#d8e3fb",
+                    "surface-bright": "#f9f9ff",
+                    "status-success": "#10B981",
+                    "on-secondary-container": "#006f67",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#ffb690",
+                    "on-primary": "#ffffff",
+                    "status-warning": "#F59E0B",
+                    "tertiary-fixed": "#ffdcc5",
+                    "surface-container": "#e7eeff",
+                    "outline": "#8c7164",
+                    "on-error-container": "#93000a",
+                    "surface-white": "#FFFFFF",
+                    "surface-dim": "#cfdaf2",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-tertiary-container": "#522700",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "inverse-surface": "#263143",
+                    "background-cream": "#F8F9FA",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed-variant": "#783200",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb690",
+                    "surface-tint": "#9d4300",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#584237",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#111c2d",
+                    "secondary": "#006a63",
+                    "primary": "#9d4300",
+                    "primary-container": "#f97316",
+                    "surface-container-high": "#dee8ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdbca",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#582200",
+                    "on-background": "#111c2d",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "on-primary-fixed": "#341100",
+                    "secondary-fixed": "#9cf2e8",
+                    "surface-variant": "#d8e3fb",
+                    "surface": "#f9f9ff",
+                    "dark-surface": "#334155",
+                    "secondary-fixed-dim": "#80d5cb",
+                    "tertiary-container": "#e5812c",
+                    "on-tertiary-fixed": "#301400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "pet-name": ["Quicksand"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "pet-name": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F8F9FA; }
+        .glass-ai {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(157, 67, 0, 0.2);
+        }
+        .ai-shimmer {
+            background: linear-gradient(90deg, rgba(249,115,22,0.1) 0%, rgba(249,115,22,0.2) 50%, rgba(249,115,22,0.1) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased mb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-surface-bright shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<img alt="Rahul ji" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly South Asian man in his 40s, wearing a clean, modern medical scrub. The lighting is bright and warm, reflecting a high-end boutique veterinary clinic atmosphere. The background is softly blurred with hints of a clean, cream-colored clinical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1jZYrIb0ruzhRYk8WbPzC9ziQH58sPw4rrS_1nGVCZ-8TLyuS8sFTej-iqFhzzT_zKBe7Y8dmtcwd7gCuO8jTfEXgG5HrLM2ywPTrf_Af5k3onqpvLpeyqpRserRc7s2rrcNGUN32T8gxb_ftAuj6UMfLY5qosYRfcCw2EXF6Pj0iEOpwyw09jGlRrShlbqKHeci0OL07DyvIJGdgD-lDETxhik35fJhGWCsdEygwfJKxtKNLGPrqpp9BXIEjaSe9eNB9qN4_bik"/>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-primary tracking-tight font-bold">Jarvis</h1>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative active:scale-95 duration-150 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl">notifications</span>
+<span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-bright"></span>
+</div>
+</div>
+</div>
+</header>
+<main class="px-margin-mobile pt-6 space-y-6">
+<!-- Welcome Section -->
+<section class="space-y-1">
+<h2 class="font-headline-lg-mobile text-on-surface">Good Morning, Rahul ji ☀️</h2>
+<p class="font-body-md text-on-surface-variant">बुधवार, 15 मार्च</p>
+</section>
+<!-- AI Insight Card -->
+<section class="glass-ai rounded-xl p-5 relative overflow-hidden shadow-[0_4px_20px_rgba(249,115,22,0.08)]">
+<div class="ai-shimmer absolute inset-0 opacity-30 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-primary">AI Insight</span>
+</div>
+<p class="font-body-md text-on-surface leading-relaxed">
+                    Aaj <span class="font-bold text-primary">3 sales</span> hui hain. Kal se <span class="text-status-success font-bold">15% zyada</span>! 🎉 <br/>
+                    Madan ko Madhu (Golden Retriever) ko dose dene ka remind karadein?
+                </p>
+<div class="mt-4 flex gap-3">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-label-sm hover:opacity-90 active:scale-95 transition-all">Haan, remind karado</button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant px-4 py-2 rounded-lg font-bold text-label-sm active:scale-95 transition-all">Nahi, baad mein</button>
+</div>
+</div>
+</section>
+<!-- KPI Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Today's Sales -->
+<div class="bg-surface-white p-4 rounded-xl shadow-[0_4px_20px_rgba(249,115,22,0.06)] border border-white/50">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Today's Sales</p>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-on-surface">₹12,500</span>
+</div>
+<span class="text-[10px] font-bold text-status-success bg-status-success/10 px-1.5 py-0.5 rounded-full">+12%</span>
+</div>
+<!-- Today's Expenses -->
+<div class="bg-surface-white p-4 rounded-xl shadow-[0_4px_20px_rgba(249,115,22,0.06)] border border-white/50">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Today's Expenses</p>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-on-surface">₹3,200</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded-full">Consistent</span>
+</div>
+<!-- Hostel Occupancy -->
+<div class="bg-surface-white p-4 rounded-xl shadow-[0_4px_20px_rgba(249,115,22,0.06)] border border-white/50 col-span-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Hostel Occupancy</p>
+<div class="flex items-center justify-between">
+<span class="text-headline-md font-headline-md text-on-surface">4/8</span>
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Close-up portrait of a happy Beagle dog with floppy ears, set against a warm, sunny backyard background. The style is bright and professional, part of a premium veterinary service catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnBvBFFJJd31_gY2VFyyMGO_S9peeJ6vHbEUxQ3uG9BCaFYQ_BF0pSko98G7oA_Oha2985-XaGv89MJ5H6TbUxqrHmCwEYLd59f4-3_Ia1zQ6ztc4egPVnqMAfUdrm8skhhRVCmRL7Z0kzLamkDJgbPLCGpFC6pvXpfUOrGK2TDMOqY6qYy-Vmh507Sjhn_1j2qdyakfUStf-Nvx5Uv1IZW8D5TQkGmt30-K_YZppcWJHG4_tnPAHuco8AprJQYe0_bzg0cqKJ6B4"/>
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="A fluffy white Pomeranian dog looking directly at the camera with a cheerful expression. The background is a clean, modern pet salon with warm cream tones and soft amber lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-7leGYf1S77kNaOwUzhm9emvRwDESDOqdEd-_QtFKPkLaGz8c8MIYAgbLUujBTim5evZTI0KN2MISvOGwXZqSimwr7aSnhHGW9f-YQppX8jG2uaKnB2fAgCIR1_bsc61gOtySvtOsNvjKZyDZAFw8fyjVndJs-3d2tJyM-K7rPKm8oAKYw30PbJamhYNu33RZt3-ZfnMKQVXd-FeZ2zu0rc6CK6SiaBAi5aTLgOXY0Zf0q8NztqNDFlOIzteE9axRUHgu5Mi6iXY"/>
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="A majestic Golden Retriever sitting calmly in a bright, high-end veterinary clinic. The room has high ceilings, soft warm lighting, and minimalist wooden furniture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkPKoaQI-ne96KbvU-7KAHYXR5hRLEB7vLcF2bW7vKEcfncD90FHtgH-LyIM51dmECZuC4n-YJvT3nQc1_5-kCVd9qZAJlxM2xmfhEOBQxww2jRxCPjS74CGUmPEBZ7gjKEc5iBcd2xYhr3ZI3KIt_OczQjv1DNkq516AGaAkwTJbRF2qeK6JVXIfZOztZv1veVszYr7bYLLGRRcvUnkCjclVIx-UvrGZFBIC8R9bPfWSAxtVfdPAgpI2qYERRIByLsOZKrLwonMk"/>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-primary-fixed flex items-center justify-center text-[8px] font-bold text-on-primary-container">+1</div>
+</div>
+</div>
+</div>
+<!-- Pending Tasks -->
+<div class="bg-surface-white p-4 rounded-xl shadow-[0_4px_20px_rgba(249,115,22,0.06)] border border-white/50">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Pending Tasks</p>
+<div class="flex items-center justify-between">
+<span class="text-headline-md font-headline-md text-on-surface">7</span>
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="space-y-4 pb-12">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-on-surface">Recent Activity</h3>
+<button class="text-primary font-bold text-label-sm">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Activity Item 1 -->
+<div class="flex items-center gap-4 bg-surface-white p-4 rounded-xl border border-white/50">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface">Drools 3kg</h4>
+<span class="font-bold text-on-surface">₹12,500</span>
+</div>
+<div class="flex justify-between items-center mt-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">payments</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Cash</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">2 mins ago</span>
+</div>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center gap-4 bg-surface-white p-4 rounded-xl border border-white/50">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">hotel_class</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface">Dog Boarding</h4>
+<span class="font-bold text-on-surface">₹3,200</span>
+</div>
+<div class="flex justify-between items-center mt-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">qr_code_2</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">UPI</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">15 mins ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-4 bg-surface-container-lowest shadow-[0_-4px_20px_rgba(249,115,22,0.08)] rounded-t-xl">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<!-- Sales -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-sm font-label-sm mt-0.5">Sales</span>
+</a>
+<!-- Hostel -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">hotel_class</span>
+<span class="text-label-sm font-label-sm mt-0.5">Hostel</span>
+</a>
+<!-- Tasks -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tasks</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-label-sm font-label-sm mt-0.5">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for activity items
+        document.querySelectorAll('.activity-item').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.transform = 'scale(0.98)';
+            });
+            item.addEventListener('touchend', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

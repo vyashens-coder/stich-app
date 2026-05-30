@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Insights | Paw World</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#F97316", // Vibrant Orange
+                        "on-primary": "#FFFFFF",
+                        "primary-container": "#FFEDD5",
+                        "on-primary-container": "#7C2D12",
+                        "secondary": "#1E293B", // Deep Navy
+                        "on-secondary": "#FFFFFF",
+                        "secondary-container": "#E2E8F0",
+                        "on-secondary-container": "#0F172A",
+                        "background": "#FFFBF0", // Soft Cream
+                        "surface": "#FFFFFF",
+                        "on-surface": "#1E293B",
+                        "on-surface-variant": "#475569",
+                        "outline": "#CBD5E1",
+                        "outline-variant": "#E2E8F0",
+                        "surface-container": "#F8FAFC",
+                        "surface-container-high": "#F1F5F9",
+                        "surface-container-lowest": "#FFFFFF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "24px",
+                        "section-gap": "32px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFFBF0;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .paw-pattern {
+            background-image: radial-gradient(#F97316 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+        .scalloped-receipt {
+            mask-image: radial-gradient(circle at 10px 0, transparent 10px, white 10px), radial-gradient(circle at 10px 100%, transparent 10px, white 10px);
+            mask-size: 20px 100%;
+            mask-repeat: repeat-x;
+        }
+        .pulse-glow {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5">
+<img alt="Gulshan's Profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW9b1gRh2b2gXru661sHxe3aRWR9qPOqeX5GYrJrIitqZUYsfEkdGUPqCuxvRJthyPjilUpr__E9wvKqeTbL-pBe-qoSakkR0qf9TWnMUCcJHAVS8KMp6wPUIItEM0gFaIcjuJmT2bsjUbZL1nd0_bph00Kbp3n6bg-Nm1yUllPSnWhf2g6gAk6dsjDznrFQBr744av6LjosO1Wacvm8UvK9bIfwmA4opZzmmv72VDjsgqG5m5EsTzAKMAyQhgcT1-H1WuX0l0Vvs"/>
+</div>
+<h1 class="font-extrabold text-xl text-secondary tracking-tight">Paw World</h1>
+</div>
+<button class="material-symbols-outlined text-primary bg-primary-container/50 p-2 rounded-full hover:bg-primary-container transition-colors active:scale-95">mic</button>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-7xl mx-auto space-y-section-gap">
+<!-- Dashboard Header -->
+<section>
+<h2 class="text-3xl font-extrabold text-secondary">Financial Insights</h2>
+<p class="text-on-surface-variant text-sm font-medium">Real-time overview of Gulshan's Pet Shop performance.</p>
+</section>
+<!-- Bento Grid for Top Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Monthly Revenue Card -->
+<div class="md:col-span-2 relative overflow-hidden bg-surface rounded-xl p-card-padding shadow-sm border border-outline-variant">
+<div class="absolute inset-0 paw-pattern"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-sm font-bold text-secondary flex items-center gap-2 uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+                            Monthly Revenue Trend
+                        </h3>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-[12px] font-black">+12.5%</span>
+</div>
+<!-- Chart Bars -->
+<div class="h-48 w-full flex items-end gap-3 px-2">
+<div class="flex-1 bg-secondary/10 rounded-t-lg transition-all duration-300 hover:bg-primary/20" style="height: 40%"></div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg transition-all duration-300 hover:bg-primary/20" style="height: 60%"></div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg transition-all duration-300 hover:bg-primary/20" style="height: 45%"></div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg transition-all duration-300 hover:bg-primary/20" style="height: 70%"></div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg transition-all duration-300 hover:bg-primary/20" style="height: 85%"></div>
+<div class="flex-1 bg-primary rounded-t-lg shadow-[0_4px_12px_rgba(249,115,22,0.3)]" style="height: 95%"></div>
+</div>
+<div class="flex justify-between mt-4 text-[12px] text-on-surface-variant font-bold">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+</div>
+</div>
+</div>
+<!-- Revenue Source Breakdown -->
+<div class="bg-surface rounded-xl p-card-padding shadow-sm border border-outline-variant flex flex-col justify-between">
+<h3 class="text-sm font-bold text-secondary mb-6 uppercase tracking-wider">Revenue Sources</h3>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Boarding</span>
+<span class="text-primary">45%</span>
+</div>
+<div class="h-2.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[45%] transition-all duration-1000"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Retail</span>
+<span class="text-secondary">30%</span>
+</div>
+<div class="h-2.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[30%] transition-all duration-1000"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Grooming</span>
+<span class="text-secondary/60">25%</span>
+</div>
+<div class="h-2.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary/40 w-[25%] transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-primary-container/30 border border-primary/10 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-xs font-bold text-on-primary-container">Boarding is up 20% this month!</span>
+</div>
+</div>
+</div>
+<!-- AI Profit Projection Card -->
+<section class="relative bg-secondary text-on-secondary rounded-2xl p-8 overflow-hidden shadow-xl border-t-4 border-primary">
+<div class="absolute -right-12 -bottom-12 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-[240px]">auto_awesome</span>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center flex-shrink-0 pulse-glow rotate-3">
+<span class="material-symbols-outlined text-primary text-[36px]">psychology</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h3 class="text-2xl font-extrabold mb-2 text-white">Paw AI: Profit Projection</h3>
+<p class="text-slate-300 text-base leading-relaxed font-medium">Based on current booking trends for July, we project a <span class="font-black text-primary">15.4% increase</span> in net profit. We recommend stocking up on premium puppy kibble before the weekend surge.</p>
+</div>
+<button class="bg-primary hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-extrabold active:scale-95 transition-all shadow-lg">Apply Strategy</button>
+</div>
+</section>
+<!-- Transactions Section -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<h3 class="text-2xl font-extrabold text-secondary">High-Value Transactions</h3>
+<button class="text-primary font-black text-sm flex items-center gap-1 hover:gap-2 transition-all group">
+                    VIEW ALL <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Transaction Item 1 -->
+<div class="scalloped-receipt bg-surface p-7 shadow-sm flex flex-col justify-between border-t-4 border-primary/20 hover:shadow-md transition-shadow">
+<div>
+<div class="flex justify-between items-start mb-5">
+<div>
+<h4 class="font-extrabold text-secondary">Deluxe Stay Package</h4>
+<p class="text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-widest">TRX #8892 • 2H AGO</p>
+</div>
+<div class="bg-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+</div>
+<div class="flex items-center gap-3 mb-6 bg-surface-container p-3 rounded-lg">
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden">
+<img alt="Pet Customer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ZBwZL4Sj7s4dYtaW5g12JcnjSAcwT93UlxvCPIqSknM-NcFv4s819DeWhhU9phXp1TAaGrXXqrHR0yTch-yxSZjEBEZfIUMZHZJyA0bZlhP9H2si9CNv-W3-QQQnALiBRRZmhHoMuv0fJBXYXft6Jj79EZ2sWFCi2Chv92JFLfMckkuBc-1Ynsjz_bcy5WsEyoPhI6h0UfDkGYXTXXnRW8wNS4gIpMx7kX3eXYfb0g7Ged0veq3BE7N5C_rwKSxmH1cp00GyaV4"/>
+</div>
+<span class="text-sm font-bold text-secondary">Buddy's 3-Day Boarding</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-5 border-t-2 border-dashed border-outline-variant">
+<span class="text-[11px] uppercase tracking-[0.15em] text-on-surface-variant font-black">Total</span>
+<span class="text-2xl text-secondary font-black tracking-tight">$240.00</span>
+</div>
+</div>
+<!-- Transaction Item 2 -->
+<div class="scalloped-receipt bg-surface p-7 shadow-sm flex flex-col justify-between border-t-4 border-primary/20 hover:shadow-md transition-shadow">
+<div>
+<div class="flex justify-between items-start mb-5">
+<div>
+<h4 class="font-extrabold text-secondary">Grooming Masterclass</h4>
+<p class="text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-widest">TRX #8890 • 5H AGO</p>
+</div>
+<div class="bg-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">content_cut</span>
+</div>
+</div>
+<div class="flex items-center gap-3 mb-6 bg-surface-container p-3 rounded-lg">
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden">
+<img alt="Pet Customer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApoeRxAvJcdpd0FSgG1Ke2V3WtNN7lJXG2Unr5kRQhpX8jmB0fsqFOXGAiUAnKI9WO15jo3qO6p-LM7UuZRe-d3OtZLyWmgkQtwtUVkoImub5Wc5_YuPyKp4ZKPxxfILj0YI6_CxO6g0DG3DWxN01MX_rBRzkjVya_d873rRaQkCjK6cXE7wDDfdX_iSttd17iRK9AEofPqWHgqptgChfizAHe_fJsy20Scrb7z06Eye1DqZ5yoNF78SpTdT_p2E5v_lduB8ko6jk"/>
+</div>
+<span class="text-sm font-bold text-secondary">Luna's Full Spa Treatment</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-5 border-t-2 border-dashed border-outline-variant">
+<span class="text-[11px] uppercase tracking-[0.15em] text-on-surface-variant font-black">Total</span>
+<span class="text-2xl text-secondary font-black tracking-tight">$115.00</span>
+</div>
+</div>
+<!-- Transaction Item 3 -->
+<div class="scalloped-receipt bg-surface p-7 shadow-sm flex flex-col justify-between border-t-4 border-primary/20 hover:shadow-md transition-shadow">
+<div>
+<div class="flex justify-between items-start mb-5">
+<div>
+<h4 class="font-extrabold text-secondary">Premium Retail Bundle</h4>
+<p class="text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-widest">TRX #8887 • 8H AGO</p>
+</div>
+<div class="bg-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</div>
+</div>
+<div class="flex items-center gap-3 mb-6 bg-surface-container p-3 rounded-lg">
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden">
+<img alt="Pet Customer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBchIyLVwVTKzvvUkHGT1YicWlH_AlmKnWtrmYZg5RG3KQ7Whazs5Gv2_N1g13EiBjhIuov3fI1BpWKesDiwkCFuV-P5ATJkO1GffK1_K4_i6X6B4nHkl6NaSBeuoIxbUGQgKh8VZjwanleiljgeYUbScSXQcE0yQg5A2tN0l-Z6pDUDPIb8sDDJuMraDcvhn7wVMSQdXM8QVheKQA7HYEwh1MOePH36DU0P7hQnNFYmW8zSDojMnjQJYkvYBf0Q41TqBBqO8u6NNY"/>
+</div>
+<span class="text-sm font-bold text-secondary">Whiskers' Luxury Toy Set</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-5 border-t-2 border-dashed border-outline-variant">
+<span class="text-[11px] uppercase tracking-[0.15em] text-on-surface-variant font-black">Total</span>
+<span class="text-2xl text-secondary font-black tracking-tight">$89.50</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface border-t border-outline-variant shadow-[0_-4px_24px_rgba(0,0,0,0.06)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[26px]">dashboard</span>
+<span class="text-[10px] font-black uppercase mt-1 tracking-wider">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-2xl px-5 py-2 shadow-lg shadow-primary/20 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[10px] font-black uppercase mt-0.5 tracking-wider">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[26px]">pets</span>
+<span class="text-[10px] font-black uppercase mt-1 tracking-wider">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[26px]">inventory_2</span>
+<span class="text-[10px] font-black uppercase mt-1 tracking-wider">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[26px]">menu</span>
+<span class="text-[10px] font-black uppercase mt-1 tracking-wider">More</span>
+</a>
+</nav>
+<script>
+        const micBtn = document.querySelector('.material-symbols-outlined:contains("mic")');
+        if (micBtn) {
+            micBtn.addEventListener('click', () => {
+                micBtn.classList.toggle('text-white');
+                micBtn.classList.toggle('bg-primary');
+            });
+        }
+    </script>
+</body></html>

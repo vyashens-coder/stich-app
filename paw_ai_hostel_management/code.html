@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw AI - Hostel Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#201a18",
+                        "surface-tint": "#77574d",
+                        "on-primary-container": "#d4ada1",
+                        "inverse-surface": "#323126",
+                        "on-tertiary-container": "#ff9c7e",
+                        "on-secondary-container": "#6b6360",
+                        "tertiary": "#5f1700",
+                        "on-surface": "#1c1c13",
+                        "on-background": "#1c1c13",
+                        "tertiary-container": "#802b0d",
+                        "background": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#504441",
+                        "outline-variant": "#d4c3be",
+                        "surface": "#f8f9fa",
+                        "inverse-primary": "#e7bdb1",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "on-primary-fixed": "#2c160e",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary": "#655d5a",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7f2a0d",
+                        "secondary-container": "#ece0dc",
+                        "secondary-fixed": "#ece0dc",
+                        "on-error-container": "#93000a",
+                        "primary": "#442a22",
+                        "secondary-fixed-dim": "#cfc4c0",
+                        "inverse-on-surface": "#f5f1e1",
+                        "outline": "#827470",
+                        "tertiary-fixed": "#ffdbd0",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "primary-container": "#5d4037",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#4c4542",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "card-padding": "24px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Quicksand"],
+                        "display-pet": ["Quicksand"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#442a22 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            background-attachment: fixed;
+            opacity: 0.95;
+        }
+        .paw-pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2ZM7 5C5.9 5 5 5.9 5 7C5 8.1 5.9 9 7 9C8.1 9 9 8.1 9 7C9 5.9 8.1 5 7 5ZM17 5C15.9 5 15 5.9 15 7C15 8.1 15.9 9 17 9C18.1 9 19 8.1 19 7C19 5.9 18.1 5 17 5ZM12 8C9.24 8 7 10.24 7 13C7 15.76 9.24 18 12 18C14.76 18 17 15.76 17 13C17 10.24 14.76 8 12 8Z' fill='%23442a22' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .voice-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(68, 42, 34, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(68, 42, 34, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(68, 42, 34, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background min-h-screen pb-24">
+<header class="flex flex-col items-center justify-center pt-8 mb-8">
+<h1 class="font-display-pet text-display-pet text-primary">Paw AI</h1>
+<p class="font-label-sm text-label-sm text-secondary tracking-widest uppercase mt-2">Hostel Management</p>
+</header>
+<main class="max-w-[1200px] mx-auto px-container-margin">
+<!-- Tabs Section -->
+<nav class="flex justify-center mb-section-gap">
+<div class="bg-surface-container-high p-2 rounded-xl flex gap-2">
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-2 rounded-lg transition-all">Staying Now</button>
+<button class="text-on-surface-variant font-label-sm text-label-sm px-6 py-2 rounded-lg hover:bg-surface-variant transition-all">Check-In</button>
+<button class="text-on-surface-variant font-label-sm text-label-sm px-6 py-2 rounded-lg hover:bg-surface-variant transition-all">History</button>
+</div>
+</nav>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_20px_rgba(0,0,0,0.05)] border-l-4 border-primary relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 pointer-events-none"></div>
+<p class="text-secondary font-label-sm text-label-sm">Active Guests</p>
+<h3 class="text-primary font-headline-lg text-headline-lg-mobile mt-1">24 Pets</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_20px_rgba(0,0,0,0.05)] border-l-4 border-outline-variant relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 pointer-events-none"></div>
+<p class="text-secondary font-label-sm text-label-sm">Upcoming Arrivals</p>
+<h3 class="text-primary font-headline-lg text-headline-lg-mobile mt-1">12 Booked</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_20px_rgba(0,0,0,0.05)] border-l-4 border-tertiary-container relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 pointer-events-none"></div>
+<p class="text-secondary font-label-sm text-label-sm">Care Alerts</p>
+<h3 class="text-tertiary font-headline-lg text-headline-lg-mobile mt-1">3 Tasks</h3>
+</div>
+</div>
+<!-- Guest Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Active Pet Card -->
+<div class="bg-surface-container-lowest p-5 rounded-lg border-2 border-primary shadow-[0_8px_20px_rgba(68,42,34,0.08)] group hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 opacity-40"></div>
+<div class="flex items-center gap-4 mb-4 relative z-10">
+<img alt="Beagle puppy" class="w-16 h-16 rounded-full object-cover border-2 border-primary-fixed" data-alt="A high-resolution close-up portrait of a cheerful Beagle puppy with soft floppy ears and warm brown eyes, sitting on a plush cream-colored rug. The lighting is soft and golden, creating a warm and nurturing atmosphere consistent with a premium pet boutique style. The background is a clean, minimalist interior with gentle shadows and a focus on tactile textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ3tAf9uDJTHcH0Wg_6C7E0Tixqfl7K9K_dun8X19XNpI_SOjyAdAWYToelHDAgVS1Uwjwcu7aoYN9b6C4p8TDYhUbVQ_ZYmXhItKAPJlyCDv-1O0FqFZNKhST5S2YfAlHQctjKg7LKUpmnPbH-QOhvsSFiza4C-77zbyagAaJm7doH5Ugw8tioGZSfM4hjOQbC9mJkP4MtY7QfCu5vWAmvrvN-PWN_wN0at1aacjxv0Sgrwmo0coYQxYHNPxzFujY314L7lsbVfI"/>
+<div>
+<h4 class="font-headline-lg-mobile text-primary leading-tight">Milo</h4>
+<span class="bg-secondary-container text-primary font-label-sm text-[12px] px-2 py-0.5 rounded-full">Beagle</span>
+</div>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div class="flex flex-col">
+<span class="text-primary font-label-sm text-label-sm">Day 3 of 5</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[60%] rounded-full"></div>
+</div>
+</div>
+<button class="bg-surface-container p-2 rounded-full text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Active Pet Card -->
+<div class="bg-surface-container-lowest p-5 rounded-lg border-2 border-primary shadow-[0_8px_20px_rgba(68,42,34,0.08)] group hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 opacity-40"></div>
+<div class="flex items-center gap-4 mb-4 relative z-10">
+<img alt="Calico kitten" class="w-16 h-16 rounded-full object-cover border-2 border-primary-fixed" data-alt="A beautiful calico kitten with striking patches of ginger, black, and white fur, looking curiously at the camera. The setting is a bright, sun-drenched pet hostel with soft cream walls and modern wood accents. The image has a clean, airy quality with a focus on professional pet care and high-end minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFK3gANwhrX79m7T8pAz23X08OzQfLnvEN3i_hB_qSW6oZ7MTpE1ku6LrH6i7UfrCac0xR2IgOPSYswOhF61dVoOqYiw49n1Bc_k35XpTfCVbJcu7OEAGkqmpXGsUuQe0qO__xV1neRVLQHmEdFQ7Vb9s1d6CS1UILMK7f-Z57i08MF_U0EbQ_fltCcE9PXF2R8YT2ihCjrmOvtFOKGElSX0Snvg1Kdb7w7KYODK1m_iEeQ0ZXpUPZ6gHt-LqM6pY2w-WzOOf5N-s"/>
+<div>
+<h4 class="font-headline-lg-mobile text-primary leading-tight">Luna</h4>
+<span class="bg-secondary-container text-primary font-label-sm text-[12px] px-2 py-0.5 rounded-full">Calico</span>
+</div>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div class="flex flex-col">
+<span class="text-primary font-label-sm text-label-sm">Day 1 of 7</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[14%] rounded-full"></div>
+</div>
+</div>
+<button class="bg-surface-container p-2 rounded-full text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Pending Pet Card -->
+<div class="bg-surface-container-low p-5 rounded-lg border-2 border-outline-variant shadow-sm group hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden grayscale-[30%]">
+<div class="paw-pattern-bg absolute inset-0 opacity-40"></div>
+<div class="flex items-center gap-4 mb-4 relative z-10">
+<img alt="Golden Retriever" class="w-16 h-16 rounded-full object-cover border-2 border-surface-variant" data-alt="A gentle Golden Retriever puppy with a soft, creamy coat sitting patiently in a bright, modern interior. The lighting is diffused and professional, emphasizing a soft, empathetic atmosphere. The background uses a palette of warm browns and off-whites, reinforcing the tactile-soft minimalist aesthetic of the pet brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3YMX-FcF6Wcb2O-D9B5iQn59cQ2EDzLgk53DS-pyrGgKOG_BI51fZpjZve74t8MmylIXOKFNIqgOfjnFKilxXOUeKnhXnIJtxHhoINxk9zLMhDbUN9zKVfd6zBnx_PbJWFjB0tPh5pAMeaDCXd4AsX0dFAZFZyrLsj85uHnhqRkQGU6DP6TaUUBBTbD01eNRWKhr6ikrQp_dWiDkVPoiNlQkMzbwolQnXJP-WOErFL2vySgBAkflYrXY0XsTWT5d5kWkQOo3fax0"/>
+<div>
+<h4 class="font-headline-lg-mobile text-on-surface-variant leading-tight opacity-80">Cooper</h4>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-[12px] px-2 py-0.5 rounded-full">Golden</span>
+</div>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div class="flex flex-col">
+<span class="text-secondary font-label-sm text-label-sm">Check-in: 2 PM</span>
+<span class="text-[10px] uppercase font-bold text-outline tracking-wider">Pending</span>
+</div>
+<button class="bg-surface-container-highest p-2 rounded-full text-secondary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</button>
+</div>
+</div>
+<!-- Active Pet Card -->
+<div class="bg-surface-container-lowest p-5 rounded-lg border-2 border-primary shadow-[0_8px_20px_rgba(68,42,34,0.08)] group hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+<div class="paw-pattern-bg absolute inset-0 opacity-40"></div>
+<div class="flex items-center gap-4 mb-4 relative z-10">
+<img alt="French Bulldog" class="w-16 h-16 rounded-full object-cover border-2 border-primary-fixed" data-alt="A portrait of a quirky French Bulldog with expressive eyes, wearing a soft brown scarf. The setting is an ultra-clean, minimalist pet boutique with a soft cream-colored canvas background and organic brown accents. The image feels premium, tactile, and nurturing, highlighting the pet's unique personality in a modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr--ytQqsn5_NE9X6RDzTC48OaZ78OqIw2fSydK7N6HW5u8PTLeXgFTC3qIrFPjFsKAYpFfIbuKeEhZgee5J_Gco08_KzZ7u49ah0mH4nUdhdMucuVMBoxugww0jFCpgVG4_jmtslNBpiDkvqMXGYnyH2Zm6IB6C5umwTqMpsBBjSGeL8C7-ORUzOci1R3nkiE1xoyjxseDoyC9I7kmDRhOy2IHaV7duWew9ONxV1rGuSbO-gOw63RA1uHsqjcbYrXIPiSzYKT3fk"/>
+<div>
+<h4 class="font-headline-lg-mobile text-primary leading-tight">Oliver</h4>
+<span class="bg-secondary-container text-primary font-label-sm text-[12px] px-2 py-0.5 rounded-full">Frenchie</span>
+</div>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div class="flex flex-col">
+<span class="text-primary font-label-sm text-label-sm">Day 2 of 2</span>
+<div class="w-24 h-2 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[100%] rounded-full"></div>
+</div>
+</div>
+<button class="bg-surface-container p-2 rounded-full text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Voice Button -->
+<div class="fixed bottom-24 right-8 z-50 flex flex-col items-end group">
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg shadow-lg mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-label-sm text-label-sm">
+            "Paw AI, check-in a new guest"
+        </div>
+<button class="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-xl voice-pulse active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[32px]">mic</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Shared Component Logic) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container dark:bg-surface-container-high shadow-[0_-8px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container transition-colors p-2 rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container transition-colors p-2 rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label-sm text-label-sm">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container transition-colors p-2 rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for tabs
+        const tabs = document.querySelectorAll('nav button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-primary', 'text-on-primary');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('bg-primary', 'text-on-primary');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Voice button interaction
+        const micBtn = document.querySelector('.voice-pulse');
+        micBtn.addEventListener('click', () => {
+            micBtn.style.animation = 'none';
+            void micBtn.offsetWidth; // trigger reflow
+            micBtn.style.animation = 'pulse-glow 0.5s infinite';
+            setTimeout(() => {
+                micBtn.style.animation = 'pulse-glow 2s infinite';
+            }, 3000);
+        });
+    </script>
+</body></html>

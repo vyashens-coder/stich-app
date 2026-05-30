@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Step 2: Vitals & Health Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "secondary-container": "#efdfdf",
+            "on-tertiary-container": "#a0bab7",
+            "tertiary": "#1c3433",
+            "surface-dim": "#d9dadb",
+            "on-surface-variant": "#504441",
+            "on-secondary-container": "#6d6262",
+            "tertiary-fixed": "#cde8e5",
+            "primary": "#442a22",
+            "on-secondary-fixed-variant": "#4e4445",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#e7bdb1",
+            "on-secondary-fixed": "#221a1a",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "on-primary-container": "#d4ada1",
+            "surface-tint": "#77574d",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "outline": "#827470",
+            "inverse-primary": "#e7bdb1",
+            "tertiary-container": "#334b49",
+            "surface": "#f8f9fa",
+            "primary-fixed": "#ffdbd0",
+            "secondary-fixed": "#efdfdf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#2c160e",
+            "surface-container-low": "#f3f4f5",
+            "secondary-fixed-dim": "#d2c3c3",
+            "primary-container": "#5d4037",
+            "on-primary-fixed-variant": "#5d4037",
+            "surface-container": "#edeeef",
+            "on-tertiary-fixed-variant": "#334b49",
+            "secondary": "#675c5c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1ccc9",
+            "on-tertiary-fixed": "#061f1e",
+            "outline-variant": "#d4c3be",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "4px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "lg": "48px",
+            "md": "24px"
+          },
+          "fontFamily": {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-color: #f8f9fa;
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container min-h-screen pb-24">
+  <!-- Top App Bar -->
+  <nav class="w-full top-0 sticky bg-background dark:bg-on-background z-50">
+    <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+      <div class="flex items-center gap-4">
+        <button onclick="prevStep()" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="text-lg font-bold text-primary">New Onboarding</h1>
+      </div>
+      <button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="relative min-h-screen pb-32">
+    <div class="paw-pattern"></div>
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+      <!-- Progress Bar -->
+      <div class="mb-8">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Step 2: Vitals & Health</span>
+          <span class="text-xs font-bold text-primary">50% Complete</span>
+        </div>
+        <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+          <div class="h-full bg-primary w-2/4 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="mb-8">
+        <span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-3 uppercase tracking-wider">
+          Module 2 Step 2
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-primary mb-3">Log Vitals & Vaccine Records</h2>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-2xl">
+          Enter current physical stats and document key immunization records to construct a complete medical baseline.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Input Fields Card (Left Column) -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Vitals Card -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">monitor_heart</span>
+              Key Physical Vitals
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Weight (kg)</label>
+                <input type="number" id="weight" value="12.5" step="0.1" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Temperature (°C)</label>
+                <input type="number" id="temperature" value="38.6" step="0.1" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Heart Rate (BPM)</label>
+                <input type="number" id="heartRate" value="95" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Respiratory Rate (breaths/min)</label>
+                <input type="number" id="respRate" value="22" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Immunization Log Card -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">vaccines</span>
+              Vaccination Schedule
+            </h3>
+            <div class="space-y-4">
+              <!-- DHPP -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3 rounded-xl bg-surface-container/30 border border-surface-container">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="vaxDhpp" checked class="rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                  <div>
+                    <label for="vaxDhpp" class="text-sm font-semibold text-primary">DHPP Booster</label>
+                    <p class="text-[11px] text-on-surface-variant">Core canine vaccination against Distemper & Parvo</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-on-surface-variant mb-1">Date Administered</label>
+                  <input type="date" id="dateDhpp" value="2026-04-10" class="bg-surface-container border-0 rounded-lg px-3 py-1.5 text-xs text-primary focus:ring-2 focus:ring-primary outline-none">
+                </div>
+              </div>
+
+              <!-- Rabies -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3 rounded-xl bg-surface-container/30 border border-surface-container">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="vaxRabies" checked class="rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                  <div>
+                    <label for="vaxRabies" class="text-sm font-semibold text-primary">Rabies Vaccine</label>
+                    <p class="text-[11px] text-on-surface-variant">Mandatory anti-rabies immunity shot</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-on-surface-variant mb-1">Date Administered</label>
+                  <input type="date" id="dateRabies" value="2026-05-15" class="bg-surface-container border-0 rounded-lg px-3 py-1.5 text-xs text-primary focus:ring-2 focus:ring-primary outline-none">
+                </div>
+              </div>
+
+              <!-- Bordetella -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3 rounded-xl bg-surface-container/30 border border-surface-container">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="vaxBordetella" class="rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                  <div>
+                    <label for="vaxBordetella" class="text-sm font-semibold text-primary">Bordetella (Kennel Cough)</label>
+                    <p class="text-[11px] text-on-surface-variant">Recommended for social boarding resort environments</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-on-surface-variant mb-1">Date Administered</label>
+                  <input type="date" id="dateBordetella" class="bg-surface-container border-0 rounded-lg px-3 py-1.5 text-xs text-primary focus:ring-2 focus:ring-primary outline-none">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Tips and Nav -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-secondary-container/40 rounded-2xl p-6 border-l-4 border-primary shadow-sm relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 mb-3 text-primary">
+                <span class="material-symbols-outlined text-md">lightbulb</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Clinical Guideline</span>
+              </div>
+              <p class="text-sm text-on-surface leading-relaxed">
+                Ensure the guest's body temperature lies within the normal range of 37.8°C to 39.2°C. A elevated temp may signify stress, allergy, or incubation of infection. Report abnormalities to Dr. Parmesh.
+              </p>
+            </div>
+            <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-primary/5 rotate-12">health_metrics</span>
+          </div>
+
+          <!-- Quick Navigation Card -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col gap-4">
+            <button onclick="nextStep()" class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all shadow-md">
+              Next: Personality Profile
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button onclick="prevStep()" class="w-full bg-transparent border border-outline text-primary py-3.5 rounded-xl font-bold text-sm hover:bg-surface-container-low transition-colors">
+              Back to Registration
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar (Mobile) -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-2xl md:hidden">
+    <div class="flex justify-around items-center h-20 px-2 pb-safe">
+      <button onclick="prevStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">assignment</span>
+        <span class="text-[10px] font-bold mt-1">Registration</span>
+      </button>
+      <div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+        <span class="text-[10px] font-bold mt-0.5">Vitals</span>
+      </div>
+      <button onclick="nextStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">psychology</span>
+        <span class="text-[10px] font-bold mt-1">Personality</span>
+      </button>
+      <button onclick="window.parent.loadScreen('new_onboarding_profile_activation_with_back')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span class="text-[10px] font-bold mt-1">Activation</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    function nextStep() {
+      // Save data mock if needed, then route
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('new_onboarding_personality_profile');
+      } else {
+        window.location.href = '../new_onboarding_personality_profile/code.html';
+      }
+    }
+
+    function prevStep() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('new_onboarding_digital_registration_with_back');
+      } else {
+        window.location.href = '../new_onboarding_digital_registration_with_back/code.html';
+      }
+    }
+  </script>
+</body>
+</html>

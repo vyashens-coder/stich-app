@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw World | Loyalty &amp; Referrals</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#802b0d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "outline-variant": "#d4c3be",
+                    "on-tertiary-fixed": "#3a0b00",
+                    "on-error": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "on-primary-container": "#d4ada1",
+                    "primary": "#5D4037", // Updated to Dark Brown
+                    "inverse-primary": "#e7bdb1",
+                    "on-background": "#1c1c13",
+                    "inverse-surface": "#323126",
+                    "inverse-on-surface": "#f5f1e1",
+                    "background": "#f8f9fa",
+                    "secondary-container": "#D7C8C8", // Updated to Dusty Rose
+                    "secondary-fixed-dim": "#cfc4c0",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed": "#D7C8C8", // Updated to Dusty Rose
+                    "tertiary-fixed-dim": "#ffb59e",
+                    "on-secondary-container": "#5D4037", // Primary for text contrast on secondary
+                    "tertiary-fixed": "#ffdbd0",
+                    "outline": "#827470",
+                    "on-secondary-fixed": "#201a18",
+                    "surface-container-low": "#f3f4f5",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-container": "#ff9c7e",
+                    "surface-dim": "#d9dadb",
+                    "surface-tint": "#77574d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "secondary": "#D7C8C8", // Updated to Dusty Rose
+                    "primary-container": "#5D4037", // Updated to Dark Brown
+                    "on-surface": "#1c1c13",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#4c4542",
+                    "tertiary": "#5f1700",
+                    "on-secondary": "#1c1c13",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#504441",
+                    "on-primary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#7f2a0d",
+                    "primary-fixed": "#ffdbd0",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "32px",
+                    "card-padding": "24px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-pet": ["Quicksand"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Quicksand"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 15c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5 1c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-10 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5 5c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4z' fill='%235D4037' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .scalloped-receipt {
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.05));
+            clip-path: polygon(0% 0%, 5% 2%, 10% 0%, 15% 2%, 20% 0%, 25% 2%, 30% 0%, 35% 2%, 40% 0%, 45% 2%, 50% 0%, 55% 2%, 60% 0%, 65% 2%, 70% 0%, 75% 2%, 80% 0%, 85% 2%, 90% 0%, 95% 2%, 100% 0%, 100% 100%, 95% 98%, 90% 100%, 85% 98%, 80% 100%, 75% 98%, 70% 100%, 65% 98%, 60% 100%, 55% 98%, 50% 100%, 45% 98%, 40% 100%, 35% 98%, 30% 100%, 25% 98%, 20% 100%, 15% 98%, 10% 100%, 5% 98%, 0% 100%);
+        }
+        .pulse-glow {
+            box-shadow: 0 0 0 0 rgba(93, 64, 55, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(93, 64, 55, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(93, 64, 55, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(93, 64, 55, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased paw-pattern min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-sm">
+<div class="flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="Gulshan's Profile Picture" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly man." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgxMwCT82fILZS5eMYjYZdpslv-87mkMtrlDKF-fHwlIViOaDDzQwcxxv2Jocy0u0yyBfWPpmGJwJrq68k9UrhWR7xfeY5KlyrPBpCdh6VjYM50lWCQXXOQvY5y0IJKtizCLN37jTIs-diPNf6pMP2oEPX-QwvqcRzNREobzQs0aUS3XLEDQJbtrfz6iE7VLZAMnv77uZAvloxBt8Njykj4Ijlo0OhxjedWxSUCueCnaF6Hcf1R-ORcPbdWKaMuVvK0obU3tu5bEo"/>
+</div>
+<h1 class="font-display-pet text-headline-lg-mobile text-primary dark:text-primary-fixed tracking-tight">Paw World</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl">mic</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-7xl mx-auto space-y-section-gap">
+<!-- Points & Progress Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Balance Card -->
+<div class="lg:col-span-1 bg-surface-container-lowest rounded-lg p-card-padding shadow-[0_8px_20px_rgba(0,0,0,0.05)] relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-[0.05] group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-9xl">pets</span>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-widest mb-2">Total Balance</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-pet text-primary text-5xl">1,250</span>
+<span class="font-label-sm text-primary">Pet Points</span>
+</div>
+<button class="mt-6 w-full py-3 bg-primary text-on-primary rounded-full font-label-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-md">
+                    Redeem Points
+                </button>
+</div>
+<!-- Reward Progress -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-lg p-card-padding shadow-[0_8px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-lg-mobile text-primary">Next Reward Progress</h2>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-sm font-bold">82% Complete</span>
+</div>
+<p class="text-on-surface-variant mb-6">You're only <span class="font-bold text-primary">250 points</span> away from a <span class="underline decoration-secondary decoration-2">Free Grooming Session</span>!</p>
+</div>
+<div class="relative pt-6 pb-2">
+<!-- Progress Track -->
+<div class="h-4 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-1000 ease-out flex justify-end items-center px-1" style="width: 82%">
+</div>
+</div>
+<!-- Paw Indicator -->
+<div class="absolute top-0 flex items-center justify-center bg-white border-2 border-secondary rounded-full w-10 h-10 shadow-md transition-all duration-1000" style="left: calc(82% - 20px)">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="flex justify-between mt-4 font-label-sm text-outline">
+<span>Level: Pup Scout</span>
+<span>Next: Pack Leader</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Perks & Referral Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Referral Section -->
+<div class="lg:col-span-2 bg-primary text-on-primary rounded-lg p-card-padding shadow-lg flex flex-col md:flex-row gap-8 items-center overflow-hidden">
+<div class="flex-1 space-y-4">
+<h3 class="font-headline-lg-mobile text-on-primary">Refer a Furry Friend</h3>
+<p class="text-on-primary/80">Give 15% off to a friend and get <span class="font-bold text-white">500 Pet Points</span> when they make their first purchase. Spread the paw-love!</p>
+<div class="flex items-center gap-2 bg-white/10 p-2 rounded-full border border-white/20">
+<code class="flex-1 px-4 font-bold text-xl tracking-widest text-white">PAW-GULSHAN-2024</code>
+<button class="bg-white text-primary px-6 py-2 rounded-full font-label-sm hover:bg-secondary-container transition-colors active:scale-95" onclick="copyCode()">
+                            Copy
+                        </button>
+</div>
+</div>
+<div class="w-full md:w-1/3 aspect-square rounded-xl overflow-hidden shadow-inner">
+<img alt="Happy dogs playing" class="w-full h-full object-cover" data-alt="Two adorable dogs playing joyfully." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrmqv27JRIDIF4PuWgjpa5_4ERxTYOVzfTHQQC5g6lRY9-dozxuyZK3CMj-WqPdUMr3Nk5vGRomAZMMhyZebV7-A2U8JK5_B5cJuk4uRKGT-3sDsPYFPokofR0X2ljkm7A9gPBQ7yEThZLXukphQ3eC8PJeHxQTPC260b8IKuwexhCtALFEWzakWSTWwCbMX_JNps2BxSP9whc04j0fsDMF4jxxshjzdLGYbCyv1vJezDvUoLOiGRiHMZmpAUs8YpGs5ZTjdBYst4"/>
+</div>
+</div>
+<!-- Voice Assistant Prompt -->
+<div class="bg-surface-container-high rounded-lg p-card-padding flex flex-col items-center justify-center text-center space-y-4">
+<div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center pulse-glow">
+<span class="material-symbols-outlined text-white text-3xl">mic</span>
+</div>
+<h4 class="font-headline-lg-mobile text-primary">"Hey Paw AI"</h4>
+<p class="text-on-surface-variant font-label-sm">Try saying: "How many points do I need for a free dog bed?"</p>
+</div>
+<!-- Personalized Perks -->
+<div class="lg:col-span-3">
+<h3 class="font-headline-lg text-primary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">stars</span>
+                    Your Loyalty Perks
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Perk Card 1 -->
+<div class="scalloped-receipt bg-white p-6 border-t-4 border-primary">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl">local_shipping</span>
+</div>
+<h4 class="font-bold text-primary mb-2">Free Delivery</h4>
+<p class="text-label-sm text-outline mb-4">Unlocked! Enjoy zero shipping fees on all premium pet food orders.</p>
+<div class="pt-4 border-t border-dashed border-outline-variant flex justify-between items-center">
+<span class="text-[10px] uppercase font-bold tracking-widest text-primary">Active</span>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+<!-- Perk Card 2 -->
+<div class="scalloped-receipt bg-white p-6 border-t-4 border-secondary">
+<div class="mb-4 text-secondary">
+<span class="material-symbols-outlined text-4xl">cake</span>
+</div>
+<h4 class="font-bold text-primary mb-2">Birthday Treat</h4>
+<p class="text-label-sm text-outline mb-4">Your pet gets a free gourmet snack box on their special day.</p>
+<div class="pt-4 border-t border-dashed border-outline-variant flex justify-between items-center">
+<span class="text-[10px] uppercase font-bold tracking-widest text-outline">Upcoming</span>
+<span class="material-symbols-outlined text-outline">schedule</span>
+</div>
+</div>
+<!-- Perk Card 3 -->
+<div class="scalloped-receipt bg-white p-6 border-t-4 border-secondary">
+<div class="mb-4 text-secondary">
+<span class="material-symbols-outlined text-4xl">support_agent</span>
+</div>
+<h4 class="font-bold text-primary mb-2">Priority Support</h4>
+<p class="text-label-sm text-outline mb-4">Skip the queue. Instant access to our top vet consultants.</p>
+<div class="pt-4 border-t border-dashed border-outline-variant flex justify-between items-center">
+<span class="text-[10px] uppercase font-bold tracking-widest text-primary">Active</span>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+<!-- Perk Card 4 -->
+<div class="scalloped-receipt bg-white p-6 border-t-4 border-outline-variant opacity-75 grayscale-[50%]">
+<div class="mb-4 text-outline-variant">
+<span class="material-symbols-outlined text-4xl">event_available</span>
+</div>
+<h4 class="font-bold text-outline mb-2">VIP Events</h4>
+<p class="text-label-sm text-outline mb-4">Unlock at 2,000 points. Get invited to exclusive puppy social mixers.</p>
+<div class="pt-4 border-t border-dashed border-outline-variant flex justify-between items-center">
+<span class="text-[10px] uppercase font-bold tracking-widest text-outline">Locked</span>
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container dark:bg-surface-container-high shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-lg z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Sales</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-primary dark:bg-primary text-on-primary rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm">Loyalty</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        function copyCode() {
+            const code = 'PAW-GULSHAN-2024';
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerText;
+                btn.innerText = 'Copied!';
+                btn.classList.add('bg-primary', 'text-white');
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-primary', 'text-white');
+                }, 2000);
+            });
+        }
+
+        // Simple parallax on scroll for paw prints
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.body.style.backgroundPositionY = -(scrolled * 0.1) + 'px';
+        });
+    </script>
+</body></html>

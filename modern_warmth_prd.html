@@ -1,0 +1,194 @@
+# Modern Warmth
+
+## Product Overview
+
+**The Pitch:** A mobile-first, AI-powered pet hostel management platform that turns complex operations into a friendly, digestible daily brief. It simplifies sales tracking, occupancy management, and task delegation through smart insights and a comforting, tactile UI.
+
+**For:** Independent pet boarding facility owners and managers who need quick, actionable overviews of their business operations without feeling overwhelmed by corporate-style dashboards.
+
+**Device:** mobile
+
+**Design Direction:** Soft, approachable, and highly tactile. Uses warm cream backgrounds, vibrant organic orange accents, and plush bento-box layouts to create a stress-free administrative experience.
+
+**Inspired by:** Airbnb (warmth & typography), Notion (bento-style widgets and avatars)
+
+---
+
+## Screens
+
+- **Dashboard:** At-a-glance bento grid with AI daily brief, quick sales stats, and high-level occupancy.
+- **Hostel Occupancy:** Visual floorplan-style list of current pet guests with avatars, room statuses, and quick actions.
+- **Pet Profile:** Detailed view of a specific pet guest, including dietary needs, vet info, and stay duration.
+- **Sales & Insights:** Financial overview featuring warm-toned bar charts, recent transactions, and AI revenue predictions.
+- **Activity & Tasks:** Chronological feed of staff updates, feeding schedules, and AI-flagged operational tasks.
+
+---
+
+## Key Flows
+
+**Daily Check-in Flow:** Manager reviews morning operations and checks in a new pet.
+
+1. User is on Dashboard -> sees AI brief "3 pets checking in today, 2 feeding alerts."
+2. User clicks "Occupancy Card" -> opens Hostel Occupancy screen showing available rooms.
+3. User taps "+" on an empty room slot -> launches check-in modal.
+4. User selects pet -> room status updates to occupied with pet's avatar.
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+- **Primary:** `#F27A54` - Buttons, primary icons, active states, main CTAs
+- **Background:** `#FDFBF7` - App background, creating a warm, paper-like feel
+- **Surface:** `#FFFFFF` - Bento cards, modals, elevated containers
+- **Text:** `#332A24` - Primary typography, headings, body
+- **Muted:** `#968D85` - Secondary text, borders, inactive tabs
+- **Accent:** `#FFEDD9` - Card backgrounds for AI insights, tag backgrounds
+
+## Typography
+
+Distinctive serif headings paired with clean, rounded sans-serif body text for an approachable, editorial feel.
+
+- **Headings:** `Fraunces`, 600, 24-32px
+- **Body:** `DM Sans`, 400, 16px
+- **Small text:** `DM Sans`, 500, 13px
+- **Buttons:** `DM Sans`, 600, 15px
+
+**Style notes:** 
+- **Border radius:** 24px for bento cards, 16px for internal buttons/tags. Deeply rounded corners emphasize softness.
+- **Shadows:** Very subtle, warm-tinted shadows: `0 8px 24px rgba(242, 122, 84, 0.08)`.
+- **Texture:** Clean and flat, relying on high contrast between the cream background and pure white cards to define structure.
+
+## Design Tokens
+
+```css
+:root {
+  --color-primary: #F27A54;
+  --color-background: #FDFBF7;
+  --color-surface: #FFFFFF;
+  --color-text: #332A24;
+  --color-muted: #968D85;
+  --color-accent: #FFEDD9;
+  
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+  
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-pill: 99px;
+  
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  
+  --shadow-card: 0 8px 24px rgba(242, 122, 84, 0.08);
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### Dashboard
+
+**Purpose:** Daily command center for the pet business owner.
+
+**Layout:** Stacked bento-box grid. Top banner for AI insights, 2-column grid for metrics, full-width cards for recent activity.
+
+**Key Elements:**
+- **AI Brief Banner:** `#FFEDD9` background, sparkles icon. Text: "Good morning! 85% occupancy today. 2 dogs need medication."
+- **Sales Mini-Card:** Half-width, white card. Large value `$1,240`, small green trend indicator `+12%`.
+- **Occupancy Mini-Card:** Half-width, white card. Overlapping pet avatars, fraction `24/30 rooms`.
+
+**States:**
+- **Loading:** Pulsing cream-toned skeleton blocks matching the bento layout.
+
+**Interactions:**
+- **Click AI Banner:** Expands into a bottom sheet with detailed task list.
+- **Scroll:** Header minimizes slightly, bottom nav bar remains sticky with a frosted glass effect.
+
+### Hostel Occupancy
+
+**Purpose:** Track current guests and available boarding space.
+
+**Layout:** Vertical list of room/cage groups (e.g., "Large Dogs", "Cat Condos"), horizontally scrolling avatars within each.
+
+**Key Elements:**
+- **Room Category Header:** `Fraunces`, 20px, `#332A24`.
+- **Occupied Slot:** Circular 64px pet avatar, 16px name label underneath. Subtle `#F27A54` ring if action needed (e.g., feeding time).
+- **Empty Slot:** Dashed circular border `#968D85`, internal "+" icon.
+
+**Components:**
+- **Status Filter:** Horizontal scroll pill group (`All`, `Arriving`, `Departing`). Active pill `#332A24` text on `#F27A54` background.
+
+**Interactions:**
+- **Tap Pet Avatar:** Slides in Pet Profile overley.
+- **Tap Empty Slot:** Triggers check-in flow modal.
+
+### Pet Profile
+
+**Purpose:** Deep dive into individual pet needs, owner contact, and current stay.
+
+**Layout:** Full-screen modal. Large cover photo (pet), floating action buttons, tabbed content area below.
+
+**Key Elements:**
+- **Hero Image:** 250px height, full width, rounded bottom corners `24px`.
+- **Quick Action Row:** Circular buttons for "Call Owner", "Log Feeding", "Add Note".
+- **Info Sections:** Bento cards for "Dietary Restrictions" (red alert badge if present) and "Stay Details" (dates, room number).
+
+**States:**
+- **Empty Info:** "No dietary restrictions noted." in muted text `#968D85`.
+
+**Interactions:**
+- **Swipe Down:** Dismisses the profile modal back to Occupancy screen.
+
+### Sales & Insights
+
+**Purpose:** Track revenue, retail sales, and view AI financial projections.
+
+**Layout:** Large hero chart at top, segmented control for timeframes, list of recent transactions at the bottom.
+
+**Key Elements:**
+- **Revenue Chart:** Soft, curved area chart in `#F27A54`, gradient fill fading to white. 
+- **Time Filter:** Segmented pill control (`Day`, `Week`, `Month`).
+- **Transaction List Item:** Left-aligned icon (boarding vs. retail), Title (`Max's Stay`), Right-aligned amount (`$120.00`).
+
+**Interactions:**
+- **Drag on Chart:** Scrubbing displays exact value tooltips for specific days.
+
+### Activity & Tasks
+
+**Purpose:** Operational checklist and staff communication log.
+
+**Layout:** Vertical timeline layout with sticky date headers.
+
+**Key Elements:**
+- **AI Task Card:** `#FFEDD9` background, bold priority text (`High Priority`), checkbox.
+- **Activity Log Item:** Small 32px staff avatar, action text ("Sarah fed the Large Dogs block"), timestamp ("10 mins ago").
+
+**Interactions:**
+- **Tap Checkbox:** Plays a satisfying haptic pop, strikes through text, card fades to 50% opacity and collapses after 1.5s delay.
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3
+
+**Build Order:**
+1. **Dashboard** - Establishes the core bento grid layout, background color, and typography scale.
+2. **Hostel Occupancy** - Introduces the horizontal scrolling mechanics, avatar components, and pill filters.
+3. **Pet Profile** - Defines the bottom-sheet/modal behavior and detailed card components.
+4. **Sales & Insights** - Introduces chart integration and transaction list items.
+5. **Activity & Tasks** - Reuses components but introduces timeline logic and checkbox interactions.
+
+</details>

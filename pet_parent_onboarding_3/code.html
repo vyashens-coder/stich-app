@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Pet Parent Onboarding - Paw World</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Quicksand:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e0c0b1",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#582200",
+                    "on-tertiary-fixed": "#001e2f",
+                    "surface-tint": "#9d4300",
+                    "on-primary-fixed-variant": "#783200",
+                    "on-primary": "#ffffff",
+                    "surface": "#FFFBF0",
+                    "primary-fixed": "#ffdbca",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "inverse-surface": "#31312a",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#c9e6ff",
+                    "on-surface-variant": "#475569",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#341100",
+                    "on-secondary-container": "#1e293b",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "surface-container-highest": "#e2e8f0",
+                    "background": "#FFFBF0",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "surface-container-low": "#fcfaf2",
+                    "surface-bright": "#FFFBF0",
+                    "on-secondary-fixed": "#111c2d",
+                    "secondary-container": "#f1f5f9",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#f1eee3",
+                    "outline": "#cbd5e1",
+                    "surface-dim": "#f1eee3",
+                    "secondary": "#475569",
+                    "surface-container": "#f8fafd",
+                    "tertiary": "#006591",
+                    "secondary-fixed": "#d8e3fb",
+                    "inverse-primary": "#ffb690",
+                    "inverse-on-surface": "#f4f1e6",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1e293b",
+                    "on-background": "#1e293b",
+                    "primary-fixed-dim": "#ffb690",
+                    "on-tertiary-container": "#003650",
+                    "primary": "#F97316",
+                    "primary-container": "#F97316",
+                    "tertiary-container": "#09a4e8",
+                    "surface-variant": "#f1f5f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "24px",
+                    "section-gap": "32px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-pet": ["Quicksand"],
+                    "label-sm": ["Quicksand"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-8 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm16 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm24 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM20 18c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9z' fill='%23F97316' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-secondary-container h-16 flex items-center justify-between px-container-margin max-w-7xl mx-auto left-1/2 -translate-x-1/2">
+<div class="flex items-center gap-3">
+<button class="active:scale-95 transition-transform p-2 -ml-2">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-display-pet text-2xl text-primary font-extrabold tracking-tight">Paw World</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary">mic</span>
+</button>
+<div class="w-9 h-9 rounded-full bg-secondary-container overflow-hidden ring-2 ring-primary/20 p-0.5">
+<img alt="User Profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_2CKxiPNcVNY5ry6yNPE9p5Ed63Eui4XkbENy6y_9YDrZb2QWfxnGerTIjY-8Z5Mk77ZDmSaBkoI8wh5cynOYk4KUWHRJBasYMypDCL41jOWh4S9OF0K9YcW3Gz2NdjaboE38axlnEXDLHvCbDPhpgd0h-w7Z9YtOmNMEE6iPEX9dAMNradNudkzZ0cvnZMLSkA4SmSf6pA2No7fEfG5POqDmmvYQ0ZYZRFI_l0Bp6JnvlvxLJcaP8hq8vVKvhhcpkrC4j6nTFto"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-24 pb-32 px-container-margin max-w-2xl mx-auto space-y-section-gap">
+<!-- Header Section -->
+<div class="space-y-1">
+<h2 class="font-headline-lg-mobile text-3xl text-on-surface font-bold">Pet Parent Onboarding</h2>
+<p class="text-on-surface-variant text-lg">Register a new customer and their furry companion.</p>
+</div>
+<!-- Quick Scan Feature -->
+<section class="relative overflow-hidden bg-on-surface p-card-padding rounded-xl text-white flex items-center justify-between shadow-xl active:scale-[0.98] transition-all group cursor-pointer">
+<div class="relative z-10 space-y-1">
+<h3 class="font-headline-lg-mobile text-xl font-bold">Quick Scan</h3>
+<p class="text-sm opacity-70">Import data from vaccination card</p>
+</div>
+<div class="relative z-10 w-14 h-14 bg-primary rounded-full flex items-center justify-center pulse-animation">
+<span class="material-symbols-outlined text-white text-3xl">document_scanner</span>
+</div>
+<!-- Decorative Pattern -->
+<div class="absolute right-0 top-0 w-32 h-32 opacity-10 rotate-12 -mr-8 -mt-8">
+<span class="material-symbols-outlined text-[120px] text-white">pets</span>
+</div>
+</section>
+<!-- Form Section -->
+<form class="space-y-6">
+<!-- Owner Details Card -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border border-secondary-container space-y-6">
+<div class="flex items-center gap-3 pb-2">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h3 class="font-bold text-on-surface uppercase tracking-widest text-xs">Owner Information</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-bold text-xs text-on-surface-variant uppercase tracking-wider px-1">Owner Name</label>
+<input class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-on-surface transition-all" placeholder="e.g. Rahul Sharma" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-xs text-on-surface-variant uppercase tracking-wider px-1">WhatsApp Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-sm">+91</span>
+<input class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary h-12 pl-12 pr-4 text-on-surface transition-all" placeholder="98765 43210" type="tel"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Pet Details Card -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border border-secondary-container space-y-6">
+<div class="flex items-center gap-3 pb-2">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pets</span>
+</div>
+<h3 class="font-bold text-on-surface uppercase tracking-widest text-xs">Pet Information</h3>
+</div>
+<div class="space-y-6">
+<!-- Species Toggle -->
+<div class="flex p-1 bg-secondary-container rounded-full w-full">
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full bg-primary text-white shadow-sm transition-all duration-200" id="btn-dog" onclick="toggleSpecies('dog')" type="button">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="font-bold text-sm">Dog</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-on-surface-variant font-bold text-sm transition-all duration-200" id="btn-cat" onclick="toggleSpecies('cat')" type="button">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="font-bold text-sm">Cat</span>
+</button>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-xs text-on-surface-variant uppercase tracking-wider px-1">Pet Name</label>
+<input class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-on-surface transition-all" placeholder="e.g. Bruno" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-bold text-xs text-on-surface-variant uppercase tracking-wider px-1">Breed</label>
+<input class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-on-surface transition-all" placeholder="Golden Retriever" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-xs text-on-surface-variant uppercase tracking-wider px-1">Age (Years)</label>
+<input class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-on-surface transition-all" placeholder="2" type="number"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Special Care Notes -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border border-secondary-container space-y-4">
+<div class="flex items-center gap-3 pb-2">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">medical_services</span>
+</div>
+<h3 class="font-bold text-on-surface uppercase tracking-widest text-xs">Special Care &amp; Notes</h3>
+</div>
+<textarea class="w-full bg-surface border border-secondary-container rounded-DEFAULT focus:ring-2 focus:ring-primary focus:border-primary p-4 text-on-surface resize-none transition-all" placeholder="Allergies, medication, or behavioral notes..." rows="4"></textarea>
+</div>
+<!-- Submit Action -->
+<div class="pt-4">
+<button class="w-full bg-primary text-white py-5 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 active:scale-95 transition-all flex items-center justify-center gap-3" type="submit">
+                    Complete Registration
+                    <span class="material-symbols-outlined">check_circle</span>
+</button>
+<p class="text-center text-on-surface-variant text-sm mt-4 font-medium">By registering, you agree to our pet handling policies.</p>
+</div>
+</form>
+<!-- Contextual Card for Staff -->
+<div class="bg-primary/5 p-card-padding rounded-xl border border-primary/10 flex gap-4 items-start">
+<div class="bg-white p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary">tips_and_updates</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-on-surface text-sm">Pro Tip</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Double check the WhatsApp number to ensure automated appointment reminders are sent correctly.</p>
+</div>
+</div>
+</main>
+<script>
+        function toggleSpecies(type) {
+            const dogBtn = document.getElementById('btn-dog');
+            const catBtn = document.getElementById('btn-cat');
+            
+            if (type === 'dog') {
+                dogBtn.classList.add('bg-primary', 'text-white', 'shadow-sm');
+                dogBtn.classList.remove('text-on-surface-variant');
+                catBtn.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+                catBtn.classList.add('text-on-surface-variant');
+            } else {
+                catBtn.classList.add('bg-primary', 'text-white', 'shadow-sm');
+                catBtn.classList.remove('text-on-surface-variant');
+                dogBtn.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+                dogBtn.classList.add('text-on-surface-variant');
+            }
+        }
+
+        // Mock interaction for Form Submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">task_alt</span> Registered Successfully!';
+                btn.classList.replace('bg-primary', 'bg-on-surface');
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-on-surface', 'bg-primary');
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

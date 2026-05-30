@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Insights | Paw World</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdbd0",
+                    "surface-container": "#edeeef",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary": "#675c5c",
+                    "on-primary-fixed": "#2c160e",
+                    "on-secondary-fixed": "#221a1a",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-secondary-container": "#6d6262",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#4e4445",
+                    "inverse-surface": "#2e3132",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "outline": "#827470",
+                    "on-background": "#191c1d",
+                    "surface-dim": "#d9dadb",
+                    "surface-tint": "#77574d",
+                    "on-tertiary-container": "#a0bab7",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#efdfdf",
+                    "secondary-fixed-dim": "#d2c3c3",
+                    "on-surface-variant": "#504441",
+                    "tertiary": "#1c3433",
+                    "tertiary-container": "#334b49",
+                    "tertiary-fixed": "#cde8e5",
+                    "primary": "#442a22",
+                    "inverse-primary": "#e7bdb1",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#d4c3be",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#d4ada1",
+                    "background": "#f8f9fa",
+                    "primary-container": "#5d4037",
+                    "secondary-fixed": "#efdfdf",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fa;
+            color: #191c1d;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(93, 64, 55, 0.02) 0%, transparent 10%),
+                radial-gradient(circle at 90% 80%, rgba(93, 64, 55, 0.02) 0%, transparent 10%);
+            background-attachment: fixed;
+        }
+
+        .paw-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-9 6c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z' fill='%23442a22' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright min-h-screen">
+<div class="paw-pattern"></div>
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface-bright shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-base w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly veterinary administrator in a modern office. He has a warm smile and is wearing a clean, professional uniform. The lighting is bright and natural, reflecting a high-end corporate pet care environment with soft neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8WP4RXIoyYfTee5tlrjReS31bFJqRn6Ay58qUlBKECvS-aOcx7MwbqLTB_bzMNV3SA13HxRQPq904imPigwLZK4bjq5EaxlGYJyy4u9MIkmDZUtJvylLS7oeMMaenAilsH8f0Q7GvGlbnxUgkHG-8Mry16VnjyUx-qr4wi6HqoqqWzwfnwmm8fRHiK956ExvpTr3jwoEaUPMKZKPnEuU4P_tl4wWCTSxWDTX0qf3-3pulB933vNYP92yVuiQZNN040-rJGVN5y9M"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Paw World</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-secondary hover:opacity-80 transition-opacity active:scale-95">notifications</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg pb-32">
+<!-- Dashboard Header -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest opacity-60">Analytics Overview</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mt-xs">Financial Insights</h2>
+</div>
+<div class="flex gap-sm">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md flex items-center gap-xs active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">download</span> Export Report
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Paw AI Profit Projection (Featured Bento Box) -->
+<div class="md:col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-card bg-secondary-container rounded-xl p-lg shadow-[0px_4px_20px_rgba(93,64,55,0.06)] relative overflow-hidden h-full">
+<div class="absolute -right-8 -top-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]">psychology</span>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="bg-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container">auto_awesome</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Paw AI Projection</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-sm">Projected Profit Growth</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg leading-relaxed">Based on current booking velocity, we anticipate a 24.5% increase in revenue for Q4.</p>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-primary">$142.8k</span>
+<span class="font-label-md text-label-md text-tertiary flex items-center">+12%</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/30">
+<button class="text-primary font-label-md flex items-center gap-xs hover:gap-sm transition-all">
+                            View AI Breakdown <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Revenue Trend Chart -->
+<div class="md:col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(93,64,55,0.06)] h-full">
+<div class="flex items-center justify-between mb-xl">
+<h3 class="font-headline-sm text-headline-sm text-primary">Monthly Revenue Trend</h3>
+<div class="flex gap-xs bg-surface-container rounded-full p-1">
+<button class="px-md py-1 rounded-full text-caption bg-surface-container-lowest shadow-sm text-primary">6M</button>
+<button class="px-md py-1 rounded-full text-caption text-secondary">1Y</button>
+</div>
+</div>
+<div class="flex items-end justify-between h-64 gap-md px-md">
+<!-- Chart Bars -->
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 45%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 60%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 55%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary-container/60 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 80%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 70%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm group">
+<div class="w-full bg-surface-container rounded-t-lg relative flex items-end h-full">
+<div class="chart-bar w-full bg-primary rounded-t-lg" style="height: 95%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-2 py-1 rounded text-caption font-bold">$24k</div>
+</div>
+</div>
+<span class="font-caption text-caption text-primary font-bold">Jun</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Revenue Sources Progress -->
+<div class="md:col-span-12 lg:col-span-5">
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(93,64,55,0.06)]">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xl">Revenue Sources</h3>
+<div class="space-y-lg">
+<div class="space-y-xs">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-primary font-medium">Pet Hostel &amp; Boarding</span>
+<span class="font-label-md text-label-md text-primary">$45,200</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3">
+<div class="bg-primary-container h-full rounded-full w-[65%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-primary font-medium">Retail &amp; Inventory</span>
+<span class="font-label-md text-label-md text-primary">$28,900</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3">
+<div class="bg-primary h-full rounded-full w-[45%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-primary font-medium">Medical Services</span>
+<span class="font-label-md text-label-md text-primary">$18,400</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3">
+<div class="bg-outline h-full rounded-full w-[30%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-primary font-medium">Grooming Packages</span>
+<span class="font-label-md text-label-md text-primary">$12,500</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3">
+<div class="bg-secondary-container h-full rounded-full w-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- High-Value Transactions -->
+<div class="md:col-span-12 lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(93,64,55,0.06)]">
+<div class="flex items-center justify-between mb-xl">
+<h3 class="font-headline-sm text-headline-sm text-primary">High-Value Transactions</h3>
+<button class="text-primary font-label-md underline">View All</button>
+</div>
+<div class="space-y-gutter">
+<div class="flex items-center justify-between p-md rounded-lg border border-surface-container hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">VIP Golden Retriever Boarding</h4>
+<p class="font-caption text-caption text-secondary">ID: #TRX-9402 • June 12, 2024</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-primary font-extrabold">$2,450.00</div>
+<span class="px-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">Completed</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-md rounded-lg border border-surface-container hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">Full Surgery Package</h4>
+<p class="font-caption text-caption text-secondary">ID: #TRX-9388 • June 11, 2024</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-primary font-extrabold">$1,890.00</div>
+<span class="px-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">Completed</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-md rounded-lg border border-surface-container hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">Premium Retail Restock</h4>
+<p class="font-caption text-caption text-secondary">ID: #TRX-9352 • June 10, 2024</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-primary font-extrabold">$1,220.00</div>
+<span class="px-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-sm bg-surface-container-lowest dark:bg-surface-container shadow-[0px_-4px_20px_rgba(93,64,55,0.06)]">
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-primary rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md mt-1">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-md text-label-md mt-1">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="font-label-md text-label-md mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-md text-label-md mt-1">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for chart bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

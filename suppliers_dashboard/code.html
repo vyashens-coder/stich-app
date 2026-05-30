@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw World | Suppliers Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-tertiary-container": "#a0bab7",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#442a22",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "surface-tint": "#77574d",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "secondary-fixed": "#efdfdf",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "outline": "#827470",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-container": "#6d6262",
+                        "surface-dim": "#d9dadb",
+                        "secondary-container": "#efdfdf",
+                        "on-primary-container": "#d4ada1",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#ffdbd0",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#504441",
+                        "error": "#ba1a1a",
+                        "tertiary": "#1c3433",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-container": "#5d4037",
+                        "tertiary-fixed": "#cde8e5",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#d4c3be",
+                        "on-secondary-fixed": "#221a1a",
+                        "on-primary-fixed": "#2c160e",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "secondary": "#675c5c",
+                        "on-tertiary-fixed-variant": "#334b49"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "24px": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "lg": "48px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#d4c3be 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-4">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Paw World</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-primary font-bold hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Inventory</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a pet store manager in a brightly lit, modern retail environment. They are wearing a stylish dark brown polo shirt with a subtle Paw World logo. The background is softly blurred, showing hints of high-end pet accessories and warm wooden shelving. The lighting is soft and natural, emphasizing a calm and professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBe0A8pS_D5rzF0ph39whLE2gH1Oh1QkmaDX2DF6GhUhUiKaifLJu9YnMVCxx8B4cMC5ac-N4RrNNKtoBFxwFJam9Ca8wHZBucfmwO20UjWGUjFJhWovgrrL3OmiTEGP-lULaiPw3faagKwpLqV66fIJX4tubhhrzjajn8mwXMZ_gngj4M7wln5UwAfDvHf6dV8-eA_mOUQfOOlCrBCD4SoRnRhv12s2_2VVMQQI90UnlbTD9BDjI2QMuBVbqtS3j_LPReN77HPak"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:scale-110 transition-transform">settings</span>
+</div>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary text-3xl">menu</span>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-8 pb-32">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-lg">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary mb-1">Suppliers</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your global vendor relationships and procurement.</p>
+</div>
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-body-md text-body-md" placeholder="Search Vendors" type="text"/>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform cursor-default">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-xl">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant">store</span>
+</div>
+<span class="font-caption text-caption text-primary bg-primary-fixed px-2 py-1 rounded-full">+2 this month</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Total Vendors</h3>
+<p class="font-headline-sm text-headline-sm text-primary">14</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform cursor-default">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-fixed rounded-xl">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">local_shipping</span>
+</div>
+<span class="font-caption text-caption text-tertiary">All on track</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Active Orders</h3>
+<p class="font-headline-sm text-headline-sm text-primary">3</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform cursor-default">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container rounded-xl">
+<span class="material-symbols-outlined text-on-primary">payments</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Last 30 days</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Monthly Spend</h3>
+<p class="font-headline-sm text-headline-sm text-primary">$12,450.00</p>
+</div>
+</div>
+<!-- Active Reorders Highlight -->
+<section class="mb-lg">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Active Reorders</h2>
+</div>
+<div class="bg-primary-container text-on-primary-container p-6 rounded-24px flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
+<!-- Abstract Pattern Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full -translate-y-1/2 translate-x-1/2 opacity-20"></div>
+<div class="flex items-center gap-6 z-10">
+<div class="w-16 h-16 rounded-2xl bg-on-primary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-4xl text-on-primary">inventory_2</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-primary">Purely Organic Treats</p>
+<p class="font-body-md text-body-md text-on-primary/80">Shipment #PO-99281 • ETA: Thursday, Oct 24</p>
+</div>
+</div>
+<button class="z-10 bg-on-primary-fixed text-primary-fixed-dim px-8 py-3 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+                    Track Order
+                </button>
+</div>
+</section>
+<!-- Vendor List -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary">Major Suppliers</h2>
+<button class="text-primary font-bold font-label-md text-label-md flex items-center gap-1 hover:underline">
+                    View All Vendors
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Vendor Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex flex-col h-full border border-transparent hover:border-outline-variant transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="bg-tertiary-fixed text-tertiary font-label-md text-[10px] uppercase px-2 py-1 rounded-lg">Active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Global Pet Nutrition</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                        Food &amp; Supplements
+                    </p>
+<div class="mt-auto pt-6 border-t border-surface-variant flex justify-between items-center">
+<div>
+<p class="font-caption text-caption text-outline">Last Order</p>
+<p class="font-label-md text-label-md text-on-surface">Oct 12, 2023</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Vendor Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex flex-col h-full border border-transparent hover:border-outline-variant transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed font-label-md text-[10px] uppercase px-2 py-1 rounded-lg">Reorder</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Purely Organic Treats</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                        Organic Snacks
+                    </p>
+<div class="mt-auto pt-6 border-t border-surface-variant flex justify-between items-center">
+<div>
+<p class="font-caption text-caption text-outline">Last Order</p>
+<p class="font-label-md text-label-md text-on-surface">In Transit</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Vendor Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-24px shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex flex-col h-full border border-transparent hover:border-outline-variant transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-[10px] uppercase px-2 py-1 rounded-lg">Pending</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Comfort Bedding Co.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                        Accessories &amp; Textiles
+                    </p>
+<div class="mt-auto pt-6 border-t border-surface-variant flex justify-between items-center">
+<div>
+<p class="font-caption text-caption text-outline">Last Order</p>
+<p class="font-label-md text-label-md text-on-surface">Sep 28, 2023</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-1">inventory_2</span>
+<span class="font-label-md text-[10px]">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-1">notifications</span>
+<span class="font-label-md text-[10px]">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined mb-1">barcode_scanner</span>
+<span class="font-label-md text-[10px]">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="font-label-md text-[10px]">Audits</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.classList.add('scale-95');
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('mouseup', () => {
+                card.classList.remove('scale-95');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-95');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+            searchInput.parentElement.style.transition = 'transform 0.3s ease';
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,204 @@
+# Editorial Serenity
+
+## Product Overview
+
+**The Pitch:** A wellness-focused pet management platform that replaces chaotic spreadsheets with a calming, editorial-style interface. It turns operational data into thoughtful pet narratives, reducing cognitive load for caregivers.
+
+**For:** Boutique pet resort staff and veterinary technicians who manage high-touch animal care and value a stress-free environment.
+
+**Device:** mobile
+
+**Design Direction:** A soft-serene aesthetic mimicking high-end lifestyle magazines. Features ample whitespace, sophisticated serif typography, and a calming palette of sage and terracotta to foster emotional connection and reduce staff burnout.
+
+**Inspired by:** Kinfolk Magazine, The Sill, modern meditation apps.
+
+---
+
+## Screens
+
+- **Daily Journal (Dashboard):** Overview of the day's care tasks presented as a serene daily briefing.
+- **Pet Dossier (Profile):** Deep-dive into a specific pet's personality, routines, and current wellness metrics.
+- **Care Logging:** Frictionless, minimalist input for feeding, medication, and mood updates.
+- **Wellness Archive:** Historical view of a pet's stay, formatted like a beautiful diary.
+
+---
+
+## Key Flows
+
+**Morning Wellness Check:** Staff records a pet's morning routine.
+
+1. User is on **Daily Journal** -> sees list of pets awaiting morning checks
+2. User taps **Luna's Card** -> opens **Pet Dossier**
+3. User taps **Log Wellness** -> opens **Care Logging** modal
+4. User selects `Ate Full Meal` and `Calm Mood` -> saves entry
+5. Returns to **Daily Journal** with Luna's card subtly marked complete.
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+- **Primary:** `#B95F4B` - Terracotta (Buttons, active tabs, primary CTAs)
+- **Background:** `#F9F8F6` - Warm Alabaster (App background)
+- **Surface:** `#FFFFFF` - Crisp White (Cards, floating modals)
+- **Text:** `#2C332A` - Deep Forest (Primary body and headings)
+- **Muted:** `#8A9286` - Dusty Sage (Secondary text, borders, inactive icons)
+- **Accent:** `#A4B49C` - Soft Sage (Highlight tags, success states, subtle backgrounds)
+
+## Typography
+
+Distinctive, editorial-first typography prioritizing reading comfort over generic UI patterns.
+
+- **Headings:** `Newsreader`, 400 (Italic accents), 24-36px, tight tracking (`-0.02em`)
+- **Body:** `Karla`, 400, 16px, relaxed line height (`1.6`)
+- **Small text:** `Karla`, 500, 13px, uppercase tracking (`0.05em`)
+- **Buttons:** `Karla`, 600, 15px
+
+**Style notes:** Avoid heavy drop shadows; rely on hairline borders (`1px solid #E6E4E0`) for separation. Generous padding (`24px` minimum). 12px border radius for imagery, but sharp 0px corners for editorial text boxes.
+
+## Design Tokens
+
+```css
+:root {
+  --color-terracotta: #B95F4B;
+  --color-alabaster: #F9F8F6;
+  --color-white: #FFFFFF;
+  --color-forest: #2C332A;
+  --color-dusty-sage: #8A9286;
+  --color-soft-sage: #A4B49C;
+  --color-border: #E6E4E0;
+  
+  --font-serif: 'Newsreader', serif;
+  --font-sans: 'Karla', sans-serif;
+  
+  --radius-img: 12px;
+  --radius-ui: 0px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### Daily Journal
+
+**Purpose:** The central dashboard for staff to view today's required care routines.
+
+**Layout:** Vertical scrolling feed. Date header fixed at top. "Needs Attention" highlighted at the top, followed by chronological tasks.
+
+**Key Elements:**
+- **Date Header:** Large serif typography (`"Tuesday, Oct 12"`), right-aligned staff avatar.
+- **Focus Card:** Full-width card highlighting the most urgent task. Soft sage background, terracotta action button.
+- **Task List:** Minimalist rows. Pet avatar (circle, 48px), serif pet name, sans-serif task description.
+
+**States:**
+- **Empty:** "All quiet. The day is yours." illustration (minimalist line art).
+- **Loading:** Gentle fade-in of skeleton text bars, no spinning wheels.
+- **Error:** Subtle toast at bottom: "Unable to sync journal. Working offline."
+
+**Components:**
+- **Task Row:** 72px height, `#FFFFFF` background, bottom border `#E6E4E0`.
+- **Status Pill:** 24px height, `#A4B49C` background, `#2C332A` text.
+
+**Interactions:**
+- **Swipe Right:** Marks task as complete, reveals terracotta background with check icon.
+- **Tap Row:** Expands smoothly into Pet Dossier.
+
+**Responsive:**
+- **Mobile:** 100% width cards, 16px side padding.
+
+### Pet Dossier
+
+**Purpose:** A comprehensive, magazine-style profile of a single pet.
+
+**Layout:** Full-bleed hero image at top, overlapping title card, followed by organized sections (Personality, Health, Diet).
+
+**Key Elements:**
+- **Hero Portrait:** 350px height, 100% width, soft gradient overlay at bottom.
+- **Nameplate:** Overlaps image by 40px. White background, bold serif name, italicized breed/age.
+- **Personality Tags:** Comma-separated list (`"Shy", "Treat-motivated"`), uppercase Karla, soft sage text.
+- **Metrics Grid:** 2-column grid for Weight, Temp, Last Walk. Hairline borders.
+
+**States:**
+- **Empty:** Placeholder elegant line-drawing of a generic dog/cat.
+- **Loading:** Image placeholder fades from light sage to alabaster.
+
+**Components:**
+- **Metric Block:** 80px height, bordered top/left. Label in 13px muted uppercase, value in 24px serif.
+- **Log CTA:** Fixed at bottom right. Floating circle (64px), `#B95F4B` background, white '+' icon.
+
+**Interactions:**
+- **Scroll:** Hero image moves at 0.5x speed (parallax). Header condenses to sticky white bar with pet name.
+- **Tap CTA:** Opens Care Logging modal via bottom sheet slide-up.
+
+### Care Logging
+
+**Purpose:** Quick, frictionless input for completing tasks.
+
+**Layout:** Bottom sheet modal covering 80% of screen height.
+
+**Key Elements:**
+- **Category Tabs:** Minimal text links (Feeding, Meds, Mood). Active state gets 2px terracotta underline.
+- **Mood Slider:** Continuous slider with 5 distinct snap points (Anxious to Joyful).
+- **Notes Area:** Borderless `textarea`, dusty sage placeholder text.
+
+**States:**
+- **Empty:** N/A (input form).
+- **Loading:** Save button text changes to "Recording...".
+- **Error:** Shake animation on the specific field failing validation.
+
+**Components:**
+- **Tab:** 40px height, 16px padding.
+- **Primary Button:** 56px height, 100% width, `#B95F4B` background, centered text.
+
+**Interactions:**
+- **Drag Down:** Dismisses modal.
+- **Tap Save:** Modal slides down, success toast appears on Dossier screen.
+
+### Wellness Archive
+
+**Purpose:** Historical timeline of a pet's stay.
+
+**Layout:** Left-aligned vertical timeline with date markers.
+
+**Key Elements:**
+- **Timeline Line:** 2px vertical line, `#E6E4E0`, running down left side (24px from edge).
+- **Entry Nodes:** 12px terracotta dots on the line.
+- **Entry Cards:** Offset to the right. Contains timestamp, entry type, and brief notes in serif italic.
+
+**States:**
+- **Empty:** "The archive is waiting for its first entry."
+- **Loading:** Sequential fade-in of timeline nodes from top to bottom.
+
+**Components:**
+- **Archive Card:** No background, purely typographic layout. 16px bottom margin.
+
+**Interactions:**
+- **Tap Node:** Expands card to show full notes and photo if attached.
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3
+
+**Build Order:**
+1. **Design System Configuration:** Setup `tailwind.config.js` with exact colors, custom fonts (Newsreader, Karla), and spacing tokens.
+2. **Daily Journal:** Establishes the core list layout, header typography, and global background color.
+3. **Pet Dossier:** Establishes the editorial layout (overlapping elements, full-bleed images, metric grids).
+4. **Care Logging Modal:** Builds the interactive bottom-sheet mechanics and form elements.
+5. **Wellness Archive:** Reuses typography but introduces the timeline component.
+
+</details>

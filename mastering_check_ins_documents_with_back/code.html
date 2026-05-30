@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Training Module: Document Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "outline": "#827470",
+                "primary-fixed-dim": "#e7bdb1",
+                "on-background": "#191c1d",
+                "tertiary-fixed-dim": "#b1ccc9",
+                "surface": "#f8f9fa",
+                "on-surface-variant": "#504441",
+                "inverse-on-surface": "#f0f1f2",
+                "on-primary-fixed-variant": "#5d4037",
+                "on-secondary-fixed": "#221a1a",
+                "on-primary-fixed": "#2c160e",
+                "surface-container-high": "#e7e8e9",
+                "surface-container-lowest": "#ffffff",
+                "primary-container": "#5d4037",
+                "on-secondary-container": "#6d6262",
+                "inverse-surface": "#2e3132",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#e7bdb1",
+                "surface-bright": "#f8f9fa",
+                "secondary-fixed": "#efdfdf",
+                "surface-tint": "#77574d",
+                "on-error": "#ffffff",
+                "tertiary-container": "#334b49",
+                "surface-dim": "#d9dadb",
+                "surface-container": "#edeeef",
+                "error": "#ba1a1a",
+                "secondary-container": "#efdfdf",
+                "secondary": "#675c5c",
+                "on-tertiary-fixed-variant": "#334b49",
+                "on-secondary": "#ffffff",
+                "on-tertiary-container": "#a0bab7",
+                "tertiary": "#1c3433",
+                "surface-variant": "#e1e3e4",
+                "background": "#f8f9fa",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#cde8e5",
+                "secondary-fixed-dim": "#d2c3c3",
+                "surface-container-low": "#f3f4f5",
+                "on-surface": "#191c1d",
+                "surface-container-highest": "#e1e3e4",
+                "on-secondary-fixed-variant": "#4e4445",
+                "on-primary": "#ffffff",
+                "primary": "#442a22",
+                "on-primary-container": "#d4ada1",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed": "#061f1e",
+                "primary-fixed": "#ffdbd0",
+                "outline-variant": "#d4c3be"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "80px",
+                "lg": "48px",
+                "md": "24px",
+                "base": "8px",
+                "xs": "4px",
+                "sm": "12px",
+                "margin-mobile": "16px",
+                "margin-desktop": "64px",
+                "gutter": "24px"
+            },
+            "fontFamily": {
+                "label-md": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "caption": ["Plus Jakarta Sans"],
+                "headline-sm": ["Plus Jakarta Sans"],
+                "display-lg-mobile": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#d4c3be 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .scanner-beam {
+            height: 2px;
+            background: #442a22;
+            box-shadow: 0 0 15px #442a22;
+            animation: scan 3s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0%, 100% { top: 0%; }
+            50% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-on-background z-50 shadow-none">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">Mastering Check-ins</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-md pb-32">
+<!-- Progress Indicator Section -->
+<div class="mb-lg">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-md text-label-md text-primary">Step 2 of 4</span>
+<span class="font-caption text-caption text-on-surface-variant">50% Completed</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/2 transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Instructions -->
+<div class="lg:col-span-5 flex flex-col justify-center">
+<div class="mb-md">
+<span class="inline-block px-3 py-1 rounded-xl bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md mb-base">MODULE 02</span>
+<h2 class="font-headline-md text-headline-md text-primary mb-base">Step 2: Document Scan</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Learn to efficiently process incoming guests by validating their health documentation. Our built-in OCR (Optical Character Recognition) technology automates the tedious parts of manual entry.
+                    </p>
+</div>
+<div class="space-y-base mb-lg">
+<div class="flex items-start gap-sm p-base rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0 group-hover:bg-primary-fixed">
+<span class="material-symbols-outlined">center_focus_strong</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Align the Document</p>
+<p class="font-caption text-caption text-on-surface-variant">Ensure the vaccination certificate is centered within the frame.</p>
+</div>
+</div>
+<div class="flex items-start gap-sm p-base rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0 group-hover:bg-primary-fixed">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Extract Dates</p>
+<p class="font-caption text-caption text-on-surface-variant">The system will automatically highlight and pull vaccination dates for extraction.</p>
+</div>
+</div>
+</div>
+<div class="p-md rounded-xl bg-primary-fixed/30 border-l-4 border-primary" style="opacity: 0.5;">
+<p class="font-body-md text-body-md text-on-primary-fixed-variant italic">
+                        "Ensure vaccination records are valid for the entire stay."
+                    </p>
+</div>
+</div>
+<!-- Right Column: Visual Mockup -->
+<div class="lg:col-span-7">
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(93,64,55,0.06)] bg-surface-container-lowest flex items-center justify-center group">
+<!-- Base Scanning Interface Mockup -->
+<div class="absolute inset-0 bg-surface-container">
+<img class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A professional close-up of a hand holding a modern medical vaccination certificate under a high-tech scanning device. The scene is bathed in soft, bright light-mode studio lighting with a clean cloud white and warm brown aesthetic. The certificate shows clear, legible typography and official seals. Overlaying the image are subtle digital holographic UI elements including a green success checkmark and scanning boundary lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJNBc6OKbjnlZ3jiN5rzRkuIUfGGEtOtUho1oEpKjueAVrjOVw8YaHtJyMuM_IN_ytXgqAv50Cc3kfsDH1bSSHJ_rioGrZqEEix0MmL94EHeniIpbbi-U2ArIF8c_XgYhcO0oaNtCuSDCD2DZZ6hZGXXdBlvRe9nTDXuLHuwP3GXjDF2YCSAGMAqYZR8C2HhCZCYi5pottGv1hSCQ10QR43b6_bqFcDcnbprEnZl13kKIwYqtPgqXGtV1o0bUpZoePptogWkhTXvk"/>
+</div>
+<!-- Scan UI Overlays -->
+<div class="absolute inset-0 border-[24px] border-black/10 pointer-events-none"></div>
+<!-- Viewfinder -->
+<div class="relative w-3/4 h-2/3 border-2 border-dashed border-white/50 rounded-lg flex items-center justify-center">
+<div class="absolute inset-0 scanner-beam"></div>
+<!-- Success Indicator -->
+<div class="bg-white/90 glass-card px-4 py-2 rounded-full flex items-center gap-2 shadow-lg animate-bounce mt-xl">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">Vaccination Dates Detected</span>
+</div>
+</div>
+<!-- OCR Highlight Boxes (Simulated) -->
+<div class="absolute top-[30%] left-[25%] w-32 h-6 border border-primary bg-primary/20 rounded" style="opacity: 1;"></div>
+<div class="absolute top-[45%] left-[40%] w-48 h-6 border border-primary bg-primary/20 rounded" style="opacity: 0.5;"></div>
+<!-- Corner Accents -->
+<div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" style="opacity: 0.5;"></div>
+<div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary" style="opacity: 0.5;"></div>
+<div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary" style="opacity: 1;"></div>
+<div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary" style="opacity: 1;"></div>
+</div>
+<div class="mt-md flex justify-end gap-sm">
+<button class="px-md py-sm rounded-lg font-label-md text-label-md text-primary bg-secondary-fixed hover:opacity-80 active:scale-95 transition-all">
+                        Retake Tutorial
+                    </button>
+<button class="px-md py-sm rounded-lg font-label-md text-label-md bg-[#5D4037] text-white flex items-center gap-xs hover:opacity-90 active:scale-95 transition-all shadow-md" onclick="window.location.href='{{DATA:SCREEN:SCREEN_20}}'">
+                        Begin Scan Test
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-[72px] px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-md text-label-md mt-1">Greeting</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+<span class="font-label-md text-label-md mt-1">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">bedroom_child</span>
+<span class="font-label-md text-label-md mt-1">Room</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md mt-1">Review</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the OCR scanner boxes
+        document.addEventListener('DOMContentLoaded', () => {
+            const boxes = document.querySelectorAll('.border-primary');
+            setInterval(() => {
+                boxes.forEach(box => {
+                    box.style.opacity = Math.random() > 0.5 ? '1' : '0.5';
+                });
+            }, 500);
+        });
+    </script>
+</body></html>

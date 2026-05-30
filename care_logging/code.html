@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Care Logging - Editorial Serenity</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#5D4037",
+              "background-light": "#f8f9fa",
+              "background-dark": "#2C160E",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"],
+              "sans": ["Karla", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem", 
+              "lg": "1rem", 
+              "xl": "1.5rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom styles for the mood slider to match the elegant aesthetic */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #5D4037; /* primary */
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(236, 63, 24, 0.3);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:active {
+            transform: scale(1.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e5e5e5; /* neutral-200 */
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-sans text-neutral-900 antialiased selection:bg-primary/20">
+<!-- App Background Simulation (The view behind the modal) -->
+<div class="fixed inset-0 z-0">
+<div class="h-full w-full bg-cover bg-center opacity-40 blur-sm" data-alt="A serene, minimalist living space featuring a soft linen sofa and a large potted monstera plant bathed in warm, diffused morning sunlight. The aesthetic is extremely clean, light-mode editorial, emphasizing whites, light warm greys, and subtle sage greens. The mood is calm, restorative, and sophisticated." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3NTsUGthYYB30MQN10iDUKeyQG_vMy13R_8y4XTP9M5EP_JmSsxkwVAkqXorEDx8W1zs_TjjRgYgTcxXkOELEsMLH_yaVCT21f90PqX0suQ_ZdJ2UhcCv-9Y2bAXDQdiZ2biuvyQclD3811SHrTqPuERD2YhBYWBFkDxRMfU08I__6W-42XTVVzQFPp1nlM-Fh39-JHWStnPTH7xGxicyZszLHHgNWz1stSaH8wnd8laEJTHcbks9ZRyHj7wOzAP_eDfMKoy1CdE');">
+</div>
+</div>
+<!-- BottomSheetHandle Shared Component Structure -->
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-transparent group/design-root overflow-hidden z-10">
+<div class="flex absolute top-0 left-0 h-full w-full flex-col justify-end items-stretch bg-black/40 backdrop-blur-[2px] transition-opacity duration-300">
+<!-- Modal Container: Covering ~80% of screen height -->
+<div class="flex flex-col items-stretch bg-white rounded-t-3xl shadow-2xl h-[751px] transform transition-transform duration-300 translate-y-0">
+<!-- Handle -->
+<button class="flex h-6 w-full items-center justify-center pt-2 pb-1 cursor-grab active:cursor-grabbing">
+<div class="h-1.5 w-12 rounded-full bg-neutral-200"></div>
+</button>
+<!-- Header & Tabs -->
+<div class="flex-none">
+<h3 class="text-neutral-900 font-display tracking-tight text-3xl font-medium leading-tight px-6 text-center pb-4 pt-4">Log Wellness for Luna</h3>
+<div class="pb-2">
+<div class="flex border-b border-neutral-200 px-6 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-neutral-400 pb-3 pt-2 flex-1 hover:text-neutral-600 transition-colors" href="#">
+<p class="text-sm font-medium leading-normal tracking-wide uppercase">Feeding</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-neutral-400 pb-3 pt-2 flex-1 hover:text-neutral-600 transition-colors" href="#">
+<p class="text-sm font-medium leading-normal tracking-wide uppercase">Meds</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-primary text-primary pb-3 pt-2 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide uppercase">Mood</p>
+</a>
+</div>
+</div>
+</div>
+<!-- Form Content Area -->
+<div class="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-10">
+<!-- Mood Slider Section -->
+<section class="flex flex-col gap-6">
+<header class="flex justify-between items-end">
+<h4 class="font-display text-xl text-neutral-800">Current Mood</h4>
+<span class="text-xs font-medium text-neutral-400 tracking-widest uppercase" id="mood-value-display">Content</span>
+</header>
+<div class="relative w-full pt-4 pb-8">
+<input class="w-full appearance-none bg-transparent" id="mood-slider" max="5" min="1" step="1" type="range" value="3"/>
+<!-- Snap Point Visuals & Labels -->
+<div class="absolute w-full flex justify-between px-[10px] top-[26px] pointer-events-none">
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+</div>
+<div class="absolute w-full flex justify-between mt-4 text-xs font-medium text-neutral-400">
+<span>Anxious</span>
+<span>Joyful</span>
+</div>
+</div>
+</section>
+<!-- Divider -->
+<div class="h-px w-full bg-neutral-100"></div>
+<!-- Notes Section -->
+<section class="flex flex-col gap-3 flex-1">
+<h4 class="font-display text-xl text-neutral-800">Additional Notes</h4>
+<textarea class="w-full flex-1 min-h-[120px] resize-none border-none outline-none ring-0 p-0 text-neutral-700 placeholder:text-neutral-300 text-lg leading-relaxed bg-transparent focus:ring-0" placeholder="Any behavioral changes, unusual activities, or specific observations from today's session..."></textarea>
+</section>
+</div>
+<!-- Footer Action -->
+<div class="flex-none p-6 pb-8 bg-white border-t border-neutral-50/50">
+<button class="w-full h-14 bg-primary text-white rounded-lg font-semibold text-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="check">check</span>
+                        Save Entry
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction script for the mood slider label -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.getElementById('mood-slider');
+            const display = document.getElementById('mood-value-display');
+            
+            const moodLabels = {
+                1: "Anxious",
+                2: "Reserved",
+                3: "Content",
+                4: "Playful",
+                5: "Joyful"
+            };
+
+            slider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                display.textContent = moodLabels[val];
+                display.style.opacity = '0.5';
+                setTimeout(() => {
+                    display.style.opacity = '1';
+                    display.style.transition = 'opacity 0.2s ease-in-out';
+                }, 50);
+            });
+        });
+    </script>
+</body></html>

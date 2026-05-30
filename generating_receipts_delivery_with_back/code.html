@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Check-ins - Step 4: WhatsApp Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .success-check {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: dash 0.8s ease-in-out forwards;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#675c5c",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#827470",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#77574d",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary": "#1c3433",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "on-surface-variant": "#504441",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#a0bab7",
+                        "tertiary-fixed": "#cde8e5",
+                        "primary-container": "#5d4037",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "on-secondary-fixed": "#221a1a",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary-container": "#efdfdf",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#442a22",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-container": "#6d6262",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "outline-variant": "#d4c3be",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-on-background shadow-none z-50">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-variant/50 rounded-full p-2 transition-all active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">Mastering Check-ins</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full">Step 4 of 4</span>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-4xl mx-auto w-full px-margin-mobile md:px-margin-desktop py-lg space-y-lg">
+<!-- Header Section -->
+<section class="space-y-sm">
+<h2 class="font-headline-md text-headline-md text-primary">WhatsApp Delivery</h2>
+<p class="text-on-surface-variant max-w-2xl">Finalize the check-in process by sending a digital receipt directly to the guest's mobile device. This ensures a paperless, modern experience.</p>
+</section>
+<!-- Bento Layout for Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Step Instructions (Left Column) -->
+<div class="md:col-span-5 space-y-md">
+<div class="p-md rounded-xl bg-surface-container-low space-y-sm">
+<div class="flex items-center gap-base text-primary">
+<span class="material-symbols-outlined">info</span>
+<h3 class="font-label-md text-label-md">INSTRUCTIONS</h3>
+</div>
+<ul class="space-y-xs text-on-surface-variant">
+<li class="flex gap-xs"><span class="material-symbols-outlined text-sm">check_circle</span> 1. Review the auto-generated message.</li>
+<li class="flex gap-xs"><span class="material-symbols-outlined text-sm">check_circle</span> 2. Verify guest contact details.</li>
+<li class="flex gap-xs"><span class="material-symbols-outlined text-sm">check_circle</span> 3. Tap 'Finalize &amp; Send' to trigger WhatsApp.</li>
+</ul>
+</div>
+<!-- Action Card -->
+<div class="p-md rounded-xl bg-surface-container-lowest shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-outline-variant/30 space-y-lg" id="action-card">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">RECIPIENT NUMBER</label>
+<div class="flex items-center gap-base bg-surface-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-headline-sm">+1 (555) 012-3456</span>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-base shadow-lg" id="send-btn" onclick="alert('Receipt sent successfully via WhatsApp!'); triggerDelivery()">
+<span class="material-symbols-outlined">send</span>
+                        Finalize &amp; Send
+                    </button>
+</div>
+</div>
+<!-- Preview UI (Right Column) -->
+<div class="md:col-span-7">
+<div class="relative w-full aspect-[4/5] md:aspect-square bg-surface-dim rounded-2xl overflow-hidden border-8 border-surface-variant shadow-xl">
+<!-- WhatsApp Interface Simulation -->
+<div class="absolute inset-0 flex flex-col">
+<div class="bg-tertiary-container/20 p-sm flex items-center gap-sm border-b border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Jane Doe</p>
+<p class="text-[10px] text-on-surface-variant">Online</p>
+</div>
+</div>
+<!-- Chat Area -->
+<div class="flex-grow p-md overflow-y-auto space-y-md bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-repeat opacity-80" id="chat-content" style="background-color: #e5ddd5;">
+<!-- Delivery Status (Hidden initially) -->
+<div class="hidden flex flex-col items-center justify-center h-full animate-in fade-in duration-700" id="success-state">
+<div class="w-24 h-24 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-lg mb-4">
+<svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+<path class="success-check" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<p class="font-headline-sm text-primary text-center">Receipt Sent!</p>
+<p class="text-on-surface-variant text-center px-lg">The guest has been successfully checked in and notified.</p>
+</div>
+<!-- Message Bubble -->
+<div class="flex justify-start" id="message-bubble">
+<div class="bg-white p-base rounded-xl rounded-tl-none shadow-sm max-w-[85%] relative">
+<div class="text-[11px] font-bold text-primary mb-1 uppercase tracking-wider">Official Check-in Receipt</div>
+<div class="rounded-lg overflow-hidden mb-2">
+<img alt="A high-quality, professional digital receipt design displayed on a smartphone screen. The receipt features a clean, minimalist layout with Cloud White background and Dark Brown typography. It includes a stylish brand logo at the top, a QR code for quick access, and clearly organized booking details. The lighting is bright and airy, reflecting a modern corporate aesthetic with a touch of warmth." class="w-full object-cover" data-alt="A professional digital hotel receipt displayed on a sleek smartphone screen. The design is minimalist, utilizing a Cloud White background and elegant Dark Brown typography. A high-contrast QR code sits at the center of the receipt, surrounded by clearly defined sections for stay dates, room type, and guest name. The overall aesthetic is clean, corporate, and premium, suggesting a high-end service environment with soft, balanced lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5WbRJ6NWZy47eQc4N1qung059-eYhdX2-rZcClyF8Otjpm7bx1YBpD5bpWpk9l6PdxZ3FrJAWSqjV2so8-XkSp4ggu7QnL2ILxKt5LILi6tjYEUnGxXQbUrdEqxAeqAlBKW9yDzeUhplEyxA7XPnlwx2Lxq9Nt8Gkvuk1BtwVeAviNUjCUuwtAB9gLlYtHvmcxcBbtakRu7IPhA0_LfyUh0qO5FDhvgtFJy7Amjj1CE6DVYux9JG6GUIJ7P4YaZR4fyeb7UjmiyY"/>
+</div>
+<p class="text-body-md text-sm leading-tight text-on-surface">Hello Jane! Your check-in is complete. Room 402 is ready. Access code: **8821**.</p>
+<p class="text-[10px] text-right text-on-surface-variant mt-1">10:42 AM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-xl px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-md text-label-md">Greeting</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">bedroom_child</span>
+<span class="font-label-md text-label-md">Room</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Review</span>
+</a>
+</nav>
+<script>
+        function triggerDelivery() {
+            const btn = document.getElementById('send-btn');
+            const bubble = document.getElementById('message-bubble');
+            const success = document.getElementById('success-state');
+            const card = document.getElementById('action-card');
+
+            // Start loading state
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Sending...`;
+            btn.classList.add('opacity-50');
+
+            setTimeout(() => {
+                // Hide message bubble and action card elements
+                bubble.classList.add('hidden');
+                btn.parentElement.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                btn.parentElement.style.transition = 'all 0.5s ease-out';
+
+                // Show success state
+                success.classList.remove('hidden');
+                
+                // Final Button update
+                setTimeout(() => {
+                   card.innerHTML = `
+                    <div class="text-center py-md space-y-sm animate-in fade-in slide-in-from-bottom-2">
+                        <span class="material-symbols-outlined text-4xl text-primary">check_circle</span>
+                        <h4 class="font-headline-sm text-primary">All Done!</h4>
+                        <p class="text-on-surface-variant text-sm">Module "Mastering Check-ins" completed successfully.</p>
+                        <button onclick="window.location.reload()" class="mt-4 w-full py-2 border-2 border-primary text-primary rounded-lg font-label-md hover:bg-primary/5 transition-colors">Return to Dashboard</button>
+                    </div>
+                   `;
+                }, 600);
+            }, 1500);
+        }
+    </script>
+</body></html>

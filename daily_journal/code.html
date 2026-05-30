@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Daily Journal Log</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="../js/images.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "secondary-container": "#efdfdf",
+            "on-tertiary-container": "#a0bab7",
+            "tertiary": "#1c3433",
+            "surface-dim": "#d9dadb",
+            "on-surface-variant": "#504441",
+            "on-secondary-container": "#6d6262",
+            "tertiary-fixed": "#cde8e5",
+            "primary": "#442a22",
+            "on-secondary-fixed-variant": "#4e4445",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#e7bdb1",
+            "on-secondary-fixed": "#221a1a",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "on-primary-container": "#d4ada1",
+            "surface-tint": "#77574d",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "outline": "#827470",
+            "inverse-primary": "#e7bdb1",
+            "tertiary-container": "#334b49",
+            "surface": "#f8f9fa",
+            "primary-fixed": "#ffdbd0",
+            "secondary-fixed": "#efdfdf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#2c160e",
+            "surface-container-low": "#f3f4f5",
+            "secondary-fixed-dim": "#d2c3c3",
+            "primary-container": "#5d4037",
+            "on-primary-fixed-variant": "#5d4037",
+            "surface-container": "#edeeef",
+            "on-tertiary-fixed-variant": "#334b49",
+            "secondary": "#675c5c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1ccc9",
+            "on-tertiary-fixed": "#061f1e",
+            "outline-variant": "#d4c3be",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "4px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "lg": "48px",
+            "md": "24px"
+          },
+          "fontFamily": {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-color: #f8f9fa;
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .toast-popup {
+      animation: fadeInUp 0.3s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container min-h-screen p-4 flex flex-col justify-between">
+  <div>
+    <!-- Paw pattern background -->
+    <div class="paw-pattern"></div>
+
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+          <span class="material-symbols-outlined">menu_book</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">Daily Journal</h1>
+          <p class="text-xs text-on-surface-variant">Log Pet Mood, Feeding & Activities</p>
+        </div>
+      </div>
+      <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Operations</span>
+    </header>
+
+    <!-- Section Tabs (Dogs vs Cats) -->
+    <div class="flex gap-4 border-b border-surface-container px-4 mb-2">
+      <button id="section-dogs-btn" class="border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary flex items-center gap-2" onclick="switchSection('dogs')">
+        <span class="material-symbols-outlined text-sm flex items-center justify-center">pets</span> Dogs Section
+      </button>
+      <button id="section-cats-btn" class="border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2" onclick="switchSection('cats')">
+        <span class="material-symbols-outlined text-sm flex items-center justify-center">pets</span> Cats Section
+      </button>
+    </div>
+
+    <!-- Sub-navigation Tabs -->
+    <div class="flex border-b border-surface-container px-4 mb-6">
+      <button id="tab-notes-btn" class="border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary" onclick="switchTab('notes')">Daily Notes Log</button>
+      <button id="tab-tactile-btn" class="border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface" onclick="switchTab('tactile')">Tactile Care Logging</button>
+    </div>
+
+    <!-- Notes Tab Content -->
+    <div id="notesTabContent">
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Input Card (Left Column) -->
+        <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container space-y-5">
+          <h2 class="text-base font-bold text-primary border-b border-surface-container pb-2">New Journal Entry</h2>
+          
+          <!-- Pet Selector -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden bg-neutral-200 flex-shrink-0 border border-surface-container flex items-center justify-center relative">
+              <img id="petPhotoPreview" src="" class="w-full h-full object-cover hidden" />
+              <span id="petPhotoPlaceholder" class="material-symbols-outlined text-on-surface-variant text-3xl">pets</span>
+            </div>
+            <div class="flex-grow">
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Select Guest Pet</label>
+              <select id="petSelect" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" onchange="onPetSelected(this.value)">
+                <!-- populated dynamically -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Mood Selection -->
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-2">Pet Mood Cues</label>
+            <div class="flex flex-wrap gap-2" id="moodContainer">
+              <button onclick="setMood(this, 'Happy', '🐕')" class="mood-btn px-3 py-2 bg-surface-container text-primary font-bold text-xs rounded-xl hover:bg-secondary-container transition-colors flex items-center gap-1 border border-transparent">
+                🐕 Happy
+              </button>
+              <button onclick="setMood(this, 'Calm', '😴')" class="mood-btn px-3 py-2 bg-surface-container text-primary font-bold text-xs rounded-xl hover:bg-secondary-container transition-colors flex items-center gap-1 border border-transparent">
+                😴 Calm
+              </button>
+              <button onclick="setMood(this, 'Energetic', '⚡')" class="mood-btn px-3 py-2 bg-surface-container text-primary font-bold text-xs rounded-xl hover:bg-secondary-container transition-colors flex items-center gap-1 border border-transparent">
+                ⚡ Energetic
+              </button>
+              <button onclick="setMood(this, 'Shy', '🥺')" class="mood-btn px-3 py-2 bg-surface-container text-primary font-bold text-xs rounded-xl hover:bg-secondary-container transition-colors flex items-center gap-1 border border-transparent">
+                🥺 Shy
+              </button>
+              <button onclick="setMood(this, 'Restless', '⚠️')" class="mood-btn px-3 py-2 bg-surface-container text-primary font-bold text-xs rounded-xl hover:bg-secondary-container transition-colors flex items-center gap-1 border border-transparent">
+                ⚠️ Restless
+              </button>
+            </div>
+          </div>
+
+          <!-- Feeding & Water -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Food Eaten (%)</label>
+              <select id="foodIntake" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none">
+                <option value="100%">100% (Finished All)</option>
+                <option value="75%">75% (Most)</option>
+                <option value="50%">50% (Half)</option>
+                <option value="25%">25% (Nibbled)</option>
+                <option value="0%">0% (Refused)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Water Intake</label>
+              <select id="waterIntake" class="w-full bg-surface-container border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none">
+                <option value="Normal">Normal</option>
+                <option value="High">High / Thirsty</option>
+                <option value="Low">Low / Minimal</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Activity Notes -->
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Activity Notes / Care Log</label>
+            <textarea id="logNotes" rows="3" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Describe the pet's behavior, interactions with handlers, poop/pee details..."></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button onclick="saveLog()" class="w-full bg-primary text-on-primary font-bold py-3 px-6 rounded-xl hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-sm">save</span> Save Journal Log
+          </button>
+        </div>
+
+        <!-- History List (Right Column) -->
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-sm font-bold text-primary uppercase tracking-wider">Today's History Logs</h2>
+          <div id="historyContainer" class="space-y-3">
+            <!-- populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactile Care Logging Tab Content (Hidden by default) -->
+    <div id="tactileTabContent" class="hidden bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container max-w-3xl mx-auto space-y-6">
+      <div class="flex items-center gap-3 border-b border-surface-container pb-4">
+        <span class="material-symbols-outlined text-primary text-2xl">medical_services</span>
+        <div>
+          <h2 class="text-base font-bold text-primary">Detailed Wellness & Medication Log</h2>
+          <p class="text-xs text-on-surface-variant">Perform tactile checks and verify medicine administration</p>
+        </div>
+      </div>
+
+      <!-- Sync pet selection -->
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full overflow-hidden bg-neutral-200 flex-shrink-0 border border-surface-container flex items-center justify-center relative">
+          <img id="tactilePetPhotoPreview" src="" class="w-full h-full object-cover hidden" />
+          <span id="tactilePetPhotoPlaceholder" class="material-symbols-outlined text-on-surface-variant text-3xl">pets</span>
+        </div>
+        <div class="flex-grow">
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Select Guest Pet</label>
+          <select id="tactilePetSelect" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" onchange="onTactilePetSelected(this.value)">
+            <!-- populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Mood Slider from care_logging_branded -->
+      <div class="space-y-2">
+        <div class="flex justify-between items-center">
+          <label class="text-xs font-semibold text-on-surface-variant">Wellness / Stress Index</label>
+          <span class="text-xs font-bold text-primary bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full" id="mood-value-display">Content</span>
+        </div>
+        <div class="relative w-full pt-2 pb-6">
+          <input class="w-full appearance-none bg-transparent cursor-pointer" id="mood-slider" max="5" min="1" step="1" type="range" value="3" oninput="updateMoodSlider(this.value)"/>
+          <div class="absolute w-full flex justify-between px-[6px] top-[14px] pointer-events-none">
+            <div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+            <div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+            <div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+            <div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+            <div class="h-1.5 w-1.5 rounded-full bg-neutral-300"></div>
+          </div>
+          <div class="absolute w-full flex justify-between mt-2 text-[10px] font-semibold text-neutral-400">
+            <span>Anxious / Stressed</span>
+            <span>Joyful / Playful</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medications Check -->
+      <div class="bg-surface rounded-xl p-4 border border-surface-container space-y-3">
+        <label class="block text-xs font-bold text-primary uppercase tracking-wider">Medication Safety Checklist</label>
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" id="medCheckbox" class="mt-0.5 rounded text-primary focus:ring-primary border-neutral-300">
+          <div>
+            <p class="text-xs font-bold text-neutral-800">Double-Checked Administration Protocol</p>
+            <p class="text-[11px] text-on-surface-variant">I verify that the medication dose matches the prescribing veterinarian label for the selected pet.</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Care Log Notes -->
+      <div>
+        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Additional Tactile Care Notes</label>
+        <textarea id="tactileNotes" rows="3" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Enter coat check observations, ears/paws health, energy level logs..."></textarea>
+      </div>
+
+      <!-- Staff Signature Canvas -->
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Staff Signature Confirmation</label>
+        <div class="border border-surface-container rounded-xl bg-surface p-2">
+          <canvas id="signatureCanvas" width="400" height="120" class="w-full bg-white rounded-lg border border-dashed border-neutral-200 cursor-crosshair h-24"></canvas>
+          <div class="flex justify-end gap-2 mt-2">
+            <button type="button" onclick="clearSignature()" class="px-3 py-1 bg-surface-container text-primary font-bold text-xs rounded-lg hover:bg-neutral-200 transition-colors">Clear Signature</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save Tactile button -->
+      <button onclick="saveTactileLog()" class="w-full bg-primary text-on-primary font-bold py-3 px-6 rounded-xl hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-sm">lock_open</span> Verify & Save Care Log
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let selectedMoodText = 'Happy';
+    let selectedMoodEmoji = '🐕';
+    let activeSection = 'dogs';
+
+    const petsData = {
+      dogs: [
+        { name: 'Bruno', breed: 'Labrador' },
+        { name: 'Coco', breed: 'Pug' },
+        { name: 'Rocky', breed: 'German Shepherd' }
+      ],
+      cats: [
+        { name: 'Luna', breed: 'Persian Cat' }
+      ]
+    };
+
+    let logs = [
+      { petName: 'Luna', moodEmoji: '😴', moodText: 'Calm', time: '10:30 AM', details: 'Intake: Food 100%, Water Normal. Luna spent the morning relaxing in her cabin. Had minor grooming for her long coat.', type: 'notes', species: 'cats' },
+      { petName: 'Bruno', moodEmoji: '🐕', moodText: 'Happy', time: '08:15 AM', details: 'Intake: Food 100%, Water High. Highly active during walks. Played fetch with Manohar and finished meal instantly.', type: 'notes', species: 'dogs' }
+    ];
+
+    // Section logic (Dogs Section vs Cats Section)
+    function switchSection(section) {
+      activeSection = section;
+      const dogsBtn = document.getElementById('section-dogs-btn');
+      const catsBtn = document.getElementById('section-cats-btn');
+
+      if (section === 'dogs') {
+        dogsBtn.className = 'border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary flex items-center gap-2';
+        catsBtn.className = 'border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2';
+      } else {
+        catsBtn.className = 'border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary flex items-center gap-2';
+        dogsBtn.className = 'border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2';
+      }
+
+      populateDropdowns();
+      renderLogs();
+    }
+
+    function populateDropdowns() {
+      const petSelect = document.getElementById('petSelect');
+      const tactilePetSelect = document.getElementById('tactilePetSelect');
+      
+      if (!petSelect || !tactilePetSelect) return;
+
+      petSelect.innerHTML = '';
+      tactilePetSelect.innerHTML = '';
+
+      const list = petsData[activeSection];
+      list.forEach(p => {
+        const opt1 = document.createElement('option');
+        opt1.value = p.name;
+        opt1.textContent = `${p.name} (${p.breed})`;
+        petSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = p.name;
+        opt2.textContent = `${p.name} (${p.breed})`;
+        tactilePetSelect.appendChild(opt2);
+      });
+
+      if (list.length > 0) {
+        petSelect.value = list[0].name;
+        tactilePetSelect.value = list[0].name;
+        updatePhotoPreview(list[0].name);
+      } else {
+        updatePhotoPreview('');
+      }
+    }
+
+    function onPetSelected(val) {
+      const tactilePetSelect = document.getElementById('tactilePetSelect');
+      if (tactilePetSelect) {
+        tactilePetSelect.value = val;
+      }
+      updatePhotoPreview(val);
+    }
+
+    function onTactilePetSelected(val) {
+      const petSelect = document.getElementById('petSelect');
+      if (petSelect) {
+        petSelect.value = val;
+      }
+      updatePhotoPreview(val);
+    }
+
+    function updatePhotoPreview(petName) {
+      const photo = getPetPhoto(petName);
+      const preview = document.getElementById('petPhotoPreview');
+      const placeholder = document.getElementById('petPhotoPlaceholder');
+      const tactilePreview = document.getElementById('tactilePetPhotoPreview');
+      const tactilePlaceholder = document.getElementById('tactilePetPhotoPlaceholder');
+
+      if (photo) {
+        if (preview) { preview.src = photo; preview.classList.remove('hidden'); }
+        if (placeholder) { placeholder.classList.add('hidden'); }
+        if (tactilePreview) { tactilePreview.src = photo; tactilePreview.classList.remove('hidden'); }
+        if (tactilePlaceholder) { tactilePlaceholder.classList.add('hidden'); }
+      } else {
+        if (preview) { preview.classList.add('hidden'); }
+        if (placeholder) { placeholder.classList.remove('hidden'); }
+        if (tactilePreview) { tactilePreview.classList.add('hidden'); }
+        if (tactilePlaceholder) { tactilePlaceholder.classList.remove('hidden'); }
+      }
+    }
+
+    function getPetPhoto(name) {
+      if (typeof DOG_IMAGE_BASE64 === 'undefined' || typeof CAT_IMAGE_BASE64 === 'undefined') return '';
+      const dogPets = ['Bruno', 'Coco', 'Rocky'];
+      if (dogPets.includes(name)) return DOG_IMAGE_BASE64;
+      if (name === 'Luna') return CAT_IMAGE_BASE64;
+      return '';
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('historyContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      const filtered = logs.filter(log => log.species === activeSection);
+      filtered.forEach(log => {
+        const card = document.createElement('div');
+        card.className = 'bg-surface-container-lowest p-4 rounded-xl border border-surface-container shadow-sm';
+        
+        let badgeClass = log.type === 'tactile' ? 'bg-primary-fixed text-on-primary-fixed' : 'bg-secondary-container text-on-secondary-container';
+        let badgeText = log.type === 'tactile' ? `📊 Mood: ${log.moodText}` : `${log.moodEmoji} ${log.moodText}`;
+        
+        card.innerHTML = `
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <span class="text-sm font-bold text-primary">${log.petName}</span>
+              <span class="ml-2 px-2 py-0.5 ${badgeClass} text-[10px] font-bold rounded-full">${badgeText}</span>
+            </div>
+            <span class="text-[10px] text-on-surface-variant">${log.time}</span>
+          </div>
+          <p class="text-xs text-on-surface-variant">${log.details}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Tabs logic
+    function switchTab(tab) {
+      const notesBtn = document.getElementById('tab-notes-btn');
+      const tactileBtn = document.getElementById('tab-tactile-btn');
+      const notesContent = document.getElementById('notesTabContent');
+      const tactileContent = document.getElementById('tactileTabContent');
+
+      if (tab === 'notes') {
+        notesBtn.className = 'border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary';
+        tactileBtn.className = 'border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface';
+        notesContent.classList.remove('hidden');
+        tactileContent.classList.add('hidden');
+      } else {
+        tactileBtn.className = 'border-b-2 border-primary py-2 px-4 text-sm font-bold text-primary';
+        notesBtn.className = 'border-b-2 border-transparent py-2 px-4 text-sm font-medium text-on-surface-variant hover:text-on-surface';
+        tactileContent.classList.remove('hidden');
+        notesContent.classList.add('hidden');
+        
+        // Init signature canvas once visible
+        setTimeout(initSignature, 50);
+      }
+    }
+
+    // Sync selectors (compatibility wrapper)
+    function syncPetSelectors(source, targetId) {
+      const target = document.getElementById(targetId);
+      if (target) target.value = source.value;
+      updatePhotoPreview(source.value);
+    }
+
+    // Mood slider logic
+    const moodLabels = {
+      1: "Anxious",
+      2: "Reserved",
+      3: "Content",
+      4: "Playful",
+      5: "Joyful"
+    };
+
+    function updateMoodSlider(val) {
+      const display = document.getElementById('mood-value-display');
+      if (display) display.textContent = moodLabels[val];
+    }
+
+    function setMood(button, moodName, emoji) {
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-surface-container', 'text-primary');
+      });
+
+      button.classList.remove('bg-surface-container', 'text-primary');
+      button.classList.add('bg-primary', 'text-on-primary');
+
+      selectedMoodText = moodName;
+      selectedMoodEmoji = emoji;
+    }
+
+    // Set default active style on Happy & Mood Slider display
+    window.addEventListener('load', () => {
+      const defaultBtn = document.querySelector('.mood-btn');
+      if (defaultBtn) setMood(defaultBtn, 'Happy', '🐕');
+      updateMoodSlider(3);
+      switchSection('dogs');
+    });
+
+    // Drawing Pad Logic
+    let canvas, ctx, drawing = false;
+
+    function initSignature() {
+      canvas = document.getElementById('signatureCanvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#5D4037';
+      ctx.lineWidth = 2.5;
+      
+      // Prevent scrolling while drawing on mobile
+      canvas.addEventListener('touchstart', startDrawTouch, { passive: false });
+      canvas.addEventListener('touchmove', drawTouch, { passive: false });
+      canvas.addEventListener('touchend', stopDraw);
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('mouseleave', stopDraw);
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawTouch(e) {
+      drawing = true;
+      ctx.beginPath();
+      const rect = canvas.getBoundingClientRect();
+      const x = e.touches[0].clientX - rect.left;
+      const y = e.touches[0].clientY - rect.top;
+      ctx.moveTo(x, y);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!drawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.touches[0].clientX - rect.left;
+      const y = e.touches[0].clientY - rect.top;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDraw() {
+      drawing = false;
+    }
+
+    function clearSignature() {
+      if (!canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast-popup fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 flex items-center gap-2';
+      toast.innerHTML = `<span class="material-symbols-outlined text-sm">check_circle</span> ${message}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
+    function saveLog() {
+      const petName = document.getElementById('petSelect').value;
+      const food = document.getElementById('foodIntake').value;
+      const water = document.getElementById('waterIntake').value;
+      const notes = document.getElementById('logNotes').value.trim();
+
+      if (!notes) {
+        alert('Please fill out the activity notes text field before saving.');
+        return;
+      }
+
+      const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      
+      logs.unshift({
+        petName: petName,
+        moodEmoji: selectedMoodEmoji,
+        moodText: selectedMoodText,
+        time: timeStr,
+        details: `Intake: Food ${food}, Water ${water}. ${notes}`,
+        type: 'notes',
+        species: activeSection
+      });
+
+      renderLogs();
+      document.getElementById('logNotes').value = '';
+      showToast('Journal entry saved successfully!');
+
+      if (window.parent && typeof window.parent.refreshDbStats === 'function') {
+        window.parent.refreshDbStats();
+      }
+    }
+
+    function saveTactileLog() {
+      const petName = document.getElementById('tactilePetSelect').value;
+      const sliderVal = document.getElementById('mood-slider').value;
+      const moodText = moodLabels[sliderVal];
+      const medCheck = document.getElementById('medCheckbox').checked;
+      const notes = document.getElementById('tactileNotes').value.trim();
+
+      if (!notes) {
+        alert('Please fill out the additional care notes before saving.');
+        return;
+      }
+
+      const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      
+      logs.unshift({
+        petName: petName,
+        moodEmoji: '📊',
+        moodText: moodText,
+        time: timeStr,
+        details: `Care Log: ${notes} ${medCheck ? '<span class="text-emerald-700 font-bold block mt-1">✓ Meds Administered & Verified</span>' : ''}`,
+        type: 'tactile',
+        species: activeSection
+      });
+
+      renderLogs();
+      
+      // Clear inputs
+      document.getElementById('tactileNotes').value = '';
+      document.getElementById('medCheckbox').checked = false;
+      clearSignature();
+
+      showToast('Tactile Care Log verified and saved!');
+      switchTab('notes');
+
+      if (window.parent && typeof window.parent.refreshDbStats === 'function') {
+        window.parent.refreshDbStats();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pet Profile - Modern Warmth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#5D4037",
+            "background-light": "#f8f9fa",
+            "background-dark": "#2C160E",
+            "modern-bg": "#F8F9FA",
+            "modern-surface": "#FFFFFF",
+            "modern-text": "#191C1D",
+            "modern-muted": "#504441",
+            "modern-accent": "#EFEBE9",
+            "modern-alert": "#E54D4D"
+          },
+          fontFamily: {
+            "display": ["DM Sans", "sans-serif"],
+            "body": ["DM Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem", 
+            "lg": "1rem", 
+            "xl": "1.5rem", 
+            "full": "9999px",
+            "card": "24px",
+            "button": "16px"
+          },
+          boxShadow: {
+            "warm": "0 8px 24px rgba(242, 122, 84, 0.08)"
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F8F9FA;
+      color: #191C1D;
+      overscroll-behavior-y: none;
+    }
+    
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+    }
+    
+    .filled-icon {
+      font-variation-settings: 'FILL' 1;
+    }
+
+    /* Simulate Modal Swipe Physics */
+    .modal-container {
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .modal-dragging {
+      transition: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex justify-center bg-gray-200">
+<!-- Mobile Device Container for Preview Purposes -->
+<div class="relative w-full max-w-[430px] h-[884px] bg-modern-bg overflow-hidden shadow-2xl mx-auto sm:my-8 sm:h-[850px] sm:rounded-[40px] sm:border-[8px] sm:border-gray-900 ring-1 ring-gray-200" id="app-container">
+<!-- Modal Content -->
+<div class="modal-container absolute inset-0 z-10 bg-modern-bg flex flex-col h-full overflow-y-auto pb-8" id="pet-profile-modal">
+<!-- Hero Section -->
+<div class="relative h-[250px] w-full shrink-0 rounded-b-card overflow-hidden shadow-warm z-20 bg-gray-100">
+<!-- Swipe Handle -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-white/50 backdrop-blur-sm rounded-full z-30" id="drag-handle"></div>
+<!-- Back Button (Exception to nav rule as per instructions) -->
+<button aria-label="Go back" class="absolute top-12 left-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white z-30 border border-white/30">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<img alt="Close up portrait of a happy Golden Retriever dog sitting indoors, softly lit with a warm, inviting light-mode aesthetic. The dog is looking slightly off-camera with a gentle expression. The background is slightly blurred but suggests a clean, modern interior space with subtle cream and white tones." class="absolute inset-0 w-full h-full object-cover" data-alt="Close up portrait of a happy Golden Retriever dog sitting indoors, softly lit with a warm, inviting light-mode aesthetic. The dog is looking slightly off-camera with a gentle expression. The background is slightly blurred but suggests a clean, modern interior space with subtle cream and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3cxLkcRI3D7myouDCVaoyt7Hvf7wUeYpB62Pxi0tAgLwO-9gKjHX6G-KwIlDRKxwXjObzHSGWOnvr_DBt4oCa6c1TRzh9d236vkrmJ2RdLMIvB0juiM6UU2kyPD09pQAk45Y8g0wmpIppyXftrwIw2iTu-wMJChHDs49H3FxLwhwLi4NeCtv2RMX6DQ6m3qJItW4BUH3VHSGrZ35cqZzbbNRSef-3M3H9JFfPCpO_iwfcqm-cQAUmwT2cODQ06DAR5OdjhIuQxnI"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/30"></div>
+<!-- Header Info (Overlay on Image) -->
+<div class="absolute bottom-6 left-6 right-6 text-white">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-3xl font-bold tracking-tight mb-1">Cooper</h1>
+<p class="text-white/80 font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">pets</span>
+                Golden Retriever • 3 yrs
+              </p>
+</div>
+<!-- Status Badge -->
+<div class="bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              Checked In
+            </div>
+</div>
+</div>
+</div>
+<!-- Content Area -->
+<div class="px-5 pt-6 flex-1 flex flex-col gap-5 relative z-10">
+<!-- Quick Action Row -->
+<div class="flex justify-between items-center px-2">
+<button class="group flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-modern-surface shadow-warm flex items-center justify-center text-primary border border-gray-100 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">call</span>
+</div>
+<span class="text-[11px] font-semibold text-modern-muted uppercase tracking-wide">Owner</span>
+</button>
+<button class="group flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-primary shadow-warm flex items-center justify-center text-white group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">restaurant</span>
+</div>
+<span class="text-[11px] font-semibold text-modern-text uppercase tracking-wide">Feed</span>
+</button>
+<button class="group flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-modern-surface shadow-warm flex items-center justify-center text-primary border border-gray-100 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">medication</span>
+</div>
+<span class="text-[11px] font-semibold text-modern-muted uppercase tracking-wide">Meds</span>
+</button>
+<button class="group flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-modern-surface shadow-warm flex items-center justify-center text-primary border border-gray-100 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">note_add</span>
+</div>
+<span class="text-[11px] font-semibold text-modern-muted uppercase tracking-wide">Note</span>
+</button>
+</div>
+<!-- Bento Card: Stay Details -->
+<div class="bg-modern-surface rounded-card p-5 shadow-warm border border-gray-50 mt-2">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-modern-muted filled-icon">calendar_today</span>
+<h2 class="font-bold text-lg text-modern-text">Stay Details</h2>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="bg-modern-bg rounded-xl p-3">
+<p class="text-[11px] text-modern-muted font-semibold uppercase tracking-wider mb-1">Check In</p>
+<p class="font-bold text-modern-text">Oct 12</p>
+<p class="text-xs text-modern-muted mt-0.5">8:00 AM</p>
+</div>
+<div class="bg-modern-bg rounded-xl p-3">
+<p class="text-[11px] text-modern-muted font-semibold uppercase tracking-wider mb-1">Check Out</p>
+<p class="font-bold text-modern-text">Oct 16</p>
+<p class="text-xs text-modern-muted mt-0.5">12:00 PM</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-gray-100 pt-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-modern-accent flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">door_open</span>
+</div>
+<div>
+<p class="text-[11px] text-modern-muted font-semibold uppercase tracking-wider">Assigned Room</p>
+<p class="font-bold text-modern-text">Large Condo A4</p>
+</div>
+</div>
+<button class="text-primary text-sm font-bold">Edit</button>
+</div>
+</div>
+<!-- Bento Card: Dietary Restrictions -->
+<div class="bg-modern-surface rounded-card p-5 shadow-warm border border-gray-50 relative overflow-hidden">
+<!-- Alert Accent Top Border -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-modern-alert"></div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-modern-alert filled-icon">warning</span>
+<h2 class="font-bold text-lg text-modern-text">Dietary Needs</h2>
+</div>
+<span class="bg-red-50 text-modern-alert text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">Alert</span>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-modern-alert mt-1.5 shrink-0"></div>
+<p class="text-sm font-medium text-modern-text">Strictly no chicken or poultry by-products (Severe Allergy).</p>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0"></div>
+<p class="text-sm font-medium text-modern-text">Feed 1.5 cups of provided salmon kibble twice daily.</p>
+</div>
+</div>
+</div>
+<!-- Bento Card: Owner Info -->
+<div class="bg-modern-surface rounded-card p-5 shadow-warm border border-gray-50 mb-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-modern-muted filled-icon">person</span>
+<h2 class="font-bold text-lg text-modern-text">Owner Info</h2>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
+<img alt="Small circular profile photo of a smiling woman with glasses, representing the pet owner. Soft studio lighting." class="w-full h-full object-cover" data-alt="Small circular profile photo of a smiling woman with glasses, representing the pet owner. Soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyy6xeELIQioackDDil2mzMusYyQwigU4iCwHU3zacMR7oX7zlfeO2xqbDofuQvUxVdf2KBe0WU40bqFo2C1B5GeGq4YQpu-XM3oMnF-31ZBdt5KlsI5wHfWCsbzJv4ix4jlIWLllvXFwGubQu-EhVaZVgllTFh1r7BmoG7FBpwxSzRzjgkYN5k71dloLm3RZVLfeSJFdea0qCKZNYlaj8xM2uqVIxFde-Oub6zvf3H387j5sxMDjF9ztkzWi2orkryR48KO2pW88"/>
+</div>
+<div>
+<p class="font-bold text-modern-text">Sarah Jenkins</p>
+<p class="text-xs text-modern-muted">(555) 123-4567</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-modern-bg flex items-center justify-center text-modern-text border border-gray-200">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Minimal mock for swipe-to-dismiss behavior
+    const modal = document.getElementById('pet-profile-modal');
+    const container = document.getElementById('app-container');
+    
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    modal.addEventListener('touchstart', (e) => {
+      // Only initiate drag if at the top of the scrollable area
+      if (modal.scrollTop === 0) {
+        startY = e.touches[0].clientY;
+        isDragging = true;
+        modal.classList.add('modal-dragging');
+      }
+    }, { passive: true });
+
+    modal.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      
+      const y = e.touches[0].clientY;
+      currentY = y - startY;
+      
+      // Only allow pulling down
+      if (currentY > 0) {
+        e.preventDefault(); // Prevent scrolling while dragging down
+        // Add resistance
+        const translateY = Math.max(0, currentY * 0.4);
+        modal.style.transform = `translateY(${translateY}px)`;
+        modal.style.borderRadius = `${Math.min(translateY / 2, 40)}px`;
+      }
+    }, { passive: false });
+
+    modal.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      modal.classList.remove('modal-dragging');
+      
+      if (currentY > 150) {
+        // Trigger dismiss animation (simulated)
+        modal.style.transform = `translateY(100%)`;
+        setTimeout(() => {
+          // Reset for demo purposes
+          modal.style.transform = `translateY(0)`;
+          modal.style.borderRadius = `0px`;
+          currentY = 0;
+        }, 1000);
+      } else {
+        // Snap back
+        modal.style.transform = `translateY(0)`;
+        modal.style.borderRadius = `0px`;
+      }
+      currentY = 0;
+    });
+  </script>
+</body></html>

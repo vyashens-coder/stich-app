@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Step 3: Personality Profile Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "secondary-container": "#efdfdf",
+            "on-tertiary-container": "#a0bab7",
+            "tertiary": "#1c3433",
+            "surface-dim": "#d9dadb",
+            "on-surface-variant": "#504441",
+            "on-secondary-container": "#6d6262",
+            "tertiary-fixed": "#cde8e5",
+            "primary": "#442a22",
+            "on-secondary-fixed-variant": "#4e4445",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#e7bdb1",
+            "on-secondary-fixed": "#221a1a",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "on-primary-container": "#d4ada1",
+            "surface-tint": "#77574d",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "outline": "#827470",
+            "inverse-primary": "#e7bdb1",
+            "tertiary-container": "#334b49",
+            "surface": "#f8f9fa",
+            "primary-fixed": "#ffdbd0",
+            "secondary-fixed": "#efdfdf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#2c160e",
+            "surface-container-low": "#f3f4f5",
+            "secondary-fixed-dim": "#d2c3c3",
+            "primary-container": "#5d4037",
+            "on-primary-fixed-variant": "#5d4037",
+            "surface-container": "#edeeef",
+            "on-tertiary-fixed-variant": "#334b49",
+            "secondary": "#675c5c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1ccc9",
+            "on-tertiary-fixed": "#061f1e",
+            "outline-variant": "#d4c3be",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "4px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "lg": "48px",
+            "md": "24px"
+          },
+          "fontFamily": {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-color: #f8f9fa;
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Customize range slider style */
+    input[type="range"]::-webkit-slider-thumb {
+      background: #442a22;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-moz-range-thumb {
+      background: #442a22;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container min-h-screen pb-24">
+  <!-- Top App Bar -->
+  <nav class="w-full top-0 sticky bg-background dark:bg-on-background z-50">
+    <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+      <div class="flex items-center gap-4">
+        <button onclick="prevStep()" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="text-lg font-bold text-primary">New Onboarding</h1>
+      </div>
+      <button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="relative min-h-screen pb-32">
+    <div class="paw-pattern"></div>
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+      <!-- Progress Bar -->
+      <div class="mb-8">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Step 3: Personality Profile</span>
+          <span class="text-xs font-bold text-primary">75% Complete</span>
+        </div>
+        <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+          <div class="h-full bg-primary w-3/4 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="mb-8">
+        <span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-3 uppercase tracking-wider">
+          Module 2 Step 3
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-primary mb-3">Define Temperament & Behavior</h2>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-2xl">
+          Calibrate behavior drives to match the guest to the right handlers and boarding rooms safely.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Sliders Card (Left Column) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container space-y-6">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">psychology</span>
+              Temperament Sliders
+            </h3>
+
+            <!-- Slider 1: Energy -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-semibold text-primary">Energy Level</span>
+                <span id="lblEnergy" class="text-xs font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-md">Moderate</span>
+              </div>
+              <input type="range" id="sliderEnergy" min="1" max="5" value="3" oninput="updateLabel('Energy', ['Lazy/Calm', 'Low Energy', 'Moderate', 'Active', 'Hyperactive'])" class="w-full accent-primary h-2 bg-surface-container rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
+                <span>Lazy</span>
+                <span>Hyper</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Sociability -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-semibold text-primary">Sociability (Dog & Human)</span>
+                <span id="lblSociability" class="text-xs font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-md">Neutral</span>
+              </div>
+              <input type="range" id="sliderSociability" min="1" max="5" value="3" oninput="updateLabel('Sociability', ['Aggressive/Solo', 'Shy/Timid', 'Neutral', 'Playful', 'Super Social'])" class="w-full accent-primary h-2 bg-surface-container rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
+                <span>Solo Only</span>
+                <span>Highly Social</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Food Drive -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-semibold text-primary">Food Drive</span>
+                <span id="lblFood" class="text-xs font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-md">Normal</span>
+              </div>
+              <input type="range" id="sliderFood" min="1" max="5" value="3" oninput="updateLabel('Food', ['Aggressive Picker', 'Low Appetite', 'Normal', 'High Food Drive', 'Food Obsessed'])" class="w-full accent-primary h-2 bg-surface-container rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
+                <span>Low Drive</span>
+                <span>Obsessed</span>
+              </div>
+            </div>
+
+            <!-- Slider 4: Prey Drive -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-semibold text-primary">Prey Drive (Chase Instinct)</span>
+                <span id="lblPrey" class="text-xs font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-md">Moderate</span>
+              </div>
+              <input type="range" id="sliderPrey" min="1" max="5" value="3" oninput="updateLabel('Prey', ['None', 'Minimal Chase', 'Moderate', 'High Chase', 'Extreme Instinct'])" class="w-full accent-primary h-2 bg-surface-container rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
+                <span>None</span>
+                <span>Extreme</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Triggers and Quirks -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">warning</span>
+              Behavioral Alerts & Quirks
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Known Triggers (e.g. Thunder, Large Dogs, Cats)</label>
+                <textarea id="triggers" rows="2" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Does this pet get startled by thunderstorms, vacuum clean noise, or sudden movements?"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Special Quirks / Notes</label>
+                <textarea id="quirks" rows="2" class="w-full bg-surface-container border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="E.g. Loves belly rubs, fetches ball but won't drop it."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Tips and Nav -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-secondary-container/40 rounded-2xl p-6 border-l-4 border-primary shadow-sm relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 mb-3 text-primary">
+                <span class="material-symbols-outlined text-md">lightbulb</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Handling Advice</span>
+              </div>
+              <p class="text-sm text-on-surface leading-relaxed">
+                For pets rated "Aggressive/Solo" on Sociability, ensure they are placed in Solo Play groups only. Do not mix them with high-energy playful boarders to prevent leash reactivity.
+              </p>
+            </div>
+            <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-primary/5 rotate-12">psychology</span>
+          </div>
+
+          <!-- Quick Navigation Card -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col gap-4">
+            <button onclick="nextStep()" class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all shadow-md">
+              Next: Profile Activation
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button onclick="prevStep()" class="w-full bg-transparent border border-outline text-primary py-3.5 rounded-xl font-bold text-sm hover:bg-surface-container-low transition-colors">
+              Back to Vitals
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar (Mobile) -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-2xl md:hidden">
+    <div class="flex justify-around items-center h-20 px-2 pb-safe">
+      <button onclick="window.parent.loadScreen('new_onboarding_digital_registration_with_back')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">assignment</span>
+        <span class="text-[10px] font-bold mt-1">Registration</span>
+      </button>
+      <button onclick="prevStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">monitor_heart</span>
+        <span class="text-[10px] font-bold mt-1">Vitals</span>
+      </button>
+      <div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+        <span class="text-[10px] font-bold mt-0.5">Personality</span>
+      </div>
+      <button onclick="nextStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span class="text-[10px] font-bold mt-1">Activation</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    function updateLabel(id, textOptions) {
+      const slider = document.getElementById('slider' + id);
+      const label = document.getElementById('lbl' + id);
+      label.textContent = textOptions[parseInt(slider.value) - 1];
+    }
+
+    function nextStep() {
+      // Save traits mock, then route to Activation step
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('new_onboarding_profile_activation_with_back');
+      } else {
+        window.location.href = '../new_onboarding_profile_activation_with_back/code.html';
+      }
+    }
+
+    function prevStep() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('new_onboarding_vitals_health');
+      } else {
+        window.location.href = '../new_onboarding_vitals_health/code.html';
+      }
+    }
+  </script>
+</body>
+</html>

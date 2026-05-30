@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy - Suite Assignment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5D4037',
+            'primary-dark': '#2C160E',
+            'bg-cream': '#F8F9FA',
+            surface: '#FFFFFF',
+            'border-color': '#EDEEEF',
+            'text-main': '#191C1D',
+            'text-secondary': '#504441'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .suite-card { transition: all 0.2s ease; }
+    .suite-card.selected { border-color: #5D4037; background-color: rgba(93, 64, 55, 0.05); }
+  </style>
+</head>
+<body class="bg-bg-cream text-text-main font-sans min-h-screen p-4 flex flex-col justify-between">
+  <div>
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+          <span class="material-symbols-outlined">bed</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">Suite Assignment</h1>
+          <p class="text-xs text-text-secondary">Step 3: Boarding Suite Allocation</p>
+        </div>
+      </div>
+      <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Module 1</span>
+    </header>
+
+    <!-- Pet Details Panel -->
+    <div class="bg-surface rounded-2xl p-4 border border-border-color shadow-sm mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">🐕</div>
+        <div>
+          <h4 class="font-bold text-sm">Bruno (Labrador)</h4>
+          <p class="text-xs text-text-secondary">Owner: Rahul Sharma</p>
+        </div>
+      </div>
+      <span class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Standard</span>
+    </div>
+
+    <!-- Room Selector Grid -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-primary uppercase tracking-wider px-1">Available Boarding Rooms</h3>
+      
+      <!-- Room A2 (Standard) -->
+      <div onclick="selectSuite(this, 'A2')" class="suite-card bg-surface rounded-2xl p-4 border border-border-color shadow-sm cursor-pointer hover:bg-surface-hover flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">A2</div>
+          <div>
+            <h4 class="font-bold text-sm">Suite A2 (Standard)</h4>
+            <p class="text-xs text-text-secondary">Rate: ₹1,200/night • Ground Floor</p>
+          </div>
+        </div>
+        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Available</span>
+      </div>
+
+      <!-- Room B1 (Deluxe) -->
+      <div onclick="selectSuite(this, 'B1')" class="suite-card bg-surface rounded-2xl p-4 border border-border-color shadow-sm cursor-pointer hover:bg-surface-hover flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">B1</div>
+          <div>
+            <h4 class="font-bold text-sm">Suite B1 (Deluxe)</h4>
+            <p class="text-xs text-text-secondary">Rate: ₹1,800/night • Window View</p>
+          </div>
+        </div>
+        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Available</span>
+      </div>
+
+      <!-- Room C1 (Presidential) -->
+      <div onclick="selectSuite(this, 'C1')" class="suite-card bg-surface rounded-2xl p-4 border border-border-color shadow-sm cursor-pointer hover:bg-surface-hover flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">C1</div>
+          <div>
+            <h4 class="font-bold text-sm">Suite C1 (Presidential)</h4>
+            <p class="text-xs text-text-secondary">Rate: ₹2,500/night • Premium Suite</p>
+          </div>
+        </div>
+        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Available</span>
+      </div>
+
+      <!-- Room B2 (Occupied) -->
+      <div class="bg-surface rounded-2xl p-4 border border-border-color shadow-sm opacity-60 flex items-center justify-between cursor-not-allowed">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm">B2</div>
+          <div>
+            <h4 class="font-bold text-sm">Suite B2 (Deluxe)</h4>
+            <p class="text-xs text-text-secondary">Occupied by Rocky (German Shepherd)</p>
+          </div>
+        </div>
+        <span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Occupied</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-auto pt-6 flex gap-3">
+    <button onclick="goBack()" class="flex-1 bg-white hover:bg-bg-cream text-text-main border border-border-color font-bold py-3 px-6 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Back
+    </button>
+    <button onclick="nextStep()" class="flex-[2] bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+      Next Step: Final Review <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+  </div>
+
+  <script>
+    let selectedRoom = 'A2';
+
+    function selectSuite(el, room) {
+      document.querySelectorAll('.suite-card').forEach(card => card.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedRoom = room;
+    }
+
+    // Set initial selection
+    document.querySelector('.suite-card').classList.add('selected');
+
+    function goBack() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('mastering_check_ins_documents_with_back');
+      } else {
+        window.location.href = '../mastering_check_ins_documents_with_back/code.html';
+      }
+    }
+
+    function nextStep() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('mastering_check_ins_final_review_with_back');
+      } else {
+        window.location.href = '../mastering_check_ins_final_review_with_back/code.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Audit - Paw World</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-color: #f8f9fa;
+            background-image: url("https://www.transparenttextures.com/patterns/paws.png");
+            background-opacity: 0.05;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#cde8e5",
+                        "on-secondary-container": "#6d6262",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "primary": "#442a22",
+                        "outline-variant": "#d4c3be",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#a0bab7",
+                        "on-tertiary-fixed": "#061f1e",
+                        "secondary-container": "#efdfdf",
+                        "outline": "#827470",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "on-surface-variant": "#504441",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#1c3433",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "primary-container": "#5d4037",
+                        "surface": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed": "#221a1a",
+                        "background": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-container": "#334b49",
+                        "surface-tint": "#77574d",
+                        "on-primary-fixed": "#2c160e",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#ffdbd0",
+                        "secondary": "#675c5c",
+                        "inverse-primary": "#e7bdb1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "md": "24px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface paw-pattern min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-background text-primary dark:text-primary-fixed-dim shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm">Inventory Audit</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:block font-label-md text-label-md text-on-surface-variant">October 24, 2023</span>
+<button class="material-symbols-outlined hover:opacity-80 transition-opacity active:scale-95">notifications</button>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto w-full">
+<!-- Header Info & Search -->
+<section class="mb-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-md">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Live Stock Count</h2>
+<p class="text-on-surface-variant font-body-md">Warehouse Zone A • Section 4 • Weekly Audit</p>
+</div>
+<div class="flex items-center gap-base">
+<button class="bg-primary text-white flex items-center gap-2 px-6 py-3 rounded-xl font-label-md hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span>Quick Scan</span>
+</button>
+</div>
+</div>
+<!-- Search and Filter Bar -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex flex-col md:flex-row gap-4">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-surface-container-high rounded-xl focus:outline-none focus:border-primary text-body-md transition-colors" placeholder="Search by product name, SKU, or category..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-hide">
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-xl font-label-md whitespace-nowrap">All Items</button>
+<button class="px-4 py-2 hover:bg-surface-container-high text-on-surface-variant rounded-xl font-label-md whitespace-nowrap transition-colors">Dog Food</button>
+<button class="px-4 py-2 hover:bg-surface-container-high text-on-surface-variant rounded-xl font-label-md whitespace-nowrap transition-colors">Medicine</button>
+<button class="px-4 py-2 hover:bg-surface-container-high text-on-surface-variant rounded-xl font-label-md whitespace-nowrap transition-colors">Accessories</button>
+</div>
+</div>
+</section>
+<!-- Audit Item List - Bento Grid Style -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Item Card 1: Match -->
+<div class="bg-white p-6 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<img alt="Dog Food Bag" class="w-full h-full object-cover" data-alt="A professional product shot of a high-end organic dog food bag with minimalist packaging. The background is a clean, bright studio setting with soft warm lighting. The overall aesthetic is Modern Corporate with a focus on quality and health, fitting the Paw World brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgmZYuL4KSK5q7jBAa-bu8gSkgfkvhy4tExrPHE2mqkxNRV4iOT7vbYNBkK4mAnlSLNUa-kcoM9MJHn4dpVntNEkLC8WL26TUnZ-IGpx8JBKfolV7LyKrXerJNhPWKLZe17w7xfc0LMWtW-a4y9WocMYcqFxYxQZzm8gsIAskNURibAukV3WZn-gc3xhy2WTymUYMIclxZdYGmrOyqD9aAJtl2ltAL3AjapOhATlPPCIY_pDn5Blvy4HIF83fiHUgcBchMFWUhURY"/>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-caption font-bold">MATCH</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Premium Kibble (10kg)</h3>
+<p class="text-caption text-outline font-semibold mb-4 tracking-wider">SKU: PW-DF-001</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter">Expected</span>
+<span class="text-headline-sm text-primary">24</span>
+</div>
+<div class="relative">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter mb-1 pl-1">Actual</span>
+<input class="w-full bg-white border-2 border-primary rounded-lg py-2 px-3 text-headline-sm text-primary focus:outline-none text-center" type="number" value="24"/>
+</div>
+</div>
+</div>
+<!-- Item Card 2: Discrepancy -->
+<div class="bg-white p-6 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300 border-2 border-error/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<img alt="Medicine Bottle" class="w-full h-full object-cover" data-alt="A macro shot of a sleek, clinical medicine bottle for pets. The lighting is bright and ethereal, casting soft shadows on a Cloud White surface. The scene conveys professional precision and safety, consistent with high-end veterinary care and the Paw World tactile design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNfYfoboXEub-BIdXgIAdzcXsx2XchzIEjGD-Cd5EPcLiyqN8z_h65TuuxDw4xwuLgxnpigCFEsduGh_nVSFsWFCHwLJq28TtRayBvI9x6CyRwPArriC9dPEQB8c0SwH2sLm8zaVQBeBQGw6saG3dXwv3pZeS6PZFjcFgekIVRRJq7o6Ut5TkCWZ_0VJExVJgJQRr-TxUXin-vOr3sYus3NxVf6wBjRp0tYvnNP1iEECzEakpRKL498Q-yNG2kxT34FW8fvySw7y0"/>
+</div>
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-caption font-bold">DISCREPANCY</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Heartworm Tabs (6pk)</h3>
+<p class="text-caption text-outline font-semibold mb-4 tracking-wider">SKU: PW-MED-042</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter">Expected</span>
+<span class="text-headline-sm text-primary">12</span>
+</div>
+<div class="relative">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter mb-1 pl-1 text-error">Actual</span>
+<input class="w-full bg-white border-2 border-error rounded-lg py-2 px-3 text-headline-sm text-error focus:outline-none text-center" type="number" value="10"/>
+</div>
+</div>
+<p class="mt-3 text-caption text-error font-medium">-2 units missing from system count</p>
+</div>
+<!-- Item Card 3: Pending -->
+<div class="bg-white p-6 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<img alt="Leash" class="w-full h-full object-cover" data-alt="Close-up of a high-quality leather dog leash with brass hardware resting on a Surface Cool Grey texture. The lighting is warm and natural, emphasizing the craftsmanship and durability of the accessory. The image feels intentional and premium, echoing a modern editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGN3yeL3gYh-QKrIVX7unRZj1xa36svuChXFtTA4mYN-VdK_ovq9YIX46BIzUbi4g0vuaSPIUAEUw94ze7TTRYwS7NE27IUtuLNaC7M3EG3dk0ykAWQ_9P-1UQiHh-HScDZ-iHOmFg6mDoJz763kI8m4d-y-21mTpmyeLP4eiA42t_ewJ8LcUbL331dUM4FwUzs5e1ZCDzFa3TfTgXEcL9vbAJPira8OAaXVUKFN8rGo6SDysm8W6dMOyru-SPAYvpxc5j8OhAe24"/>
+</div>
+<div class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+<span class="text-caption font-bold uppercase">Pending</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Leather Pro Leash</h3>
+<p class="text-caption text-outline font-semibold mb-4 tracking-wider">SKU: PW-ACC-119</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter">Expected</span>
+<span class="text-headline-sm text-primary">8</span>
+</div>
+<div class="relative">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter mb-1 pl-1">Actual</span>
+<input class="w-full bg-white border border-outline-variant rounded-lg py-2 px-3 text-headline-sm text-primary focus:border-primary focus:outline-none text-center" placeholder="--" type="number"/>
+</div>
+</div>
+</div>
+<!-- Item Card 4: Match -->
+<div class="bg-white p-6 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-4xl">toys</span>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-caption font-bold">MATCH</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Rubber Squeak Toy</h3>
+<p class="text-caption text-outline font-semibold mb-4 tracking-wider">SKU: PW-TOY-202</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter">Expected</span>
+<span class="text-headline-sm text-primary">56</span>
+</div>
+<div class="relative">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter mb-1 pl-1">Actual</span>
+<input class="w-full bg-white border-2 border-primary rounded-lg py-2 px-3 text-headline-sm text-primary focus:outline-none text-center" type="number" value="56"/>
+</div>
+</div>
+</div>
+<!-- Item Card 5: Discrepancy (Over) -->
+<div class="bg-white p-6 rounded-2xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300 border-2 border-error/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<img alt="Dog Shampoo" class="w-full h-full object-cover" data-alt="A sleek, minimalist bottle of pet shampoo standing in a well-lit, contemporary pet spa environment. The lighting is soft and diffused, highlighting the clean label design and professional branding. The color palette features whites and warm browns, perfectly aligning with the Paw World Modern Corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuyI5KsHjdzr-RClDBJsvp96uzzAOiE_nFAdy0X64OAsiSaVIeXGIXlPXnTMCTeQ7SWD-BOVsIjE220_gzaqXjbx4TsgCFp1wwQVG6Jym6s3Z5kxZIJqeR1CxatrtDoZ_RZTt0Ry1QtIteNP58zz3UgsuFrOypsOlpIewN4OcMm2tbU18FnHJ9lGCLju_wUA_lJf1Ee9FLt8x_XR8L1wgaZv-ysZCDkegrcb6jkZ8IUl50Kz_O3eX2Y2JOszNJPI2kFtyoaVNz0Zs"/>
+</div>
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-caption font-bold">DISCREPANCY</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Organic Coat Wash</h3>
+<p class="text-caption text-outline font-semibold mb-4 tracking-wider">SKU: PW-GRO-099</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter">Expected</span>
+<span class="text-headline-sm text-primary">15</span>
+</div>
+<div class="relative">
+<span class="text-caption text-on-surface-variant block uppercase tracking-tighter mb-1 pl-1 text-error">Actual</span>
+<input class="w-full bg-white border-2 border-error rounded-lg py-2 px-3 text-headline-sm text-error focus:outline-none text-center" type="number" value="18"/>
+</div>
+</div>
+<p class="mt-3 text-caption text-error font-medium">+3 extra units found</p>
+</div>
+<!-- Add Item Placeholder Card -->
+<button class="bg-surface-container-low border-2 border-dashed border-outline-variant p-6 rounded-2xl flex flex-col items-center justify-center gap-2 group hover:border-primary transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-white transition-colors">add</span>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Add Unlisted Item</span>
+</button>
+</div>
+</main>
+<!-- Summary Footer Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-white shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] z-50">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-gutter w-full md:w-auto">
+<div class="flex flex-col">
+<span class="text-caption text-outline uppercase tracking-tighter font-bold">Total Items Audited</span>
+<span class="font-headline-sm text-primary">4 / 248</span>
+</div>
+<div class="h-10 w-px bg-surface-container-high"></div>
+<div class="flex flex-col">
+<span class="text-caption text-outline uppercase tracking-tighter font-bold">Discrepancies</span>
+<span class="font-headline-sm text-error">2 Found</span>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+                    Save Progress
+                </button>
+<button class="flex-1 md:flex-none px-8 py-3 rounded-xl bg-primary text-white font-label-md shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">
+                    Finalize Audit
+                </button>
+</div>
+</div>
+</footer>
+<!-- Interactive Micro-interactions Script -->
+<script>
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const parent = e.target.closest('.rounded-2xl');
+                const val = parseInt(e.target.value);
+                const expected = parseInt(parent.querySelector('.bg-surface-container-low span.text-headline-sm').innerText);
+                
+                // Visual feedback logic
+                if (val === expected) {
+                    // This would dynamically update status labels in a real app
+                    console.log('Match detected');
+                } else if (val < expected || val > expected) {
+                    console.log('Discrepancy detected');
+                }
+            });
+        });
+    </script>
+</body></html>

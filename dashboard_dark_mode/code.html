@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Quicksand:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#944a00",
+                        "outline-variant": "#e0c0b1",
+                        "secondary-container": "#99efe5",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-bright": "#f9f9ff",
+                        "status-success": "#10B981",
+                        "on-secondary-container": "#006f67",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb690",
+                        "on-primary": "#ffffff",
+                        "status-warning": "#F59E0B",
+                        "tertiary-fixed": "#ffdcc5",
+                        "surface-container": "#e7eeff",
+                        "outline": "#8c7164",
+                        "on-error-container": "#93000a",
+                        "surface-white": "#FFFFFF",
+                        "surface-dim": "#cfdaf2",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-tertiary-container": "#522700",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "inverse-surface": "#263143",
+                        "background-cream": "#F8F9FA",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary-fixed-variant": "#783200",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb690",
+                        "surface-tint": "#9d4300",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#584237",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#111c2d",
+                        "secondary": "#006a63",
+                        "primary": "#9d4300",
+                        "primary-container": "#f97316",
+                        "surface-container-high": "#dee8ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdbca",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#582200",
+                        "on-background": "#111c2d",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-fixed": "#341100",
+                        "secondary-fixed": "#9cf2e8",
+                        "surface-variant": "#d8e3fb",
+                        "surface": "#f9f9ff",
+                        "dark-surface": "#334155",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "tertiary-container": "#e5812c",
+                        "on-tertiary-fixed": "#301400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "pet-name": ["Quicksand"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "pet-name": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #1E293B; /* Deep Slate requested */
+            color: #F8FAFC;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(51, 65, 85, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            position: relative;
+        }
+        .ai-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #FB923C, #2DD4BF);
+            filter: blur(8px);
+            opacity: 0.3;
+            z-index: -1;
+            border-radius: 1rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#1E293B] shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary-fixed-dim">
+<img alt="Rahul ji" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly South Asian man in his 30s, wearing a clean white clinical coat. The background is a soft-focus modern veterinary office with warm amber lighting. The style is high-end photography, clean, sharp, and trustworthy, fitting a premium boutique SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMbR3w3MzXgQveL-FQj-EPd51-CvrIw3JsHJk7li-AIXT8fLArp6YmCfDDpPPxvz-l3x_YfcZ-gin_GG6hFIzPvpX_U1TmWLHOFIm1HO5khHu3SKRpfPHrEYivWmAAr5PbJWnRAPRDxgsmjd4gnLvxn1Iw5KyDdwjZRJmAbBLN0JCheh2IVVg27i-ABiOGaNEeF1I2Ivxwgodr2XoMGHYdGlCGVLzKWw6LnyrQZiRZjWeOKP2Gb2EOJxzyI6qThr4mVLxe6-68IE0"/>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-fixed-dim tracking-tight font-bold">Jarvis</h1>
+<p class="text-[10px] font-label-sm text-zinc-400 uppercase tracking-widest">Rahul ji, swagat hai</p>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-dark-surface transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="mt-20 px-margin-mobile flex flex-col gap-6">
+<!-- AI Insight Card (Glowing) -->
+<section class="ai-glow mt-2">
+<div class="glass-card rounded-2xl p-5 flex flex-col gap-4 border-primary/20 border">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#2DD4BF]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-zinc-200 font-headline-md text-headline-md">Jarvis Intelligence</span>
+</div>
+<span class="text-[10px] bg-primary/20 text-primary-fixed-dim px-2 py-0.5 rounded-full border border-primary/30 uppercase font-bold">Live Insight</span>
+</div>
+<div class="bg-dark-surface/50 p-4 rounded-xl">
+<p class="text-zinc-100 font-body-md leading-relaxed">
+                        Rahul ji, <span class="text-[#FB923C] font-semibold">Boliye kya bika?</span> I noticed inventory for <span class="text-[#2DD4BF]">Premium Pedigree</span> is down by 15% this morning. Recommended reorder: 20 units.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white font-bold py-3 rounded-xl shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-body-md">shopping_cart</span>
+                        Approve Reorder
+                    </button>
+<button class="w-12 bg-dark-surface text-zinc-300 rounded-xl flex items-center justify-center border border-white/5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+</section>
+<!-- KPI Grid -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-dark-surface p-4 rounded-2xl border border-white/5 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-[#FB923C] bg-[#FB923C]/10 p-1.5 rounded-lg text-body-md" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-status-success text-label-sm font-label-sm">+12.4%</span>
+</div>
+<div class="text-zinc-400 text-label-sm uppercase tracking-wider mb-1">Today's Sales</div>
+<div class="text-zinc-100 text-headline-md font-headline-md">₹42,850</div>
+</div>
+<div class="bg-dark-surface p-4 rounded-2xl border border-white/5 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-[#2DD4BF] bg-[#2DD4BF]/10 p-1.5 rounded-lg text-body-md" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
+<span class="text-status-warning text-label-sm font-label-sm">80% Full</span>
+</div>
+<div class="text-zinc-400 text-label-sm uppercase tracking-wider mb-1">Hostel Occupancy</div>
+<div class="text-zinc-100 text-headline-md font-headline-md">12 / 15</div>
+</div>
+</section>
+<!-- Recent Activity Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-zinc-100 font-headline-md text-headline-md">Recent Activity</h2>
+<button class="text-primary-fixed-dim text-label-sm font-label-sm hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Activity Item 1 -->
+<div class="flex items-center gap-4 bg-dark-surface/40 p-3 rounded-xl border border-white/5">
+<div class="w-12 h-12 rounded-lg bg-zinc-700 overflow-hidden shrink-0">
+<img alt="Bruno" class="w-full h-full object-cover" data-alt="Close up high-resolution photo of a friendly golden retriever dog looking directly at the camera with a soft expression. The lighting is bright and warm, reflecting a high-end pet boutique setting. Professional bokeh background, premium veterinary brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJfhZdrOPJ88Go0TggtxdZIarSqIwkNEwu6gHlTi_21LZe_6x9S9cZhawb2tdH8aBKyAfxI-yZUnY5uRtt-C2jIriGoAuGDQOGs_QE7FXKh0mDSln7WIf61MmtU3nz1UYhgRuTnyXze-66RcwVH1YiChYyspc8MMElVXVeJZkU9GzW6b5JplclNZDmdRUe_Lj9fBceAxGNsaevMuzk4SKphdsTA7MlSd0pczYZkif_VqyJrOuAqqUggKNpFjtsnC0e3j2TgZ-0CFM"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<span class="text-pet-name font-pet-name text-zinc-100 truncate">Bruno (Labrador)</span>
+<span class="text-[10px] text-zinc-500 font-label-sm">10:24 AM</span>
+</div>
+<p class="text-zinc-400 text-label-sm truncate">Check-in for 3-day Hostel stay</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center gap-4 bg-dark-surface/40 p-3 rounded-xl border border-white/5">
+<div class="w-12 h-12 rounded-lg bg-[#FB923C]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#FB923C]">shopping_bag</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<span class="text-zinc-100 font-headline-md text-[14px]">Order #8291 Sold</span>
+<span class="text-[10px] text-zinc-500 font-label-sm">09:15 AM</span>
+</div>
+<p class="text-zinc-400 text-label-sm truncate">Sold 2x Royal Canin (Large Breed)</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex items-center gap-4 bg-dark-surface/40 p-3 rounded-xl border border-white/5">
+<div class="w-12 h-12 rounded-lg bg-[#2DD4BF]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#2DD4BF]">vaccines</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<span class="text-pet-name font-pet-name text-zinc-100 truncate">Luna (Persian Cat)</span>
+<span class="text-[10px] text-zinc-500 font-label-sm">Yesterday</span>
+</div>
+<p class="text-zinc-400 text-label-sm truncate">Vaccination reminder sent to owner</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Bento -->
+<section class="grid grid-cols-2 gap-4 pb-4">
+<button class="bg-[#334155] border border-white/5 p-5 rounded-2xl flex flex-col gap-3 items-start group active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[#FB923C] group-hover:scale-110 transition-transform" data-icon="add_circle">add_circle</span>
+<span class="text-zinc-100 font-headline-md text-headline-md text-left">New Entry</span>
+</button>
+<button class="bg-[#334155] border border-white/5 p-5 rounded-2xl flex flex-col gap-3 items-start group active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[#2DD4BF] group-hover:scale-110 transition-transform" data-icon="inventory">inventory</span>
+<span class="text-zinc-100 font-headline-md text-headline-md text-left">Stock Check</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-6 pt-2 bg-[#334155] rounded-t-xl shadow-[0_-4px_20px_rgba(249,115,22,0.08)]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2 transition-all duration-200 ease-in-out transform active:scale-90 shadow-lg" href="#">
+<span class="material-symbols-outlined text-body-md" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-sm font-label-sm mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5 hover:text-primary-fixed-dim transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-body-md" data-icon="payments">payments</span>
+<span class="text-label-sm font-label-sm mt-1">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5 hover:text-primary-fixed-dim transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-body-md" data-icon="hotel_class">hotel_class</span>
+<span class="text-label-sm font-label-sm mt-1">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5 hover:text-primary-fixed-dim transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-body-md" data-icon="assignment">assignment</span>
+<span class="text-label-sm font-label-sm mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5 hover:text-primary-fixed-dim transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-body-md" data-icon="menu">menu</span>
+<span class="text-label-sm font-label-sm mt-1">More</span>
+</a>
+</nav>
+<!-- Subtle AI Pulse Effect for Background -->
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/5 blur-[100px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 right-0 w-48 h-48 bg-[#2DD4BF]/5 blur-[80px] pointer-events-none -z-10"></div>
+<script>
+        // Micro-interaction for sales growth number pulse
+        document.addEventListener('DOMContentLoaded', () => {
+            const kpiItems = document.querySelectorAll('.text-status-success');
+            kpiItems.forEach(item => {
+                setInterval(() => {
+                    item.classList.add('scale-105');
+                    setTimeout(() => item.classList.remove('scale-105'), 200);
+                }, 5000);
+            });
+
+            // Smooth entrance for cards
+            const cards = document.querySelectorAll('section > div');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.4s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body></html>

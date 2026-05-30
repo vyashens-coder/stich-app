@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw AI - Sales &amp; Receipts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1e1b1a",
+                        "on-secondary-container": "#6b6360",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#cac7b8",
+                        "on-secondary-fixed-variant": "#4c4542",
+                        "secondary-fixed": "#ece0dc",
+                        "secondary": "#655d5a",
+                        "tertiary-container": "#48473c",
+                        "surface-dim": "#e0d8d6",
+                        "surface-container-highest": "#e9e1df",
+                        "inverse-on-surface": "#f7efed",
+                        "outline": "#827470",
+                        "on-primary-fixed": "#2c160e",
+                        "primary": "#442a22",
+                        "primary-container": "#5d4037",
+                        "on-primary-container": "#d4ada1",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "surface": "#fff8f6",
+                        "surface-container-low": "#faf2f0",
+                        "outline-variant": "#d4c3be",
+                        "error": "#ba1a1a",
+                        "on-background": "#1e1b1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#b8b5a7",
+                        "secondary-fixed-dim": "#cfc4c0",
+                        "surface-bright": "#fff8f6",
+                        "surface-tint": "#77574d",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-container-high": "#efe6e4",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f4ecea",
+                        "inverse-surface": "#33302e",
+                        "tertiary": "#323126",
+                        "background": "#fff8f6",
+                        "on-secondary-fixed": "#201a18",
+                        "on-tertiary-fixed": "#1c1c13",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "stack-md": "24px",
+                        "bento-gap": "20px",
+                        "stack-sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .paw-pattern {
+            background-image: radial-gradient(#442a22 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+            opacity: 0.05;
+        }
+        .tear-edge {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 98% 100%, 96% 95%, 94% 100%, 92% 95%, 90% 100%, 88% 95%, 86% 100%, 84% 95%, 82% 100%, 80% 95%, 78% 100%, 76% 95%, 74% 100%, 72% 95%, 70% 100%, 68% 95%, 66% 100%, 64% 95%, 62% 100%, 60% 95%, 58% 100%, 56% 95%, 54% 100%, 52% 95%, 50% 100%, 48% 95%, 46% 100%, 44% 95%, 42% 100%, 40% 95%, 38% 100%, 36% 95%, 34% 100%, 32% 95%, 30% 100%, 28% 95%, 26% 100%, 24% 95%, 22% 100%, 20% 95%, 18% 100%, 16% 95%, 14% 100%, 12% 95%, 10% 100%, 8% 95%, 6% 100%, 4% 95%, 2% 100%, 0% 95%);
+        }
+        .voice-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(119,87,77,0.05)] flex justify-between items-center w-full px-container-padding py-stack-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border-2 border-primary-container">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGPFTauZ5YirKUl1RcNJaqQggD1uWLenmlZET_T-QX38WORwc_-O69Ri_qbjkfVVG3VXlysf8l0iaGP4yV35HlGaL4WnKORTBcyTDLVxX7i6R8bdw21jN5C3okxyVaDRHfRQYLEeORBgHiT68MJSk4LQJ2D_PTAdtAWH0gBogYPfboA_5g5zdIGHu4PKUJZVpwdeI2X74nDUf2yHh0_l0gKGaPlxSpFX5-zqFhCxt8so3rF40BrIOW3hDrTFCbgpwT_4ZY5mMI11c"/>
+</div>
+<span class="font-title-md text-title-md font-bold text-primary">Paw AI</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">notifications</button>
+</header>
+<main class="max-w-7xl mx-auto px-container-padding py-stack-md">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-bento-gap">
+<!-- Quick Voice Sale Section -->
+<section class="lg:col-span-8 flex flex-col gap-stack-md">
+<div class="bg-surface-container-low rounded-lg p-container-padding border border-outline-variant/30 shadow-sm relative overflow-hidden">
+<div class="paw-pattern absolute inset-0 pointer-events-none"></div>
+<h2 class="font-title-md text-title-md text-primary mb-stack-sm">Quick Voice Sale</h2>
+<div class="relative">
+<textarea class="w-full h-32 bg-white/50 border-2 border-outline-variant rounded-lg p-stack-md text-body-lg font-body-lg focus:border-primary focus:ring-0 transition-all placeholder:text-on-secondary-container/50" placeholder="Boliye kya bika..."></textarea>
+<button class="absolute bottom-4 right-4 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg hover:scale-105 transition-transform flex items-center justify-center voice-pulse">
+<span class="material-symbols-outlined text-3xl">mic</span>
+</button>
+</div>
+<p class="mt-stack-sm text-label-sm text-on-secondary-container">Try: "Ek packet pedegree aur do cat toys beche"</p>
+</div>
+<!-- Recent Transactions -->
+<div class="bg-surface-container-lowest rounded-lg p-container-padding border border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-title-md text-title-md text-primary">Recent Transactions</h2>
+<button class="text-primary font-bold text-label-sm flex items-center gap-1 hover:underline">
+                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Transaction Items -->
+<div class="flex items-center justify-between p-stack-sm rounded-lg bg-surface-container-low/50 hover:bg-surface-container hover:scale-[1.01] transition-all cursor-pointer">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill">pets</span>
+</div>
+<div>
+<p class="font-title-md text-body-md text-on-surface">Premium Dog Food (5kg)</p>
+<p class="text-label-sm text-on-secondary-container">Today, 2:30 PM • 1 item</p>
+</div>
+</div>
+<p class="font-title-md text-body-md text-primary">₹1,250.00</p>
+</div>
+<div class="flex items-center justify-between p-stack-sm rounded-lg bg-surface-container-low/50 hover:bg-surface-container hover:scale-[1.01] transition-all cursor-pointer">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill">toys</span>
+</div>
+<div>
+<p class="font-title-md text-body-md text-on-surface">Feather Wand Cat Toy</p>
+<p class="text-label-sm text-on-secondary-container">Today, 1:15 PM • 2 items</p>
+</div>
+</div>
+<p class="font-title-md text-body-md text-primary">₹340.00</p>
+</div>
+<div class="flex items-center justify-between p-stack-sm rounded-lg bg-surface-container-low/50 hover:bg-surface-container hover:scale-[1.01] transition-all cursor-pointer">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill">medication</span>
+</div>
+<div>
+<p class="font-title-md text-body-md text-on-surface">Tick &amp; Flea Shampoo</p>
+<p class="text-label-sm text-on-secondary-container">Yesterday, 5:45 PM • 1 item</p>
+</div>
+</div>
+<p class="font-title-md text-body-md text-primary">₹680.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Receipt Preview Section -->
+<section class="lg:col-span-4">
+<div class="sticky top-24">
+<h2 class="font-title-md text-title-md text-primary mb-stack-md">Direct Receipt Preview</h2>
+<!-- The Receipt Card -->
+<div class="bg-white p-base rounded-t-lg shadow-xl border-t-8 border-primary relative" id="receipt">
+<div class="border-2 border-primary-container/20 rounded-lg p-stack-md bg-white tear-edge pb-12 mb-stack-md">
+<!-- Receipt Header -->
+<div class="text-center mb-stack-md border-b-2 border-dashed border-outline-variant pb-stack-md">
+<p class="font-display-lg text-headline-lg text-primary tracking-tighter mb-1">Paw AI</p>
+<p class="text-label-sm uppercase tracking-widest text-on-secondary-container">Premium Pet Boutique</p>
+<p class="text-body-md font-medium mt-stack-sm">Receipt #PAI-99234</p>
+</div>
+<!-- Items -->
+<div class="space-y-4 mb-stack-md">
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface">Dog Food (5kg) x 1</span>
+<span class="font-bold">₹1,250.00</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface">Cat Toys x 2</span>
+<span class="font-bold">₹340.00</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface">Grooming Kit</span>
+<span class="font-bold">₹2,100.00</span>
+</div>
+</div>
+<!-- Total -->
+<div class="border-t-2 border-dashed border-outline-variant pt-stack-md mb-stack-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">pets</span>
+<span class="font-headline-lg text-headline-lg text-primary">Total</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-primary">₹3,690.00</span>
+</div>
+</div>
+<!-- Footer -->
+<div class="text-center">
+<p class="font-title-md text-body-md text-on-surface mb-2">Thank you Gulshan ji!</p>
+<p class="text-label-sm text-on-secondary-container">Visit again soon for more pawsome deals</p>
+</div>
+<!-- Paw Print Border Decoration -->
+<div class="absolute inset-x-0 bottom-16 flex justify-around opacity-10">
+<span class="material-symbols-outlined text-primary">pets</span>
+<span class="material-symbols-outlined text-primary">pets</span>
+<span class="material-symbols-outlined text-primary">pets</span>
+<span class="material-symbols-outlined text-primary">pets</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3 px-4 pb-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold text-body-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform active:scale-95">
+<span class="material-symbols-outlined">print</span>
+                                Print Receipt
+                            </button>
+<button class="w-full bg-secondary-container text-on-secondary-container py-4 rounded-lg font-bold text-body-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform active:scale-95 border border-outline-variant">
+<span class="material-symbols-outlined">share</span>
+                                Share on WhatsApp
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-inverse-surface border-t border-outline-variant/30 flex justify-around items-center px-2 pb-safe pt-2 shadow-[0_-10px_30px_rgba(119,87,77,0.08)] rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-label-sm font-label-sm">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-label-sm font-label-sm">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-label-sm font-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-label-sm font-label-sm">More</span>
+</a>
+</nav>
+<!-- Visual Polish: Floating Voice Bubble for Feedback -->
+<div class="fixed inset-0 bg-primary/20 backdrop-blur-sm z-[100] hidden flex items-center justify-center" id="voice-overlay">
+<div class="bg-surface p-xl rounded-lg shadow-2xl flex flex-col items-center text-center animate-bounce">
+<div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center voice-pulse mb-stack-md">
+<span class="material-symbols-outlined text-white text-5xl">mic</span>
+</div>
+<h3 class="font-headline-lg text-primary">Listening...</h3>
+<p class="text-body-lg text-on-secondary-container mt-2">Boliye Gulshan ji, kya bika?</p>
+<button class="mt-8 px-stack-md py-stack-sm bg-outline-variant text-primary rounded-full font-bold" onclick="document.getElementById('voice-overlay').classList.add('hidden')">Cancel</button>
+</div>
+</div>
+<script>
+        // Micro-interaction for Voice Button
+        const micBtn = document.querySelector('.voice-pulse');
+        const overlay = document.getElementById('voice-overlay');
+        
+        if(micBtn) {
+            micBtn.addEventListener('click', () => {
+                overlay.classList.remove('hidden');
+            });
+        }
+    </script>
+</body></html>

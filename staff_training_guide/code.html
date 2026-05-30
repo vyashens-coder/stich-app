@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw World Staff Training Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#061f1e",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#5d4037",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#827470",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary": "#1c3433",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#334b49",
+                        "outline-variant": "#d4c3be",
+                        "secondary": "#675c5c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#a0bab7",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "primary": "#442a22",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed": "#cde8e5",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#6d6262",
+                        "surface-container": "#edeeef",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-container": "#efdfdf",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-surface-variant": "#504441",
+                        "inverse-primary": "#e7bdb1",
+                        "background": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#77574d",
+                        "on-surface": "#191c1d",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-fixed": "#221a1a",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-dim": "#d9dadb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fa; /* Surface */
+            background-image: radial-gradient(#d4c3be 0.5px, transparent 0.5px); /* Subtle paw print substitute pattern */
+            background-size: 24px 24px;
+        }
+        .paw-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0px 4px 20px rgba(93, 64, 55, 0.06);
+        }
+        .bento-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0px 10px 30px rgba(93, 64, 55, 0.12);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased pb-24">
+<div class="paw-pattern"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-sm">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-7xl mx-auto md:px-margin-desktop">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-secondary-container flex items-center justify-center">
+<img alt="Gulshan's Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA24hNDrSUC3fOuL-PWgueg5PEkcKRecWePvoBktISz_Sc_JHUuxVJOY10aArqLdqCdL8W6y5SlfmWhllOqUbQACkzAt_23vIaKJ1nRko8UwICWcbOAvipvwyfp9uuIoVmFgEI4QhatWeiwvPZquDZveJLNdL2WHHjGEy8PQFH9lsGL_-9Aiu-dNqNgVbe7SjC4HN1Q2kTSqZaisfQU77pv47XLEGprd2nv87wfEGdotsTngfWjP9jB9bdADGL2b84w4TRh67R0tms"/>
+</div>
+<h1 class="font-display-pet text-headline-sm text-primary dark:text-primary-fixed tracking-tight">Paw World</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+</header>
+<main class="mt-20 px-4 md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="py-lg">
+<div class="max-w-3xl">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant rounded-full text-label-md font-label-md mb-4">TRAINING CENTER</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Staff Training Academy</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Welcome to the digital manual, Gulshan ji's team. Master the art of pet care with our modular editorial guides designed for professional excellence.
+                </p>
+</div>
+</section>
+<!-- Bento Training Modules -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Module 1: Mastering Check-ins -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-md bento-card flex flex-col justify-between border border-outline-variant/20 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-lg opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" data-icon="pets">pets</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="hotel">hotel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Mastering Check-ins</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-md">Learn the step-by-step process for safely receiving guests into the hostel and pet zone.</p>
+</div>
+<button class="self-start px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary/90 transition-colors flex items-center gap-2">
+                    Start Module
+                    <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Module 2: Onboarding New Friends -->
+<div class="md:col-span-4 bg-secondary-container rounded-xl p-md bento-card border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-white/50 text-primary flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">New Onboarding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Documentation and digital profiles for new furry friends.</p>
+</div>
+<button class="w-full py-3 bg-white text-primary rounded-lg font-label-md hover:bg-white/80 transition-colors">Start Module</button>
+</div>
+<!-- Module 3: Daily Care & Logging -->
+<div class="md:col-span-4 bg-surface-container-high rounded-xl p-md bento-card border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Care &amp; Logging</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Master the feeding schedules and medication logs for peak wellness.</p>
+</div>
+<button class="w-full py-3 border-2 border-primary text-primary rounded-lg font-label-md hover:bg-primary hover:text-white transition-all">Start Module</button>
+</div>
+<!-- Module 4: Generating Cute Receipts -->
+<div class="md:col-span-8 bg-white rounded-xl p-md bento-card border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-center">
+<div class="flex-1">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Generating Receipts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">How to create the perfect branded checkout experience that pet parents love.</p>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 transition-opacity">Start Module</button>
+</div>
+<div class="w-full md:w-64 h-48 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional dog walker holding a high-end leather clipboard and a smartphone, smiling at a golden retriever in a sun-drenched, minimalist boutique pet shop. The scene is bright and airy with warm wood accents and a clean modern corporate aesthetic. Soft natural light filters through large windows, emphasizing a sense of professional care and premium service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC15isBvbi4KCaKBRqSosB7DY6LdeN-2HcluSen9vVutmrh2WbuH1W5Ef3axujGxes2jBqyGCbNuw_QTRt4co2y4oYYInYLcd0CUY47Vq2G28__v2Ztr_XYzrT_GoSY7c7g0YLe-jDnHf_emJPNaBl5ec6lhdl39CxyOpiTmfRvh0c25BkSCgAOqxHW3ktXU-W2vLnL5kdjTsSoS9B8Ddty0hktBd1HNpT6diW1Uxvs8ymeVVapElZhRkLAH15ZC14wzgE0TK-cp9M"/>
+</div>
+</div>
+</section>
+<!-- Team Stats/Progress (Editorial Extra) -->
+<section class="mt-xl py-lg border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-end gap-md">
+<div class="max-w-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Academy Performance</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Your team has completed 68% of the mandatory safety certifications this month. Keep going!</p>
+</div>
+<div class="flex gap-4">
+<div class="text-center p-4">
+<div class="text-headline-md font-headline-md text-primary">12</div>
+<div class="text-caption font-caption text-on-surface-variant">Active Learners</div>
+</div>
+<div class="text-center p-4">
+<div class="text-headline-md font-headline-md text-primary">4.9</div>
+<div class="text-caption font-caption text-on-surface-variant">Avg. Score</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container dark:bg-surface-container-high shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-lg z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 dark:hover:bg-secondary-container/20 rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 dark:hover:bg-secondary-container/20 rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="pets" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label-sm text-label-sm">Academy</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 dark:hover:bg-secondary-container/20 rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-secondary-container/50 dark:hover:bg-secondary-container/20 rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for button clicks
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Simple parallax effect on scroll for background pattern
+        window.addEventListener('scroll', () => {
+            const pattern = document.querySelector('.paw-pattern');
+            const scrolled = window.pageYOffset;
+            pattern.style.transform = `translateY(${scrolled * 0.1}px)`;
+        });
+    </script>
+</body></html>

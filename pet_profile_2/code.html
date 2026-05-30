@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Pet Profile - High-Efficiency Dark Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df2f2",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#09090b",
+                        "surface": "#18181b",
+                        "text-main": "#f4f4f5",
+                        "muted": "#71717a",
+                        "alert": "#ff073a",
+                        "success": "#39ff14",
+                        "warning": "#ffd300",
+                        "border-subtle": "#27272a"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "data": ["JetBrains Mono", "monospace"],
+                        "body": ["IBM Plex Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "sm": "4px",
+                        "lg": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Ensure touch targets are at least 44px for mobile */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body antialiased selection:bg-primary/30 flex flex-col min-h-[884px] overflow-x-hidden relative">
+<!-- Minimal Header (Back-to-Main Exception) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-background-dark/80 to-transparent backdrop-blur-sm pt-safe-top">
+<div class="flex items-center h-14 px-4">
+<button aria-label="Go back" class="flex items-center justify-center size-10 rounded-full bg-surface/50 text-text-main touch-target active:bg-surface border border-border-subtle backdrop-blur-md transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<div class="ml-4 flex-1">
+<!-- Empty space for potential title, though current design relies on hero -->
+</div>
+<button aria-label="Edit Profile" class="flex items-center justify-center size-10 rounded-full bg-surface/50 text-text-main touch-target active:bg-surface border border-border-subtle backdrop-blur-md transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] relative z-10" id="main-scroll">
+<!-- Hero Section -->
+<div class="relative h-[240px] w-full overflow-hidden bg-surface" id="hero-container">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-75 origin-bottom" data-alt="A close-up, high-contrast portrait of a muscular Boxer mix dog looking alert. The lighting is dramatic and moody, emphasizing the dog's features against a dark, out-of-focus kennel background. The overall aesthetic matches a high-efficiency dark mode app with vantablack and zinc tones. The mood is intense but professional." id="hero-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3Jpp_wCsReB-qr7dzKeGYe7zGkQPeGaJ85awJsEwOO-5mPKSbeNFUWgxCxZkzTovO7HqUCsTRbTws1JNpOJrhMykNBvvohqm0956xokzSH0_uvWiLpdP4v900twNSQWdkp8EqTrvO0J8q8h5zDan78b8WCpTh3YIo3ANES0tcR7oe26NU8uwqFSZNPolZRFkP-V4X5OQpEn5471xsJE40DpqEOpzvTKdw_VHcpwIN4LyxQmWiikMtO8KzqxSRkZAd65lEXP4obfE');">
+</div>
+<!-- Bottom-up gradient overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<!-- Hero Content -->
+<div class="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-end">
+<div>
+<h1 class="font-display font-bold text-[32px] leading-tight text-text-main tracking-tight">Buster</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-data text-xs px-2 py-0.5 bg-surface border border-border-subtle text-muted rounded-sm">CAGE-04</span>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-data text-xs">Cleared</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Body -->
+<div class="px-4 py-5 space-y-6 relative z-20 bg-background-dark">
+<!-- Warning Banner -->
+<div class="bg-alert rounded-sm p-3 flex items-start gap-3 shadow-[0_0_15px_rgba(255,7,58,0.2)]">
+<span class="material-symbols-outlined text-background-dark mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h3 class="font-display font-bold text-background-dark text-sm uppercase tracking-wider">Severe Allergy</h3>
+<p class="font-body text-background-dark/90 text-sm mt-0.5 font-medium">PENICILLIN - Do not administer.</p>
+</div>
+</div>
+<!-- Vitals Grid -->
+<section>
+<h2 class="font-display font-semibold text-muted text-sm uppercase tracking-wider mb-3">Vitals &amp; Info</h2>
+<div class="grid grid-cols-2 gap-[1px] bg-border-subtle border border-border-subtle rounded-sm overflow-hidden">
+<div class="bg-surface p-3 flex flex-col justify-center min-h-[72px]">
+<span class="font-body text-muted text-xs mb-1">Weight</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data text-text-main text-lg">64.5</span>
+<span class="font-body text-muted text-xs">lbs</span>
+</div>
+</div>
+<div class="bg-surface p-3 flex flex-col justify-center min-h-[72px]">
+<span class="font-body text-muted text-xs mb-1">Age</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data text-text-main text-lg">4</span>
+<span class="font-body text-muted text-xs">yrs</span>
+</div>
+</div>
+<div class="bg-surface p-3 flex flex-col justify-center min-h-[72px]">
+<span class="font-body text-muted text-xs mb-1">Breed</span>
+<span class="font-body text-text-main text-sm font-medium line-clamp-1">Boxer Mix</span>
+</div>
+<div class="bg-surface p-3 flex flex-col justify-center min-h-[72px]">
+<span class="font-body text-muted text-xs mb-1">Diet</span>
+<span class="font-body text-text-main text-sm font-medium line-clamp-1">Kibble - 2c AM/PM</span>
+</div>
+</div>
+</section>
+<!-- Recent History -->
+<section>
+<div class="flex justify-between items-end mb-3">
+<h2 class="font-display font-semibold text-muted text-sm uppercase tracking-wider">Recent Logs</h2>
+<button class="font-body text-primary text-xs font-medium uppercase tracking-wider active:text-primary/70">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Log Item 1 -->
+<div class="flex gap-3 items-start bg-surface p-3 border border-border-subtle border-l-[3px] border-l-success rounded-sm">
+<div class="size-8 rounded-sm bg-success/10 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-success" style="font-size: 18px;">restaurant</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body text-text-main text-sm font-medium">Morning Feeding</h4>
+<span class="font-data text-muted text-xs">08:15</span>
+</div>
+<p class="font-body text-muted text-xs mt-1">Ate full portion. Added joint supplement.</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="flex gap-3 items-start bg-surface p-3 border border-border-subtle border-l-[3px] border-l-primary rounded-sm">
+<div class="size-8 rounded-sm bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">directions_walk</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body text-text-main text-sm font-medium">Yard Walk</h4>
+<span class="font-data text-muted text-xs">07:30</span>
+</div>
+<p class="font-body text-muted text-xs mt-1">Normal stool. Energetic.</p>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="flex gap-3 items-start bg-surface p-3 border border-border-subtle border-l-[3px] border-l-warning rounded-sm">
+<div class="size-8 rounded-sm bg-warning/10 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-warning" style="font-size: 18px;">medication</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body text-text-main text-sm font-medium">Medication Alert</h4>
+<span class="font-data text-warning text-xs">PENDING</span>
+</div>
+<p class="font-body text-muted text-xs mt-1">Insulin dose due at 18:00.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Spacer to ensure content isn't hidden behind bottom bar -->
+<div class="h-4"></div>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-background-dark border-t border-border-subtle pb-safe-bottom">
+<div class="flex h-14">
+<button class="flex-1 flex items-center justify-center gap-2 bg-surface text-text-main font-display font-semibold text-[15px] active:bg-surface/70 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">prescriptions</span>
+                View Meds
+            </button>
+<div class="w-[1px] bg-border-subtle"></div>
+<button class="flex-1 flex items-center justify-center gap-2 bg-primary text-background-dark font-display font-bold text-[15px] active:bg-primary/80 transition-colors shadow-[0_-4px_20px_rgba(13,242,242,0.15)]" id="btn-log-event">
+<span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">add_circle</span>
+                Log Event
+            </button>
+</div>
+</div>
+<!-- Quick Log Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[60] pointer-events-none opacity-0 transition-opacity duration-300" id="quick-log-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-background-dark/80 backdrop-blur-sm pointer-events-none transition-opacity duration-300" id="modal-backdrop"></div>
+<!-- Bottom Sheet -->
+<div class="absolute bottom-0 left-0 right-0 bg-background-dark border-t border-border-subtle rounded-t-lg transform translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] pb-safe-bottom pointer-events-auto" id="bottom-sheet">
+<!-- Drag Handle Area -->
+<div class="w-full flex justify-center pt-3 pb-4 touch-none cursor-grab" id="drag-handle">
+<div class="w-12 h-1.5 bg-border-subtle rounded-full"></div>
+</div>
+<div class="px-4 pb-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-display font-bold text-text-main text-xl tracking-tight">Quick Log</h2>
+<span class="font-data text-muted text-sm bg-surface px-2 py-1 border border-border-subtle rounded-sm" id="current-time">14:32</span>
+</div>
+<!-- Action Grid -->
+<div class="grid grid-cols-3 gap-3">
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-primary active:text-background-dark active:border-primary transition-colors group">
+<span class="material-symbols-outlined text-text-main group-active:text-background-dark" style="font-size: 28px;">restaurant</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-muted">Feed</span>
+</button>
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-primary active:text-background-dark active:border-primary transition-colors group">
+<span class="material-symbols-outlined text-text-main group-active:text-background-dark" style="font-size: 28px;">water_drop</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-muted">Water</span>
+</button>
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-primary active:text-background-dark active:border-primary transition-colors group">
+<span class="material-symbols-outlined text-text-main group-active:text-background-dark" style="font-size: 28px;">directions_walk</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-muted">Walk</span>
+</button>
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-primary active:text-background-dark active:border-primary transition-colors group">
+<span class="material-symbols-outlined text-text-main group-active:text-background-dark" style="font-size: 28px;">medication</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-muted">Meds</span>
+</button>
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-alert active:text-background-dark active:border-alert transition-colors group">
+<span class="material-symbols-outlined text-alert group-active:text-background-dark" style="font-size: 28px;">warning</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-alert">Incident</span>
+</button>
+<button class="aspect-square bg-surface border border-border-subtle rounded-sm flex flex-col items-center justify-center gap-2 active:bg-primary active:text-background-dark active:border-primary transition-colors group">
+<span class="material-symbols-outlined text-text-main group-active:text-background-dark" style="font-size: 28px;">edit_note</span>
+<span class="font-display font-semibold text-xs uppercase tracking-wider group-active:text-background-dark text-muted">Note</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scripts for Interaction -->
+<script>
+        // Parallax Effect for Hero Image
+        const mainScroll = document.getElementById('main-scroll');
+        const heroImage = document.getElementById('hero-image');
+        
+        // Use requestAnimationFrame for smooth scrolling performance
+        let ticking = false;
+        
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    let scrollPos = window.scrollY;
+                    if (scrollPos > 0 && scrollPos < 240) {
+                        // Move image up slightly slower than scroll speed
+                        heroImage.style.transform = `translateY(${scrollPos * 0.4}px) scale(${1 + (scrollPos * 0.0005)})`;
+                    } else if (scrollPos <= 0) {
+                        // Reset when at top or pulling down (rubber banding)
+                        heroImage.style.transform = `translateY(0px) scale(${1 - (scrollPos * 0.002)})`;
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Quick Log Modal Logic
+        const btnLogEvent = document.getElementById('btn-log-event');
+        const modal = document.getElementById('quick-log-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const bottomSheet = document.getElementById('bottom-sheet');
+        const dragHandle = document.getElementById('drag-handle');
+
+        function openModal() {
+            modal.classList.remove('pointer-events-none');
+            modal.classList.add('opacity-100');
+            backdrop.classList.add('pointer-events-auto');
+            
+            // Small delay to ensure display:block has rendered before transforming
+            requestAnimationFrame(() => {
+                bottomSheet.classList.remove('translate-y-full');
+            });
+            
+            // Update time
+            const now = new Date();
+            document.getElementById('current-time').textContent = 
+                `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        function closeModal() {
+            bottomSheet.classList.add('translate-y-full');
+            backdrop.classList.remove('pointer-events-auto');
+            modal.classList.remove('opacity-100');
+            
+            setTimeout(() => {
+                modal.classList.add('pointer-events-none');
+            }, 300); // Wait for transition
+        }
+
+        btnLogEvent.addEventListener('click', openModal);
+        backdrop.addEventListener('click', closeModal);
+
+        // Simple touch to close (mock swipe down)
+        let touchStartY = 0;
+        dragHandle.addEventListener('touchstart', e => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, {passive: true});
+        
+        dragHandle.addEventListener('touchend', e => {
+            let touchEndY = e.changedTouches[0].screenY;
+            if (touchEndY - touchStartY > 50) { // Swipe down 50px
+                closeModal();
+            }
+        }, {passive: true});
+    </script>
+</body></html>

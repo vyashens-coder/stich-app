@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pet Medical Records - Paw AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(93, 64, 55, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .bento-card {
+            border: 1px solid #D7CCC8;
+            box-shadow: 0 20px 25px -5px rgba(93, 64, 55, 0.05), 0 10px 10px -5px rgba(93, 64, 55, 0.02);
+        }
+        .voice-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(93, 64, 55, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(93, 64, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(93, 64, 55, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#4c4542",
+                        "surface": "#fff8f6",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#1c1c13",
+                        "surface-tint": "#77574d",
+                        "on-primary-container": "#d4ada1",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#d4c3be",
+                        "on-secondary-fixed": "#201a18",
+                        "surface-bright": "#fff8f6",
+                        "surface-container-highest": "#e9e1df",
+                        "surface-container-low": "#faf2f0",
+                        "on-tertiary-fixed-variant": "#48473c",
+                        "background": "#fff8f6",
+                        "tertiary-fixed-dim": "#cac7b8",
+                        "on-secondary-container": "#6b6360",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-surface-variant": "#504441",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#33302e",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#cfc4c0",
+                        "tertiary": "#323126",
+                        "secondary-fixed": "#ece0dc",
+                        "surface-container": "#f4ecea",
+                        "secondary": "#655d5a",
+                        "surface-dim": "#e0d8d6",
+                        "outline": "#827470",
+                        "surface-container-high": "#efe6e4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#ece0dc",
+                        "tertiary-container": "#48473c",
+                        "surface-variant": "#e9e1df",
+                        "primary-container": "#5d4037",
+                        "on-tertiary-container": "#b8b5a7",
+                        "primary": "#442a22",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "on-background": "#1e1b1a",
+                        "on-surface": "#1e1b1a",
+                        "inverse-primary": "#e7bdb1",
+                        "inverse-on-surface": "#f7efed",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "24px",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "bento-gap": "20px",
+                        "stack-sm": "12px",
+                        "container-padding": "32px",
+                        "base": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen paw-pattern flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding py-base">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-secondary-container">
+<img alt="Gulshan ji's profile picture" class="w-full h-full object-cover" data-alt="A warm, professional portrait of a boutique shop owner named Gulshan ji. She is smiling gently, wearing a warm cream-colored knitted sweater. The background is a soft-focus boutique interior with warm wood tones and elegant pet accessories, creating a high-end yet inviting atmosphere in a cozy pet haven style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCineT3IeM8L9IMaL0iMV3MHkhJfQhLq97uWyj0Gcii6taaW3whczDq09fijZjEQyhLuzuDGzRhAKWauSD6tS5rZnbD7_j-KdOT4fn6H1rgGMDLl_URQuPqVaoiOQm3Ryghs6GvCl0Um-X_LhcTnutqH6K6li-3wHczrXDKfLx3-ezkdccV3f-Ov9JXeUDQJyYBSWxkskMA_nyv79Oz_2gHpJXFPfrNLoExlIFiBFZM8OgJpphB99HQbBP8wYW9dU0toutW-q2EeMU"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Paw AI</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">settings</span>
+</button>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-container-padding py-stack-md pb-40">
+<!-- Header Section -->
+<section class="mb-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Health Tracker</h2>
+<p class="font-body-md text-on-surface-variant">Manage your furry friends' medical history and wellness schedules.</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Pet List Bento Box -->
+<div class="md:col-span-4 bg-surface-container-low p-stack-md rounded-lg bento-card flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-primary">Your Pets</h3>
+<span class="material-symbols-outlined text-primary cursor-pointer">add_circle</span>
+</div>
+<div class="space-y-stack-sm">
+<!-- Pet Item 1 -->
+<div class="flex items-center gap-4 p-3 bg-surface-lowest rounded-lg border border-outline-variant/20 hover:scale-[1.02] transition-transform cursor-pointer">
+<img alt="Milo" class="w-14 h-14 rounded-full object-cover border-2 border-primary-fixed" data-alt="A high-end studio portrait of a cheerful Golden Retriever puppy with soft, golden fur. The lighting is warm and bright, emphasizing a premium and clean aesthetic. The background is a minimalist soft cream color, fitting the cozy pet haven brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATcAudKpVOgM9SVkKHReWHTk-8TMNHHYLzLatxvtuU_r1zrkLyAqg8g3bJ_-TiCyKyrQhgEYnW4zEEDml0ptsBsHh39V4IAWFgKlNrXA2WRpdn7lDeJQO_UcXw4mLnmHcgp5EnzL-Nf1j808h31yzON8_KTVjldBG6CXRNJcMK7U5xOR7KZ9Ji9eUW3-4hWWyyP-iFq2RFIvfC_ukslB9mFodVYYiHdcc1IBAtBFm4MBsROztv8P2iq7ZMHLK5P2AZjPLn58OqlIA"/>
+<div>
+<p class="font-title-md text-body-lg text-primary">Milo</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Golden Retriever</p>
+</div>
+<div class="ml-auto w-2 h-2 rounded-full bg-error animate-pulse"></div>
+</div>
+<!-- Pet Item 2 -->
+<div class="flex items-center gap-4 p-3 bg-surface-lowest/50 rounded-lg border border-outline-variant/10 hover:scale-[1.02] transition-transform cursor-pointer">
+<img alt="Luna" class="w-14 h-14 rounded-full object-cover grayscale opacity-70" data-alt="A luxurious close-up of a sleek Siamese cat with deep blue eyes and striking markings. The photography is professional and high-key, using soft ambient lighting to highlight the texture of its fur. Set against a warm, neutral background reflecting a sophisticated boutique style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiqsvyLUCj4dsZM-RN9nyKQYHiIQmKpncBD079P35N0g3tIuugP29m48LG7u_HL3GInxmUUhTRks9YZPe7Cjvfl_FA-HoFjmWM2pasGym59dC9qq2sOeF23g3jBWbT-O_O_K3AXc8xnS6nUbB-r42kR6eC9S5aC0UF5joZ1ITid__s5R0-UKZELEZlpgJjEjih-s4s6vxkKTgKWmZSJwydM66wYGK5dmqQoGniaIWxjafjcErvllkwkHKQ8a1CL9bxcgk-9M5SaLg"/>
+<div>
+<p class="font-title-md text-body-lg text-primary">Luna</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Siamese Cat</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Shots Bento Box -->
+<div class="md:col-span-8 bg-surface-container p-stack-md rounded-lg bento-card">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Upcoming Shots</h3>
+<div class="bg-primary text-on-primary px-3 py-1 rounded-full text-label-sm font-label-sm">3 Dues</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Task Card 1 -->
+<div class="bg-surface-lowest p-4 rounded-lg border-l-4 border-error flex flex-col justify-between h-40 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error text-3xl">vaccines</span>
+<span class="text-label-sm font-label-sm text-error bg-error-container px-2 py-1 rounded-full uppercase tracking-wider">Overdue</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg text-primary">Rabies Booster</h4>
+<p class="text-label-sm text-on-surface-variant">Due for Milo • Sep 12</p>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-lowest p-4 rounded-lg border-l-4 border-on-tertiary-container flex flex-col justify-between h-40 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl">pill</span>
+<span class="text-label-sm font-label-sm text-on-tertiary-fixed-variant bg-tertiary-fixed px-2 py-1 rounded-full uppercase tracking-wider">Next Week</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg text-primary">Deworming</h4>
+<p class="text-label-sm text-on-surface-variant">Due for Luna • Oct 05</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Vaccination Timeline Bento Box (Full Width) -->
+<div class="md:col-span-12 bg-surface-container-high p-stack-md rounded-lg bento-card">
+<h3 class="font-title-md text-title-md text-primary mb-stack-md">Vaccination Timeline</h3>
+<div class="relative flex flex-col md:flex-row gap-8 items-start md:items-center overflow-x-auto pb-4">
+<!-- Timeline Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 -z-0"></div>
+<!-- Vaccine Node 1 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4 relative z-10 w-full md:w-48 group">
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<div class="text-center">
+<p class="font-title-md text-body-md text-primary">Parvovirus</p>
+<p class="text-label-sm text-on-surface-variant">Completed</p>
+<span class="text-[10px] text-on-secondary-fixed-variant bg-secondary-fixed px-2 py-0.5 rounded-full mt-2 inline-block">Aug 2023</span>
+</div>
+</div>
+<!-- Vaccine Node 2 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4 relative z-10 w-full md:w-48 group">
+<div class="w-16 h-16 rounded-full bg-primary-fixed border-4 border-surface flex items-center justify-center text-primary shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">pets</span>
+</div>
+<div class="text-center">
+<p class="font-title-md text-body-md text-primary">Distemper</p>
+<p class="text-label-sm text-on-surface-variant">Scheduled</p>
+<span class="text-[10px] text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded-full mt-2 inline-block">Oct 2023</span>
+</div>
+</div>
+<!-- Vaccine Node 3 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4 relative z-10 w-full md:w-48 group">
+<div class="w-16 h-16 rounded-full bg-surface-lowest border-4 border-outline-variant/30 flex items-center justify-center text-outline shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<div class="text-center opacity-60">
+<p class="font-title-md text-body-md text-primary">Hepatitis</p>
+<p class="text-label-sm text-on-surface-variant">Coming Soon</p>
+<span class="text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded-full mt-2 inline-block">Dec 2023</span>
+</div>
+</div>
+<!-- Vaccine Node 4 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4 relative z-10 w-full md:w-48 group">
+<div class="w-16 h-16 rounded-full bg-surface-lowest border-4 border-outline-variant/30 flex items-center justify-center text-outline shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">water_drop</span>
+</div>
+<div class="text-center opacity-60">
+<p class="font-title-md text-body-md text-primary">Leptospirosis</p>
+<p class="text-label-sm text-on-surface-variant">Coming Soon</p>
+<span class="text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded-full mt-2 inline-block">Feb 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Health Analytics Small Box -->
+<div class="md:col-span-6 bg-tertiary-container p-stack-md rounded-lg bento-card text-on-tertiary-container">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest mb-1 opacity-80">Monthly Wellness</h4>
+<p class="font-headline-lg text-headline-lg text-white">92%</p>
+</div>
+<span class="material-symbols-outlined text-white text-4xl">analytics</span>
+</div>
+<p class="font-body-md mt-4 text-white/90">Health score is trending up for Milo. Regular exercise and vaccination updates helped.</p>
+</div>
+<!-- Medical History Box -->
+<div class="md:col-span-6 bg-surface-lowest p-stack-md rounded-lg bento-card">
+<h3 class="font-title-md text-title-md text-primary mb-stack-sm">Recent Records</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/10">
+<div>
+<p class="font-body-md text-primary font-bold">Annual Checkup</p>
+<p class="text-label-sm text-on-surface-variant">Dr. Sharma • Aug 20</p>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full"><span class="material-symbols-outlined">description</span></button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-primary font-bold">Weight Tracking</p>
+<p class="text-label-sm text-on-surface-variant">Milo: 28.5 kg (Normal)</p>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full"><span class="material-symbols-outlined">trending_up</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end pb-8 pt-4 px-4 bg-surface-container dark:bg-surface-container-highest shadow-[0_-4px_20px_0_rgba(93,64,55,0.1)] rounded-t-lg">
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2 scale-105 shadow-lg cursor-pointer">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-sm text-label-sm">Health</span>
+</div>
+<!-- Large Voice FAB -->
+<div class="relative -top-8 px-4 flex flex-col items-center group">
+<button class="w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center voice-pulse group-hover:scale-110 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-4xl">mic</span>
+</button>
+<span class="mt-2 text-label-sm font-bold text-primary">Voice</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-sm text-label-sm">Pets</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the voice button
+        const voiceBtn = document.querySelector('.voice-pulse');
+        voiceBtn.addEventListener('click', () => {
+            const originalShadow = voiceBtn.style.boxShadow;
+            voiceBtn.style.background = '#5D4037'; // Darker brown
+            voiceBtn.innerHTML = '<span class="material-symbols-outlined text-4xl animate-bounce">graphic_eq</span>';
+            
+            setTimeout(() => {
+                voiceBtn.style.background = '';
+                voiceBtn.innerHTML = '<span class="material-symbols-outlined text-4xl">mic</span>';
+            }, 3000);
+        });
+
+        // Toggle pet selection
+        const petItems = document.querySelectorAll('.md\\:col-span-4 .flex.items-center.gap-4');
+        petItems.forEach(item => {
+            item.addEventListener('click', () => {
+                petItems.forEach(i => {
+                    i.classList.remove('bg-surface-lowest');
+                    i.classList.add('bg-surface-lowest/50');
+                    i.querySelector('img').classList.add('grayscale', 'opacity-70');
+                });
+                item.classList.remove('bg-surface-lowest/50');
+                item.classList.add('bg-surface-lowest');
+                item.querySelector('img').classList.remove('grayscale', 'opacity-70');
+            });
+        });
+    </script>
+</body></html>

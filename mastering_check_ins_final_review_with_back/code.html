@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy - Final Review</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5D4037',
+            'primary-dark': '#2C160E',
+            'bg-cream': '#F8F9FA',
+            surface: '#FFFFFF',
+            'border-color': '#EDEEEF',
+            'text-main': '#191C1D',
+            'text-secondary': '#504441'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-cream text-text-main font-sans min-h-screen p-4 flex flex-col justify-between">
+  <div>
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+          <span class="material-symbols-outlined">rate_review</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">Final Handover</h1>
+          <p class="text-xs text-text-secondary">Step 4: Check-in Signature Summary</p>
+        </div>
+      </div>
+      <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Module 1</span>
+    </header>
+
+    <!-- Stay Summary Card -->
+    <div class="bg-surface rounded-2xl p-5 border border-border-color shadow-sm mb-4">
+      <h3 class="text-xs font-bold text-primary uppercase tracking-wider mb-3">Check-In Summary</h3>
+      <div class="space-y-3">
+        <div class="flex justify-between border-b border-border-color pb-2">
+          <span class="text-xs font-medium text-text-secondary">Guest Name</span>
+          <span class="text-xs font-bold" id="lblPet">Bruno (Labrador)</span>
+        </div>
+        <div class="flex justify-between border-b border-border-color pb-2">
+          <span class="text-xs font-medium text-text-secondary">Parent Name</span>
+          <span class="text-xs font-bold" id="lblOwner">Rahul Sharma</span>
+        </div>
+        <div class="flex justify-between border-b border-border-color pb-2">
+          <span class="text-xs font-medium text-text-secondary">Assigned Room</span>
+          <span class="text-xs font-bold">Suite A2 (Standard)</span>
+        </div>
+        <div class="flex justify-between border-b border-border-color pb-2">
+          <span class="text-xs font-medium text-text-secondary">Rate Per Night</span>
+          <span class="text-xs font-bold">₹1,200</span>
+        </div>
+        <div class="flex justify-between border-b border-border-color pb-2">
+          <span class="text-xs font-medium text-text-secondary">Stay Duration</span>
+          <span class="text-xs font-bold">5 Days</span>
+        </div>
+        <div class="flex justify-between pt-1 text-sm font-bold text-primary">
+          <span>Estimated Total Due</span>
+          <span>₹6,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Signature Pad -->
+    <div class="bg-surface rounded-2xl p-4 border border-border-color shadow-sm">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-wider">Owner Signature Authorization</span>
+        <button onclick="clearCanvas()" class="text-[10px] font-bold text-text-secondary hover:text-primary uppercase">Clear</button>
+      </div>
+      <canvas id="sig-canvas" class="w-full h-28 bg-bg-cream border border-border-color rounded-xl cursor-crosshair"></canvas>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-auto pt-6 flex gap-3">
+    <button onclick="goBack()" class="flex-1 bg-white hover:bg-bg-cream text-text-main border border-border-color font-bold py-3 px-6 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Back
+    </button>
+    <button onclick="confirmCheckin()" class="flex-[2] bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+      Confirm Check-In <span class="material-symbols-outlined text-sm">check_circle</span>
+    </button>
+  </div>
+
+  <script>
+    // Set up canvas signature logic
+    const canvas = document.getElementById('sig-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Set internal dimensions matching CSS style layout
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#5D4037';
+    }
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 100);
+
+    let drawing = false;
+    
+    canvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+    
+    canvas.addEventListener('mousemove', (e) => {
+      if (drawing) {
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+      }
+    });
+    
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('mouseleave', () => drawing = false);
+
+    // Touch support
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      drawing = true;
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (drawing) {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        ctx.lineTo(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+        ctx.stroke();
+      }
+    });
+
+    canvas.addEventListener('touchend', () => drawing = false);
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function goBack() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('mastering_check_ins_assignment');
+      } else {
+        window.location.href = '../mastering_check_ins_assignment/code.html';
+      }
+    }
+
+    function confirmCheckin() {
+      // 1. Log stay into database (PawDB)
+      if (window.parent && window.parent.PawDB) {
+        const stayRec = {
+          id: 'H-' + Math.floor(Math.random() * 900 + 100),
+          petName: 'Bruno',
+          breed: 'Labrador',
+          ownerName: 'Rahul Sharma',
+          phone: '9876543210',
+          checkInDate: new Date().toISOString().split('T')[0],
+          daysPlanned: 5,
+          rate: 1200,
+          instructions: 'Presidential Suite. Structured socialization & active training sessions.',
+          status: 'staying',
+          avatar: '🐕',
+          img: ''
+        };
+        window.parent.PawDB.insert('hostel', stayRec);
+      }
+
+      // 2. Play sound / alert inside shell
+      if (window.parent && window.parent.app && typeof window.parent.app.playSound === 'function') {
+        window.parent.app.playSound('bark');
+      }
+      
+      // 3. Trigger confetti if parent exposes it
+      if (window.parent && window.parent.app && typeof window.parent.app.triggerConfetti === 'function') {
+        window.parent.app.triggerConfetti();
+      }
+
+      // 4. Navigate to hostel occupancy list view
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('hostel_occupancy_branded');
+      } else {
+        alert('Check-in confirmed successfully!');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Check-ins - Step 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#675c5c",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#827470",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#77574d",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary": "#1c3433",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "on-surface-variant": "#504441",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#a0bab7",
+                        "tertiary-fixed": "#cde8e5",
+                        "primary-container": "#5d4037",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "on-secondary-fixed": "#221a1a",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary-container": "#efdfdf",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#442a22",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-container": "#6d6262",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "outline-variant": "#d4c3be",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f8f9fa; /* Cloud White / Background */
+            color: #191c1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .soft-shadow {
+            box-shadow: 0px 4px 20px rgba(93, 64, 55, 0.06);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .theme-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-on-background z-50 flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop shadow-none">
+<div class="flex items-center gap-4">
+<button aria-label="Back" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-variant/20 rounded-full w-10 h-10 flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">Mastering Check-ins</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Step 2 of 4</span>
+<button aria-label="More" class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-base">
+<div class="max-w-4xl mx-auto space-y-lg">
+<!-- Hero Title -->
+<section class="mt-lg">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-xs">Cute Customization</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Tailor your check-in experience with our boutique themes and personalized touches that resonate with every pet parent.</p>
+</section>
+<!-- Customization Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Theme Toggler (Asymmetric Layout) -->
+<div class="md:col-span-7 bg-surface-container-low rounded-xl p-md flex flex-col justify-between soft-shadow h-full min-h-[320px]">
+<div>
+<span class="inline-block bg-secondary-container/50 text-on-secondary-container font-label-md text-label-md px-4 py-1 rounded-full mb-base">Boutique Feel</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mt-base">Choose Your Aesthetic</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Switching themes updates your interface, icon sets, and automated messaging styles.</p>
+</div>
+<div class="flex gap-md mt-lg" id="theme-toggle-container">
+<!-- Dog Theme Card -->
+<button class="flex-1 theme-transition group bg-surface-container-lowest rounded-xl p-6 border-2 border-primary soft-shadow text-left" id="dog-card" onclick="selectTheme('dog')">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-md group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="pets" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-primary">Dog Theme</p>
+<p class="font-caption text-caption text-on-surface-variant">Playful, energetic, and warm.</p>
+</button>
+<!-- Cat Theme Card -->
+<button class="flex-1 theme-transition group bg-surface-container-lowest rounded-xl p-6 border-2 border-transparent hover:border-outline-variant transition-colors text-left" id="cat-card" onclick="selectTheme('cat')">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-md group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="cat" style="font-variation-settings: 'FILL' 0;">pets</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Cat Theme</p>
+<p class="font-caption text-caption text-on-surface-variant">Elegant, calm, and serene.</p>
+</button>
+</div>
+</div>
+<!-- Visual Preview Card -->
+<div class="md:col-span-5 relative overflow-hidden rounded-xl h-full min-h-[320px] soft-shadow group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional, cozy pet boutique interior with soft cinematic lighting. In the foreground, a stylish golden retriever sits calmly on a premium Cloud White rug, looking toward the camera. The background shows elegant wooden shelving with artisanal pet accessories and subtle warm glowing lamps, creating a high-end, editorial boutique atmosphere with a soft-focus bokeh effect." id="preview-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVZi4lfaIKSpm3ehw3CrB6yhqfMZYtg8lrR2UeIIg22nc1WtoJSLKaGTyHQ6oBr0f4SiK29rtjm3Hc_8LM8NZiI4YN3cW61OJ82rQJacNwFPCWnGbQ6MsMlPpHLdxY4BZlujyNonp4FdFXglw4lkunr8JXCmNBwo8aiWIpYYqQT063umoeGH9otD4IpCocOWypYJhliH-kg9nW8WLTcLVtnA3n90OeHLY1IPl7c53zFYaenONVREvtwL3RczQqPcvPb3DBC4KVV2k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-md">
+<div class="glass-card p-4 rounded-lg">
+<p class="font-body-md text-body-md text-primary font-semibold italic" id="preview-text">"Wagging tails and happy trails! Your pup had a wonderful stay at our boutique today."</p>
+<div class="flex items-center mt-2 gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-caption text-caption text-on-surface-variant">Auto-generated Boutique Tone</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Message Personalization Section -->
+<div class="md:col-span-12 bg-surface-container-lowest rounded-xl p-lg soft-shadow">
+<div class="flex flex-col md:flex-row gap-lg items-center">
+<div class="flex-1 w-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Personalized Thank You</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Draft a signature closing message that will be automatically added to all your checkout confirmations. Make it yours.</p>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="thank-you-msg">Your Boutique Message</label>
+<textarea class="w-full bg-surface-bright border border-surface-variant rounded-lg p-md focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md text-on-surface" id="thank-you-msg" placeholder="e.g., Thank you for trusting us with your furry family member. We can't wait to see you again!" rows="4"></textarea>
+<div class="flex justify-between items-center px-xs">
+<span class="font-caption text-caption text-on-surface-variant italic">Tip: Mentioning the pet's name creates a premium feel.</span>
+<span class="font-caption text-caption text-on-surface-variant" id="char-count">0 / 250</span>
+</div>
+</div>
+</div>
+<!-- Side Accent / Branding -->
+<div class="w-full md:w-72 flex flex-col gap-base">
+<div class="bg-secondary-container/20 p-md rounded-xl border border-secondary-container/30">
+<h4 class="font-label-md text-label-md text-primary mb-xs">BOUTIQUE VALUES</h4>
+<ul class="space-y-sm">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle" style="font-size: 16px;">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Intentional Detail</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle" style="font-size: 16px;">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Premium Tone</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle" style="font-size: 16px;">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Personal Resonance</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-4 rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_88}}'">
+                                Save Customizations
+                                <span class="material-symbols-outlined" data-icon="save">save</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-24"></div> <!-- Spacer for fixed nav -->
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-xl px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="front_hand">front_hand</span>
+<span class="font-label-md text-label-md mt-1">Greeting</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-6 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="document_scanner" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+<span class="font-label-md text-label-md mt-1">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bedroom_child">bedroom_child</span>
+<span class="font-label-md text-label-md mt-1">Room</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md mt-1">Review</span>
+</a>
+</nav>
+<script>
+        function selectTheme(theme) {
+            const dogCard = document.getElementById('dog-card');
+            const catCard = document.getElementById('cat-card');
+            const previewImg = document.getElementById('preview-image');
+            const previewText = document.getElementById('preview-text');
+
+            if (theme === 'dog') {
+                dogCard.classList.replace('border-transparent', 'border-primary');
+                dogCard.querySelector('p').classList.replace('text-on-surface', 'text-primary');
+                
+                catCard.classList.replace('border-primary', 'border-transparent');
+                catCard.querySelector('p').classList.replace('text-primary', 'text-on-surface');
+                
+                previewImg.src = "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+                previewImg.setAttribute('data-alt', "A professional, cozy pet boutique interior with soft cinematic lighting. In the foreground, a stylish golden retriever sits calmly on a premium Cloud White rug, looking toward the camera. The background shows elegant wooden shelving with artisanal pet accessories and subtle warm glowing lamps, creating a high-end, editorial boutique atmosphere with a soft-focus bokeh effect.");
+                previewText.innerText = '"Wagging tails and happy trails! Your pup had a wonderful stay at our boutique today."';
+                
+            } else {
+                catCard.classList.replace('border-transparent', 'border-primary');
+                catCard.querySelector('p').classList.replace('text-on-surface', 'text-primary');
+                
+                dogCard.classList.replace('border-primary', 'border-transparent');
+                dogCard.querySelector('p').classList.replace('text-primary', 'text-on-surface');
+                
+                previewImg.src = "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+                previewImg.setAttribute('data-alt', "A serene and minimalist pet boutique setting tailored for feline guests. A beautiful, groomed grey cat rests on a sleek, contemporary white pedestal. The environment is bathed in soft, cool daylight with minimalist Surface Cool Grey surfaces and accents of Dusty Rose in the decor. The overall atmosphere is peaceful, refined, and exceptionally clean, reflecting a high-end spa aesthetic for pets.");
+                previewText.innerText = '"Purrs and peaceful moments. Your feline companion enjoyed a quiet, curated experience with us."';
+            }
+        }
+
+        const textarea = document.getElementById('thank-you-msg');
+        const charCount = document.getElementById('char-count');
+        textarea.addEventListener('input', (e) => {
+            const len = e.target.value.length;
+            charCount.innerText = `${len} / 250`;
+            if(len > 250) charCount.classList.add('text-error');
+            else charCount.classList.remove('text-error');
+        });
+    </script>
+</body></html>

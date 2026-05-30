@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy - Check-in Greeting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5D4037',
+            'primary-dark': '#2C160E',
+            'bg-cream': '#F8F9FA',
+            surface: '#FFFFFF',
+            'border-color': '#EDEEEF',
+            'text-main': '#191C1D',
+            'text-secondary': '#504441'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-cream text-text-main font-sans min-h-screen p-4 flex flex-col justify-between">
+  <div>
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+          <span class="material-symbols-outlined">door_open</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">Warm Greeting</h1>
+          <p class="text-xs text-text-secondary">Step 1: Arriving Guests Reception</p>
+        </div>
+      </div>
+      <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Module 1</span>
+    </header>
+
+    <!-- Search / Info Section -->
+    <div class="bg-surface rounded-2xl p-5 border border-border-color shadow-sm mb-4">
+      <h2 class="font-bold text-sm text-primary mb-3 uppercase tracking-wider">Search Booking</h2>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-text-secondary mb-1">Pet Name</label>
+          <input type="text" id="petName" value="Bruno" class="w-full bg-bg-cream border border-border-color rounded-xl px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-text-secondary mb-1">Owner Name</label>
+          <input type="text" id="ownerName" value="Rahul Sharma" class="w-full bg-bg-cream border border-border-color rounded-xl px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none">
+        </div>
+      </div>
+    </div>
+
+    <!-- Verification Checklist -->
+    <div class="bg-surface rounded-2xl p-5 border border-border-color shadow-sm mb-6">
+      <h2 class="font-bold text-sm text-primary mb-3 uppercase tracking-wider">Reception Checklist</h2>
+      <div class="space-y-3">
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked class="rounded text-primary focus:ring-primary border-border-color w-5 h-5">
+          <span class="text-sm font-medium text-text-secondary">Verify client's ID and contact details</span>
+        </label>
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked class="rounded text-primary focus:ring-primary border-border-color w-5 h-5">
+          <span class="text-sm font-medium text-text-secondary">Confirm stay duration & rate details</span>
+        </label>
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" class="rounded text-primary focus:ring-primary border-border-color w-5 h-5">
+          <span class="text-sm font-medium text-text-secondary">Prepare vaccination document copy</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-auto">
+    <button onclick="nextStep()" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+      Next Step: Document Scan <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+  </div>
+
+  <script>
+    function nextStep() {
+      // Set values to database if modified
+      const pet = document.getElementById('petName').value;
+      const owner = document.getElementById('ownerName').value;
+      
+      // Navigate to next page using parent shell coordinator
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('mastering_check_ins_documents_with_back');
+      } else {
+        window.location.href = '../mastering_check_ins_documents_with_back/code.html';
+      }
+    }
+  </script>
+</body>
+</html>

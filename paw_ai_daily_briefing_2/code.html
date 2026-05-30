@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Paw World | Daily Briefing</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&amp;family=Quicksand:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#5D4037", /* Dark Brown */
+                      "primary-container": "#48322B",
+                      "on-primary": "#ffffff",
+                      "secondary": "#D7C8C8", /* Dusty Rose */
+                      "secondary-container": "#F5ECEC",
+                      "on-secondary": "#5D4037",
+                      "tertiary": "#8A6D63",
+                      "tertiary-container": "#D7C8C8",
+                      "surface": "#f8f9fa",
+                      "surface-variant": "#e1e3e4",
+                      "background": "#f8f9fa",
+                      "outline": "#827470",
+                      "on-background": "#1c1c13",
+                      "on-surface": "#1c1c13",
+                      "on-surface-variant": "#504441",
+                      "outline-variant": "#d4c3be",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container": "#edeeef",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-highest": "#e1e3e4",
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "32px",
+                      "card-padding": "24px",
+                      "container-margin": "20px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "display-pet": ["Quicksand"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "label-sm": ["Quicksand"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-image: radial-gradient(#5D4037 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.03;
+        }
+        .voice-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+        body {
+            background-color: #f8f9fa;
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm">
+<div class="flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container overflow-hidden border-2 border-primary/10">
+<img alt="Gulshan's Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsgGJDHuLnjtbydHwIM8CXFhB0zbzsY4DHh_OAEmQ18Zq0CSiF8_h593oKebu8TVrYtMr2RJbySvJ9guUf0VRQcPzCsTmb7PRZHjmZykTSpM0kp3CW-QeJXUG4ETKLpvaXgWLATi040LZtXxGXiU48t0BZymr59W3fGAYv5qo05FR_ks_pnjonXHKpSitgwHAPjK4WgoagCg-0gfRBWstFFAnmuSbKPODhwgObTuFXArwYbg9WrOSiY1DDFh8jJ6uOrKiuYfb79Qc"/>
+</div>
+<h1 class="font-display-pet text-headline-lg-mobile text-primary tracking-tight">Paw World</h1>
+</div>
+<button class="p-2 text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-7xl mx-auto">
+<!-- AI Summary Section -->
+<section class="mb-section-gap">
+<div class="relative overflow-hidden bg-white rounded-lg p-card-padding shadow-[0_8px_20px_rgba(93,64,55,0.05)] border border-primary/5">
+<div class="absolute inset-0 paw-pattern pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="font-label-sm text-primary uppercase tracking-wider">Paw AI Daily Briefing</span>
+</div>
+<h2 class="font-headline-lg-mobile text-primary mb-3">Good morning, Gulshan ji!</h2>
+<p class="text-on-surface-variant leading-relaxed font-body-md">
+                        Today is expected to be busy with <span class="text-primary font-bold">8 hostel check-outs</span> and <span class="text-primary font-bold">4 grooming appointments</span>. The weather in Noida is pleasant for afternoon dog walks. You have 2 high-priority health alerts for "Bruno" and "Luna" that require your attention before noon.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Bento Grid for Stats and Tasks -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Weather Update -->
+<div class="bg-white rounded-lg p-card-padding shadow-[0_8px_20px_rgba(93,64,55,0.05)] border border-primary/5 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-outline mb-1">Local Weather</p>
+<h3 class="font-headline-lg-mobile text-primary">24°C</h3>
+<p class="text-on-surface-variant text-sm">Noida, Uttar Pradesh</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-4xl">light_mode</span>
+</div>
+<div class="mt-6 flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">info</span>
+<span>Perfect for the 2 PM group walk.</span>
+</div>
+</div>
+<!-- Priority Tasks Checklist -->
+<div class="bg-white rounded-lg p-card-padding shadow-[0_8px_20px_rgba(93,64,55,0.05)] border border-primary/5 md:row-span-2">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg-mobile text-primary">Priority Tasks</h3>
+<span class="bg-primary text-white text-[10px] px-2 py-1 rounded-full font-bold">4 LEFT</span>
+</div>
+<div class="space-y-4">
+<label class="flex items-center gap-3 p-3 rounded-md bg-secondary-container cursor-pointer hover:bg-secondary transition-colors group">
+<input class="w-5 h-5 rounded-full border-2 border-primary text-primary focus:ring-offset-0 focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-primary group-hover:translate-x-1 transition-transform">Verify vaccine records: Luna</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-md bg-secondary-container cursor-pointer hover:bg-secondary transition-colors group">
+<input class="w-5 h-5 rounded-full border-2 border-primary text-primary focus:ring-offset-0 focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-primary group-hover:translate-x-1 transition-transform">Restock Salmon Treats</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-md bg-secondary-container cursor-pointer hover:bg-secondary transition-colors group">
+<input class="w-5 h-5 rounded-full border-2 border-primary text-primary focus:ring-offset-0 focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-primary group-hover:translate-x-1 transition-transform">Check-out: Bruno (11 AM)</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-md bg-secondary-container cursor-pointer hover:bg-secondary transition-colors group">
+<input class="w-5 h-5 rounded-full border-2 border-primary text-primary focus:ring-offset-0 focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-primary group-hover:translate-x-1 transition-transform">Call Mrs. Khanna (Booking)</span>
+</label>
+</div>
+<button class="w-full mt-6 py-3 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all active:scale-95">
+                    View All Tasks
+                </button>
+</div>
+<!-- Sales Summary (Yesterday) -->
+<div class="bg-primary rounded-lg p-card-padding shadow-lg text-white relative overflow-hidden">
+<div class="absolute bottom-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl">payments</span>
+</div>
+<p class="font-label-sm opacity-80 mb-1">Yesterday's Sales</p>
+<h3 class="font-headline-lg-mobile mb-4">₹14,250</h3>
+<div class="flex items-center gap-2 text-sm bg-white/20 w-fit px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>12% from previous day</span>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-sm opacity-90">
+<span>Grooming</span>
+<span>₹4,500</span>
+</div>
+<div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 35%"></div>
+</div>
+</div>
+</div>
+<!-- Yesterday's Recap - Mini Receipts Style -->
+<div class="bg-white rounded-lg p-card-padding shadow-[0_8px_20px_rgba(93,64,55,0.05)] border border-primary/5 lg:col-span-2">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg-mobile text-primary">Yesterday's Performance</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm">May 24</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 bg-secondary-container rounded-md border border-secondary text-center">
+<p class="font-label-sm text-primary/60">Check-ins</p>
+<p class="text-xl font-bold text-primary">12</p>
+</div>
+<div class="p-4 bg-secondary-container rounded-md border border-secondary text-center">
+<p class="font-label-sm text-primary/60">Grooming</p>
+<p class="text-xl font-bold text-primary">05</p>
+</div>
+<div class="p-4 bg-secondary-container rounded-md border border-secondary text-center">
+<p class="font-label-sm text-primary/60">New Leads</p>
+<p class="text-xl font-bold text-primary">03</p>
+</div>
+<div class="p-4 bg-secondary-container rounded-md border border-secondary text-center">
+<p class="font-label-sm text-primary/60">Ratings</p>
+<div class="flex justify-center text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Voice Interaction FAB -->
+<div class="fixed bottom-24 right-6 z-50">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-20 h-20 bg-primary/20 rounded-full voice-pulse"></div>
+<div class="absolute w-16 h-16 bg-primary/40 rounded-full voice-pulse" style="animation-delay: 0.5s"></div>
+<button class="relative w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-lg z-50">
+<a class="flex flex-col items-center justify-center bg-primary text-white rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/60 p-2 hover:bg-secondary-container rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-[10px]">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/60 p-2 hover:bg-secondary-container rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-sm text-[10px]">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/60 p-2 hover:bg-secondary-container rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-[10px]">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/60 p-2 hover:bg-secondary-container rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-[10px]">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for checklist
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const label = this.closest('label');
+                if (this.checked) {
+                    label.style.opacity = '0.6';
+                    label.querySelector('span').style.textDecoration = 'line-through';
+                } else {
+                    label.style.opacity = '1';
+                    label.querySelector('span').style.textDecoration = 'none';
+                }
+            });
+        });
+
+        // Voice button click feedback
+        const voiceBtn = document.querySelector('.fixed.bottom-24 button');
+        voiceBtn.addEventListener('click', () => {
+            alert("Paw AI is listening for your command, Gulshan ji...");
+        });
+    </script>
+</body></html>

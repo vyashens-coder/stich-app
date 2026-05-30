@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bruno's Health Profile | Paw AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#4c4542",
+                        "surface": "#fff8f6",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#1c1c13",
+                        "surface-tint": "#77574d",
+                        "on-primary-container": "#d4ada1",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#d4c3be",
+                        "on-secondary-fixed": "#201a18",
+                        "surface-bright": "#fff8f6",
+                        "surface-container-highest": "#e9e1df",
+                        "surface-container-low": "#faf2f0",
+                        "on-tertiary-fixed-variant": "#48473c",
+                        "background": "#fff8f6",
+                        "tertiary-fixed-dim": "#cac7b8",
+                        "on-secondary-container": "#6b6360",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-surface-variant": "#504441",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#33302e",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#cfc4c0",
+                        "tertiary": "#323126",
+                        "secondary-fixed": "#ece0dc",
+                        "surface-container": "#f4ecea",
+                        "secondary": "#655d5a",
+                        "surface-dim": "#e0d8d6",
+                        "outline": "#827470",
+                        "surface-container-high": "#efe6e4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#ece0dc",
+                        "tertiary-container": "#48473c",
+                        "surface-variant": "#e9e1df",
+                        "primary-container": "#5d4037",
+                        "on-tertiary-container": "#b8b5a7",
+                        "primary": "#442a22",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "on-background": "#1e1b1a",
+                        "on-surface": "#1e1b1a",
+                        "inverse-primary": "#e7bdb1",
+                        "inverse-on-surface": "#f7efed",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "bento-gap": "20px",
+                        "stack-sm": "12px",
+                        "container-padding": "32px",
+                        "base": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fff8f6;
+            background-image: radial-gradient(#442a22 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-attachment: fixed;
+            opacity: 1;
+            /* Subtle paw print overlay effect using masking or background */
+        }
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 10c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm5 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-10 0c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm5 8c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4z' fill='%23442a22' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .bento-card {
+            border: 1px solid #d7ccc8;
+            box-shadow: 0 10px 30px -10px rgba(93, 64, 55, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px -12px rgba(93, 64, 55, 0.12);
+        }
+        .voice-glow {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(93, 64, 55, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(93, 64, 55, 0.1); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface pb-32 paw-pattern">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding py-base max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Gulshan ji" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged man with a warm, friendly smile, set against a blurred interior of a high-end pet boutique. He is wearing a clean linen shirt in a cream tone. The lighting is soft and natural, reflecting a sophisticated yet welcoming brand identity. The overall aesthetic is clean and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuROcsRgXLivz-bBt5fedHLaX0ODWTKgKypVeBc0Qgo3jzFnXhPJadMphB88sm2U82XcfEqC2DmkJpY4vsKLSNfaWeGi6HeMAWJzR3NWnu4GtwyMAxwOwXxnA2fN5sV508xOIxB-m3Z4_PL05Zvl2OmXLTvdKubKQOjvxL4bkOYquVCpbonjozbDV9ahvg8hSkJ9suO549GffAeh-sqjZKWoPl0Y-kdJaVVTEB3io31XpBWcEwTK1TlCR5PLQ7-FH419hlGopUku8"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Paw AI</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">settings</button>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Profile Header Section -->
+<section class="flex flex-col md:flex-row items-center gap-8 mb-10">
+<div class="relative">
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-xl overflow-hidden border-4 border-white shadow-xl rotate-3 transform transition-transform hover:rotate-0">
+<img alt="Bruno" class="w-full h-full object-cover" data-alt="A close-up portrait of a friendly French Bulldog named Bruno, sitting calmly in a sunlit corner of a cozy modern home. The dog has expressive eyes and a soft tan coat. The background features warm wood textures and minimalist cream walls. The lighting is golden and soft, emphasizing a high-end tactile boutique feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf8NpVmD8FBUnTVNyHoFE-DFjGJD6XLYQzrSUORI_ebZNodzsOE-I6FyI9mP-pah1c7OiP46rKrJZaj7Kvtt3KPIN-oEzDUrNj0t9JiCKkn-6KzN1ZKFcPyDfxOmUQW0glbl7fwB_j694EAZAhTT4jBBvg7fvOvElh_z_PBiARVxx_k9OIYDTZdfbvEitxXK72dsDA2zVH86g9uV-n3zDPzPjFmayjHtoYK537CuwPf0AvKP68lb9s3BPO5Krq4dv7myaUkkzGrYg"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary text-white p-3 rounded-full shadow-lg">
+<span class="material-symbols-outlined filled-icon">pets</span>
+</div>
+</div>
+<div class="text-center md:text-left">
+<h2 class="font-display-lg text-display-lg text-primary">Bruno</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-sm">cake</span> 3 Years Old • <span class="material-symbols-outlined text-sm">weight</span> 24 lbs
+                </p>
+<div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-sm text-label-sm">French Bulldog</span>
+<span class="bg-tertiary-container text-on-tertiary-container px-4 py-1 rounded-full font-label-sm text-label-sm">Active Member</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Daily Wellness Check - Featured Card -->
+<div class="md:col-span-12 lg:col-span-8 bento-card bg-primary-container text-on-primary rounded-lg p-stack-md flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-primary/20 rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container">favorite</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary-container">Daily Wellness Check</h3>
+</div>
+<p class="font-headline-lg-mobile text-headline-lg-mobile mb-8 text-on-primary">How is Bruno feeling today?</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded-lg transition-all active:scale-95 border border-white/10">
+<span class="text-5xl mb-2 group-hover:scale-110 transition-transform">😊</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">Happy</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded-lg transition-all active:scale-95 border border-white/10">
+<span class="text-5xl mb-2 group-hover:scale-110 transition-transform">😴</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">Sleepy</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded-lg transition-all active:scale-95 border border-white/10">
+<span class="text-5xl mb-2 group-hover:scale-110 transition-transform">😠</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">Grumpy</span>
+</button>
+</div>
+</div>
+<!-- Current Medications -->
+<div class="md:col-span-12 lg:col-span-4 bento-card bg-surface-container-low rounded-lg p-stack-md flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-title-md text-title-md text-primary">Medications</h3>
+<span class="material-symbols-outlined text-primary">prescriptions</span>
+</div>
+<div class="space-y-4 flex-grow">
+<div class="bg-white p-4 rounded-lg flex items-center gap-4 border border-outline-variant/20 shadow-sm">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pill</span>
+</div>
+<div>
+<p class="font-title-md text-[16px] text-primary">Apoquel 16mg</p>
+<p class="font-body-md text-sm text-on-surface-variant">Once daily with food</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg flex items-center gap-4 border border-outline-variant/20 shadow-sm opacity-60">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">vaccines</span>
+</div>
+<div>
+<p class="font-title-md text-[16px] text-primary">Heartgard Plus</p>
+<p class="font-body-md text-sm text-on-surface-variant">Next dose: July 15th</p>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-4 bg-primary text-on-primary rounded-xl font-body-md font-bold hover:scale-[1.02] active:scale-95 transition-transform">
+                    View Schedule
+                </button>
+</div>
+<!-- Medical History -->
+<div class="md:col-span-12 lg:col-span-7 bento-card bg-surface-container rounded-lg p-stack-md">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-title-md text-title-md text-primary">Medical History</h3>
+<button class="text-primary font-label-sm text-label-sm underline">Full Records</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-on-surface-variant">MAY 24</span>
+<div>
+<h4 class="font-body-md font-bold text-primary">Annual Checkup</h4>
+<p class="text-sm text-on-surface-variant">All vitals normal</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-on-surface-variant">JAN 12</span>
+<div>
+<h4 class="font-body-md font-bold text-primary">Ear Infection Treatment</h4>
+<p class="text-sm text-on-surface-variant">Completed 10-day drops</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-on-surface-variant">NOV 08</span>
+<div>
+<h4 class="font-body-md font-bold text-primary">Rabies Booster</h4>
+<p class="text-sm text-on-surface-variant">Valid until 2026</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Vet Contacts -->
+<div class="md:col-span-12 lg:col-span-5 bento-card bg-surface-container-highest rounded-lg p-stack-md">
+<h3 class="font-title-md text-title-md text-primary mb-6">Vet Contacts</h3>
+<div class="space-y-4">
+<div class="bg-white p-5 rounded-lg shadow-sm border border-outline-variant/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 rounded-full bg-tertiary-container overflow-hidden">
+<img alt="Dr. Sarah" class="w-full h-full object-cover" data-alt="A professional and caring portrait of a female veterinarian in her 40s wearing a clean white lab coat and a stethoscope. She is smiling warmly in a bright, modern veterinary clinic with soft, warm lighting. The background features blurred wooden shelves with pet supplies, maintaining a premium boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnpaxBXECFZuuOXywSU2nnUjsMXVgstwkCOrMu3KF0KPKIRbUNjAWAPCntRK9XO5w8y2j4uqQgBzH25eOQ_Urh7ZAtyK61nzdpUJLivcJFDrgBIKp2hj-EY_ZsqgP7mTxTYEPsQ8m_ZGJANP73U-SM_rr2xE_OueQrMxA-6bKkwBpX1H80M4nsoKDF-ZTWOPuguWugIqEmqxqTByu78ySgca92koX0KZb5F2mtU23W3dexAglepEFEK4KVGojwoiDEIObAN7hQAIo"/>
+</div>
+<div>
+<h4 class="font-title-md text-[18px] text-primary">Dr. Sarah Miller</h4>
+<p class="text-sm text-on-surface-variant">Lead Veterinarian</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-3 bg-secondary-fixed text-on-secondary-fixed text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">call</span> Call
+                            </button>
+<button class="flex-1 py-3 bg-secondary-fixed text-on-secondary-fixed text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span> Book
+                            </button>
+</div>
+</div>
+<div class="bg-primary/5 p-4 rounded-lg flex items-center justify-between border border-dashed border-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">emergency</span>
+<span class="font-body-md font-bold text-primary">24/7 Pet Hospital</span>
+</div>
+<button class="text-error font-bold underline text-sm">Emergency Info</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Voice FAB -->
+<div class="fixed bottom-28 right-6 z-50">
+<button class="voice-glow w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl transition-all hover:scale-110 active:scale-95 group" id="voiceBtn">
+<span class="material-symbols-outlined text-4xl group-active:animate-ping">mic</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end pb-8 pt-4 px-4 bg-surface-container dark:bg-surface-container-highest shadow-[0_-4px_20px_0_rgba(93,64,55,0.1)] rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2 scale-105 active:scale-95 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined filled-icon mb-1">medical_services</span>
+<span class="font-label-sm text-label-sm">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mb-1">mic</span>
+<span class="font-label-sm text-label-sm">Voice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="font-label-sm text-label-sm">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant px-4 py-2 hover:bg-primary-fixed/20 transition-colors active:scale-95 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mb-1">pets</span>
+<span class="font-label-sm text-label-sm">Pets</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction Logic
+        const voiceBtn = document.getElementById('voiceBtn');
+        let isListening = false;
+
+        voiceBtn.addEventListener('click', () => {
+            isListening = !isListening;
+            if (isListening) {
+                voiceBtn.classList.add('bg-error');
+                voiceBtn.querySelector('span').textContent = 'graphic_eq';
+                // Trigger a subtle atmospheric glow change
+                document.body.classList.add('transition-all');
+                document.body.style.backgroundColor = '#fff2ef';
+            } else {
+                voiceBtn.classList.remove('bg-error');
+                voiceBtn.querySelector('span').textContent = 'mic';
+                document.body.style.backgroundColor = '#fff8f6';
+            }
+        });
+
+        // Add subtle animation to bento boxes on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

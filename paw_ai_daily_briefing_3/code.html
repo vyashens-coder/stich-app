@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Paw World | Daily Briefing</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Quicksand:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#F97316", /* Vibrant Orange */
+                      "primary-container": "#FFF7ED",
+                      "on-primary": "#ffffff",
+                      "secondary": "#1E293B", /* Deep Navy */
+                      "secondary-container": "#F1F5F9",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#0F172A",
+                      "surface": "#FFFBF0", /* Soft Cream */
+                      "surface-variant": "#F2EEDA",
+                      "background": "#FFFBF0",
+                      "outline": "#94A3B8",
+                      "on-background": "#1E293B",
+                      "on-surface": "#1E293B",
+                      "on-surface-variant": "#475569",
+                      "outline-variant": "#E2E8F0",
+                      "error": "#EF4444",
+                      "surface-container-low": "#F8F9FA",
+                      "surface-container": "#FFFDF5",
+                      "surface-container-high": "#FAF7ED",
+                      "surface-container-highest": "#F5F2E8",
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.75rem",
+                      "lg": "1.25rem",
+                      "xl": "2rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "24px",
+                      "card-padding": "24px",
+                      "container-margin": "20px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+                      "display-pet": ["Quicksand", "sans-serif"],
+                      "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                      "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                      "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-image: radial-gradient(#F97316 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+        .voice-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.15); }
+        }
+        body {
+            background-color: #FFFBF0;
+            min-height: 100dvh;
+        }
+        .premium-shadow {
+            box-shadow: 0 4px 20px -2px rgba(30, 41, 59, 0.05), 0 2px 10px -2px rgba(30, 41, 59, 0.03);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-secondary/5">
+<div class="flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden border-2 border-primary/20">
+<img alt="Gulshan's Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsgGJDHuLnjtbydHwIM8CXFhB0zbzsY4DHh_OAEmQ18Zq0CSiF8_h593oKebu8TVrYtMr2RJbySvJ9guUf0VRQcPzCsTmb7PRZHjmZykTSpM0kp3CW-QeJXUG4ETKLpvaXgWLATi040LZtXxGXiU48t0BZymr59W3fGAYv5qo05FR_ks_pnjonXHKpSitgwHAPjK4WgoagCg-0gfRBWstFFAnmuSbKPODhwgObTuFXArwYbg9WrOSiY1DDFh8jJ6uOrKiuYfb79Qc"/>
+</div>
+<h1 class="font-display-pet text-headline-lg-mobile text-secondary tracking-tight">Paw <span class="text-primary">World</span></h1>
+</div>
+<button class="p-2 text-secondary hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-7xl mx-auto">
+<!-- AI Summary Section -->
+<section class="mb-section-gap">
+<div class="relative overflow-hidden bg-white rounded-lg p-card-padding premium-shadow border border-secondary/5">
+<div class="absolute inset-0 paw-pattern pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="font-label-sm text-secondary uppercase tracking-widest text-[11px] font-bold">Paw AI Daily Briefing</span>
+</div>
+<h2 class="font-headline-lg-mobile text-secondary mb-3">Good morning, Gulshan ji!</h2>
+<p class="text-on-surface-variant leading-relaxed font-body-md">
+                        Today is expected to be busy with <span class="text-primary font-bold">8 hostel check-outs</span> and <span class="text-primary font-bold">4 grooming appointments</span>. The weather in Noida is pleasant for afternoon dog walks. You have 2 high-priority health alerts for "Bruno" and "Luna" that require your attention before noon.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Bento Grid for Stats and Tasks -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Weather Update -->
+<div class="bg-white rounded-lg p-card-padding premium-shadow border border-secondary/5 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-outline mb-1">Local Weather</p>
+<h3 class="text-3xl font-extrabold text-secondary">24°C</h3>
+<p class="text-on-surface-variant text-sm font-medium">Noida, Uttar Pradesh</p>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl">light_mode</span>
+</div>
+<div class="mt-6 flex items-center gap-2 text-sm text-on-surface-variant bg-primary-container p-3 rounded-md border border-primary/10">
+<span class="material-symbols-outlined text-[16px] text-primary">info</span>
+<span class="font-medium">Perfect for the 2 PM group walk.</span>
+</div>
+</div>
+<!-- Priority Tasks Checklist -->
+<div class="bg-white rounded-lg p-card-padding premium-shadow border border-secondary/5 md:row-span-2">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg-mobile text-secondary">Priority Tasks</h3>
+<span class="bg-primary text-white text-[10px] px-2.5 py-1 rounded-full font-bold shadow-sm">4 LEFT</span>
+</div>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container border border-secondary/5 cursor-pointer hover:border-primary/30 transition-all group">
+<input class="w-5 h-5 rounded-full border-2 border-outline text-primary focus:ring-offset-0 focus:ring-0 checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="font-label-sm text-secondary group-hover:translate-x-1 transition-transform">Verify vaccine records: Luna</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container border border-secondary/5 cursor-pointer hover:border-primary/30 transition-all group">
+<input class="w-5 h-5 rounded-full border-2 border-outline text-primary focus:ring-offset-0 focus:ring-0 checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="font-label-sm text-secondary group-hover:translate-x-1 transition-transform">Restock Salmon Treats</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container border border-secondary/5 cursor-pointer hover:border-primary/30 transition-all group">
+<input class="w-5 h-5 rounded-full border-2 border-outline text-primary focus:ring-offset-0 focus:ring-0 checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="font-label-sm text-secondary group-hover:translate-x-1 transition-transform">Check-out: Bruno (11 AM)</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container border border-secondary/5 cursor-pointer hover:border-primary/30 transition-all group">
+<input class="w-5 h-5 rounded-full border-2 border-outline text-primary focus:ring-offset-0 focus:ring-0 checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="font-label-sm text-secondary group-hover:translate-x-1 transition-transform">Call Mrs. Khanna (Booking)</span>
+</label>
+</div>
+<button class="w-full mt-6 py-3.5 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all active:scale-95">
+                    View All Tasks
+                </button>
+</div>
+<!-- Sales Summary (Yesterday) -->
+<div class="bg-secondary rounded-lg p-card-padding shadow-xl text-white relative overflow-hidden">
+<div class="absolute -bottom-4 -right-4 p-4 opacity-10">
+<span class="material-symbols-outlined text-9xl">payments</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm opacity-70 mb-1">Yesterday's Sales</p>
+<h3 class="text-3xl font-extrabold mb-4">₹14,250</h3>
+<div class="flex items-center gap-2 text-xs bg-white/10 w-fit px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px] text-green-400">trending_up</span>
+<span class="font-medium">12% from previous day</span>
+</div>
+<div class="mt-8 space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span class="opacity-80">Grooming</span>
+<span>₹4,500</span>
+</div>
+<div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 35%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Yesterday's Recap - Mini Receipts Style -->
+<div class="bg-white rounded-lg p-card-padding premium-shadow border border-secondary/5 lg:col-span-2">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg-mobile text-secondary">Yesterday's Performance</h3>
+<div class="flex items-center gap-1.5 text-primary bg-primary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="font-label-sm text-[12px]">May 24</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 bg-surface-container rounded-lg border border-secondary/5 text-center transition-transform hover:scale-[1.02]">
+<p class="font-label-sm text-on-surface-variant text-[12px] uppercase tracking-wider mb-1">Check-ins</p>
+<p class="text-2xl font-extrabold text-secondary">12</p>
+</div>
+<div class="p-4 bg-surface-container rounded-lg border border-secondary/5 text-center transition-transform hover:scale-[1.02]">
+<p class="font-label-sm text-on-surface-variant text-[12px] uppercase tracking-wider mb-1">Grooming</p>
+<p class="text-2xl font-extrabold text-secondary">05</p>
+</div>
+<div class="p-4 bg-surface-container rounded-lg border border-secondary/5 text-center transition-transform hover:scale-[1.02]">
+<p class="font-label-sm text-on-surface-variant text-[12px] uppercase tracking-wider mb-1">New Leads</p>
+<p class="text-2xl font-extrabold text-secondary">03</p>
+</div>
+<div class="p-4 bg-surface-container rounded-lg border border-secondary/5 text-center transition-transform hover:scale-[1.02]">
+<p class="font-label-sm text-on-surface-variant text-[12px] uppercase tracking-wider mb-1">Ratings</p>
+<div class="flex justify-center text-primary gap-0.5 mt-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Voice Interaction FAB -->
+<div class="fixed bottom-24 right-6 z-50">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-20 h-20 bg-primary/20 rounded-full voice-pulse"></div>
+<div class="absolute w-16 h-16 bg-primary/40 rounded-full voice-pulse" style="animation-delay: 0.5s"></div>
+<button class="relative w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white border-t border-secondary/5 shadow-[0_-4px_20px_0_rgba(30,41,59,0.08)] z-50">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-[11px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-[11px]">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-sm text-[11px]">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-[11px]">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-[11px]">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for checklist
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const label = this.closest('label');
+                if (this.checked) {
+                    label.style.opacity = '0.5';
+                    label.querySelector('span').classList.add('line-through');
+                    label.classList.add('bg-secondary/5');
+                } else {
+                    label.style.opacity = '1';
+                    label.querySelector('span').classList.remove('line-through');
+                    label.classList.remove('bg-secondary/5');
+                }
+            });
+        });
+
+        // Voice button click feedback
+        const voiceBtn = document.querySelector('.fixed.bottom-24 button');
+        voiceBtn.addEventListener('click', () => {
+            alert("Paw AI Professional is listening, Gulshan ji...");
+        });
+    </script>
+</body></html>

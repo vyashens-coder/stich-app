@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stitch Screen Mockup Viewer</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .img-container {
+      width: 100%;
+      max-width: 450px;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .overlay-notice {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(93, 64, 55, 0.9);
+      color: white;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="img-container">
+    <div class="overlay-notice">Stitch Screen Design (Image Mode)</div>
+    <img id="screen-img" src="" alt="Stitch Screen Mockup">
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const screen = params.get('screen');
+    if (screen) {
+      document.getElementById('screen-img').src = screen + '/screen.png';
+    }
+  </script>
+</body>
+</html>

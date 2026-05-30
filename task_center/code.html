@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5D4037",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#F8F9FA",
+                        "surface": "#FFFFFF",
+                        "text-light": "#191C1D",
+                        "text-muted": "#504441",
+                        "border-subtle": "#EDEEEF",
+                        "alert": "#BA1A1A",
+                        "success": "#10B981",
+                        "warning": "#E28743"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem", 
+                        "sm": "0.25rem",
+                        "lg": "0.25rem", 
+                        "xl": "0.5rem", 
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9FA; color: #191C1D; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Redefine boxy styling from shell.js dynamic injection */
+        .task-item {
+            border-radius: 20px !important;
+            padding: 16px !important;
+            margin-bottom: 12px !important;
+            background-color: #ffffff !important;
+            border-left-width: 6px !important;
+            box-shadow: 0 8px 24px rgba(93, 64, 55, 0.04) !important;
+            border-top: 1px solid #EDEEEF !important;
+            border-right: 1px solid #EDEEEF !important;
+            border-bottom: 1px solid #EDEEEF !important;
+            transition: all 0.3s ease;
+        }
+        .task-item.completed { opacity: 0; transform: translateX(100%); height: 0; padding: 0; margin: 0; border: none; overflow: hidden; }
+        
+        .task-item.border-alert {
+            border-left-color: #BA1A1A !important;
+        }
+        
+        .task-item.border-transparent {
+            border-left-color: #EFEBE9 !important;
+        }
+
+        /* Check button override to be circular & modern */
+        .task-item button.bg-background-dark {
+            border-radius: 9999px !important;
+            width: 44px !important;
+            height: 44px !important;
+            background-color: #EFEBE9 !important;
+            border: 1px solid #EDEEEF !important;
+            color: #5D4037 !important;
+            transition: all 0.2s ease !important;
+        }
+        .task-item button.bg-background-dark:hover {
+            background-color: #5D4037 !important;
+            color: #ffffff !important;
+        }
+
+        /* Badge overrides */
+        .bg-warning.text-background-dark {
+            background-color: #efdfdf !important;
+            color: #5D4037 !important;
+            border-radius: 99px !important;
+            padding: 3px 10px !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em !important;
+            font-family: inherit !important;
+            text-transform: uppercase !important;
+        }
+
+        /* Text overrides */
+        .text-text-light {
+            color: #191C1D !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+        }
+        .text-text-muted {
+            color: #504441 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+        }
+        .text-alert {
+            color: #BA1A1A !important;
+            font-weight: 700 !important;
+        }
+
+        /* General page layout overrides */
+        header {
+            background-color: #F8F9FA !important;
+            border-bottom: 1px solid #EDEEEF !important;
+        }
+
+        .filter-btn {
+            border-radius: 99px !important;
+            padding: 8px 18px !important;
+            font-weight: 700 !important;
+            transition: all 0.2s ease !important;
+        }
+        
+        .filter-btn.bg-primary\/10 {
+            background-color: #5D4037 !important;
+            color: #ffffff !important;
+            border-color: #5D4037 !important;
+        }
+        
+        .toast { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-dark min-h-screen flex flex-col font-display text-text-light overflow-x-hidden selection:bg-primary selection:text-background-dark">
+<!-- Sticky Header & Filters -->
+<header class="sticky top-0 z-20 bg-background-dark/95 backdrop-blur-sm border-b border-border-subtle pt-safe">
+<div class="flex items-center justify-between p-4 pb-2">
+<h1 class="text-xl font-bold tracking-tight text-text-light flex items-center">
+  <span class="material-symbols-outlined text-primary mr-2" style="font-variation-settings: 'FILL' 1;">dog</span>
+  Task Center
+</h1>
+<div class="flex items-center gap-3">
+<button class="text-primary hover:text-primary/80 transition-colors" onclick="showToast('Syncing data...')">
+<span class="material-symbols-outlined text-[28px]" data-icon="sync">sync</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="overflow-x-auto no-scrollbar px-4 pb-3 pt-1">
+<div class="flex gap-2 w-max">
+<button class="px-4 py-1.5 rounded-sm bg-primary/10 border border-primary text-primary font-semibold text-sm tracking-wide transition-all filter-btn" onclick="setActiveFilter(this)">All</button>
+<button class="px-4 py-1.5 rounded-sm bg-surface border border-border-subtle text-text-muted hover:text-text-light font-medium text-sm tracking-wide transition-all filter-btn" onclick="setActiveFilter(this)">Medical</button>
+<button class="px-4 py-1.5 rounded-sm bg-surface border border-border-subtle text-text-muted hover:text-text-light font-medium text-sm tracking-wide transition-all filter-btn" onclick="setActiveFilter(this)">Feeding</button>
+<button class="px-4 py-1.5 rounded-sm bg-surface border border-border-subtle text-text-muted hover:text-text-light font-medium text-sm tracking-wide transition-all filter-btn" onclick="setActiveFilter(this)">Walks</button>
+</div>
+</div>
+</header>
+<!-- Task List -->
+<main class="flex-1 overflow-y-auto px-2 py-2 space-y-2 pb-24" id="taskList">
+<!-- Task Item: Medical (High Priority) -->
+<div class="task-item flex items-center justify-between bg-surface p-2 rounded-sm border-l-4 border-alert shadow-sm" ontouchend="handleTouchEnd(event, this)" ontouchstart="handleTouchStart(event)">
+<div class="flex flex-col justify-center flex-1 min-w-0 pr-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-base text-text-light truncate">Buster</span>
+<span class="bg-warning text-background-dark font-mono text-xs font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap">Cage 4B</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-alert font-semibold text-sm truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="vaccines">vaccines</span>
+                        Insulin - 10 Units
+                    </span>
+<span class="text-text-muted font-mono text-[11px]">Due: 08:00 AM (Overdue)</span>
+</div>
+</div>
+<button class="w-12 h-12 flex-shrink-0 bg-background-dark border border-border-subtle rounded-sm flex items-center justify-center text-primary active:bg-primary/20 transition-colors" onclick="completeTask(this.parentElement)">
+<span class="material-symbols-outlined text-[28px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Task Item: Feeding -->
+<div class="task-item flex items-center justify-between bg-surface p-2 rounded-sm border-l-4 border-transparent shadow-sm" ontouchend="handleTouchEnd(event, this)" ontouchstart="handleTouchStart(event)">
+<div class="flex flex-col justify-center flex-1 min-w-0 pr-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-base text-text-light truncate">Luna</span>
+<span class="bg-warning text-background-dark font-mono text-xs font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap">Cage 1A</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-text-light font-medium text-sm truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="restaurant">restaurant</span>
+                        Morning Kibble - 2 Cups
+                    </span>
+<span class="text-text-muted font-mono text-[11px]">Due: 09:30 AM</span>
+</div>
+</div>
+<button class="w-12 h-12 flex-shrink-0 bg-background-dark border border-border-subtle rounded-sm flex items-center justify-center text-primary active:bg-primary/20 transition-colors" onclick="completeTask(this.parentElement)">
+<span class="material-symbols-outlined text-[28px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Task Item: Walk -->
+<div class="task-item flex items-center justify-between bg-surface p-2 rounded-sm border-l-4 border-transparent shadow-sm" ontouchend="handleTouchEnd(event, this)" ontouchstart="handleTouchStart(event)">
+<div class="flex flex-col justify-center flex-1 min-w-0 pr-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-base text-text-light truncate">Max</span>
+<span class="bg-warning text-background-dark font-mono text-xs font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap">Run 2</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-text-light font-medium text-sm truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="directions_walk">directions_walk</span>
+                        30 Min Yard Time
+                    </span>
+<span class="text-text-muted font-mono text-[11px]">Due: 10:00 AM</span>
+</div>
+</div>
+<button class="w-12 h-12 flex-shrink-0 bg-background-dark border border-border-subtle rounded-sm flex items-center justify-center text-primary active:bg-primary/20 transition-colors" onclick="completeTask(this.parentElement)">
+<span class="material-symbols-outlined text-[28px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Task Item: Medical (Standard) -->
+<div class="task-item flex items-center justify-between bg-surface p-2 rounded-sm border-l-4 border-transparent shadow-sm" ontouchend="handleTouchEnd(event, this)" ontouchstart="handleTouchStart(event)">
+<div class="flex flex-col justify-center flex-1 min-w-0 pr-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-base text-text-light truncate">Daisy</span>
+<span class="bg-warning text-background-dark font-mono text-xs font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap">Cage 3C</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-text-light font-medium text-sm truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="medication">medication</span>
+                        Flea Treatment
+                    </span>
+<span class="text-text-muted font-mono text-[11px]">Due: 11:00 AM</span>
+</div>
+</div>
+<button class="w-12 h-12 flex-shrink-0 bg-background-dark border border-border-subtle rounded-sm flex items-center justify-center text-primary active:bg-primary/20 transition-colors" onclick="completeTask(this.parentElement)">
+<span class="material-symbols-outlined text-[28px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Task Item: Feeding -->
+<div class="task-item flex items-center justify-between bg-surface p-2 rounded-sm border-l-4 border-transparent shadow-sm" ontouchend="handleTouchEnd(event, this)" ontouchstart="handleTouchStart(event)">
+<div class="flex flex-col justify-center flex-1 min-w-0 pr-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-base text-text-light truncate">Rocky</span>
+<span class="bg-warning text-background-dark font-mono text-xs font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap">Cage 5A</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-text-light font-medium text-sm truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="restaurant">restaurant</span>
+                        Special Diet - Wet Food
+                    </span>
+<span class="text-text-muted font-mono text-[11px]">Due: 12:00 PM</span>
+</div>
+</div>
+<button class="w-12 h-12 flex-shrink-0 bg-background-dark border border-border-subtle rounded-sm flex items-center justify-center text-primary active:bg-primary/20 transition-colors" onclick="completeTask(this.parentElement)">
+<span class="material-symbols-outlined text-[28px]" data-icon="check">check</span>
+</button>
+</div>
+</main>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none px-6 text-center" id="emptyState">
+<span class="material-symbols-outlined text-border-subtle text-[80px] mb-4" data-icon="task_alt">task_alt</span>
+<h2 class="text-xl font-bold text-text-muted mb-2">Queue Clear</h2>
+<p class="text-sm text-text-muted/70">All tasks for this view have been completed.</p>
+</div>
+<!-- Error Toast -->
+<div class="toast fixed top-24 left-4 right-4 bg-alert/20 border border-alert text-text-light px-4 py-3 rounded-sm shadow-lg flex items-center gap-3 z-50 transform -translate-y-full opacity-0 pointer-events-none" id="errorToast">
+<span class="material-symbols-outlined text-alert" data-icon="error">error</span>
+<span class="text-sm font-medium" id="toastMessage">Failed to sync tasks. Pull to refresh.</span>
+</div>
+<!-- Shared Bottom NavBar -->
+<div class="fixed bottom-0 left-0 right-0 z-30 flex flex-col bg-[#5D4037] border-t border-[#442a22]">
+<div class="flex gap-2 bg-[#5D4037] px-4 pb-3 pt-2">
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#FFDBD0]" href="#">
+<div class="text-[#FFDBD0] flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">house</span>
+</div>
+<p class="text-[#FFDBD0] text-xs font-medium leading-normal tracking-[0.015em]">Dashboard</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+<div class="text-white flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">square</span>
+</div>
+<p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Tasks</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#FFDBD0]" href="#">
+<div class="text-[#FFDBD0] flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">user_attributes</span>
+</div>
+<p class="text-[#FFDBD0] text-xs font-medium leading-normal tracking-[0.015em]">Pets</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#FFDBD0]" href="#">
+<div class="text-[#FFDBD0] flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search_gear</span>
+</div>
+<p class="text-[#FFDBD0] text-xs font-medium leading-normal tracking-[0.015em]">Settings</p>
+</a>
+</div>
+<div class="h-safe bg-[#5D4037]"></div>
+</div>
+<!-- Long Press Action Modal (Hidden) -->
+<div class="fixed inset-0 bg-black/80 z-50 hidden flex-col justify-end transition-opacity opacity-0" id="actionModal" onclick="closeModal()">
+<div class="bg-surface rounded-t-xl w-full p-4 transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+<div class="w-12 h-1 bg-border-subtle rounded-full mx-auto mb-6"></div>
+<h3 class="text-lg font-bold text-text-light mb-4 px-2" id="modalTaskTitle">Task Options</h3>
+<div class="flex flex-col gap-2">
+<button class="w-full flex items-center gap-3 p-4 bg-background-dark rounded-sm text-text-light font-medium active:bg-surface transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+                    Reassign Task
+                </button>
+<button class="w-full flex items-center gap-3 p-4 bg-background-dark rounded-sm text-text-light font-medium active:bg-surface transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined text-warning" data-icon="schedule">schedule</span>
+                    Delay (1 Hour)
+                </button>
+<button class="w-full flex items-center gap-3 p-4 bg-background-dark rounded-sm text-alert font-medium active:bg-surface transition-colors mt-2" onclick="closeModal()">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+                    Cancel Options
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Filter Logic
+        function setActiveFilter(btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'px-4 py-1.5 rounded-sm bg-surface border border-border-subtle text-text-muted hover:text-text-light font-medium text-sm tracking-wide transition-all filter-btn';
+            });
+            btn.className = 'px-4 py-1.5 rounded-sm bg-primary/10 border border-primary text-primary font-semibold text-sm tracking-wide transition-all filter-btn';
+            
+            // Simulate filtering
+            const container = document.getElementById('taskList');
+            container.style.opacity = '0.5';
+            setTimeout(() => {
+                container.style.opacity = '1';
+                checkEmptyState();
+            }, 200);
+        }
+
+        // Task Completion Logic
+        function completeTask(element) {
+            // Haptic feedback simulation
+            if (navigator.vibrate) navigator.vibrate(50);
+            
+            element.classList.add('completed');
+            
+            setTimeout(() => {
+                element.remove();
+                checkEmptyState();
+            }, 300);
+        }
+
+        function checkEmptyState() {
+            const tasks = document.querySelectorAll('.task-item:not(.completed)');
+            const emptyState = document.getElementById('emptyState');
+            if (tasks.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Long Press Logic
+        let touchTimer;
+        let isMoving = false;
+
+        function handleTouchStart(e) {
+            isMoving = false;
+            const target = e.currentTarget;
+            const name = target.querySelector('.font-bold.text-base').innerText;
+            
+            touchTimer = setTimeout(() => {
+                if (!isMoving) openModal(`Options for ${name}`);
+            }, 600); // 600ms long press
+        }
+
+        function handleTouchEnd(e, element) {
+            clearTimeout(touchTimer);
+        }
+
+        document.addEventListener('touchmove', () => {
+            isMoving = true;
+            clearTimeout(touchTimer);
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('actionModal');
+        const modalContent = modal.querySelector('.bg-surface');
+
+        function openModal(title) {
+            if (navigator.vibrate) navigator.vibrate([10, 30, 10]); // Distinct haptic for long press
+            document.getElementById('modalTaskTitle').innerText = title;
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity/transform
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Toast Logic
+        function showToast(msg) {
+            const toast = document.getElementById('errorToast');
+            document.getElementById('toastMessage').innerText = msg;
+            
+            toast.classList.remove('pointer-events-none');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body></html>

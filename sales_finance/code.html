@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jarvis - Sales &amp; Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#944a00",
+                      "outline-variant": "#e0c0b1",
+                      "secondary-container": "#99efe5",
+                      "surface-container-highest": "#d8e3fb",
+                      "surface-bright": "#f9f9ff",
+                      "status-success": "#10B981",
+                      "on-secondary-container": "#006f67",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#ffb690",
+                      "on-primary": "#ffffff",
+                      "status-warning": "#F59E0B",
+                      "tertiary-fixed": "#ffdcc5",
+                      "surface-container": "#e7eeff",
+                      "outline": "#8c7164",
+                      "on-error-container": "#93000a",
+                      "surface-white": "#FFFFFF",
+                      "surface-dim": "#cfdaf2",
+                      "inverse-on-surface": "#ecf1ff",
+                      "on-tertiary-container": "#522700",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "on-secondary-fixed-variant": "#00504a",
+                      "inverse-surface": "#263143",
+                      "background-cream": "#F8F9FA",
+                      "background": "#f9f9ff",
+                      "on-secondary-fixed": "#00201d",
+                      "on-primary-fixed-variant": "#783200",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#ffb690",
+                      "surface-tint": "#9d4300",
+                      "surface-container-low": "#f0f3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#584237",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#111c2d",
+                      "secondary": "#006a63",
+                      "primary": "#9d4300",
+                      "primary-container": "#f97316",
+                      "surface-container-high": "#dee8ff",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#ffdbca",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#582200",
+                      "on-background": "#111c2d",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "on-primary-fixed": "#341100",
+                      "secondary-fixed": "#9cf2e8",
+                      "surface-variant": "#d8e3fb",
+                      "surface": "#f9f9ff",
+                      "dark-surface": "#334155",
+                      "secondary-fixed-dim": "#80d5cb",
+                      "tertiary-container": "#e5812c",
+                      "on-tertiary-fixed": "#301400"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1440px",
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "pet-name": ["Quicksand"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                      "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "pet-name": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(157, 67, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .shadow-glow {
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.08);
+        }
+        .swipe-container {
+            transition: transform 0.3s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-cream text-on-surface font-body-md min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface-bright dark:bg-dark-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img alt="Rahul ji" class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly Indian business owner with a warm smile, wearing a modern linen shirt. The lighting is soft and natural, reflecting a premium veterinary boutique owner aesthetic with cream and amber background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2yTHoO_bwiyW-CVHK-4CwmUP6YKzOKrpk5a0XX77NNsIdYLuFtSN4kkW5Dxo4pvGEAJCurYg73wE-RMqJyZCAabuIj4ZQa5jOoKiHN8OiDENGLLm-iRCv6CLy1q4YfIVfrQ_us5Jtg6cK-zkdJCS2yKG7mFftn4nf_cEUU-HBI_Imxg5Xh2soojI03ZytD9VH36jY8tTElEDaHwKZ77a4N7-PIjn4Uojyyo621oP1HtNiqczt1z_PvBFjrlrH_knxCfqMM6Mj_dA"/>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-primary tracking-tight font-bold">Jarvis</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Rahul ji, swagat hai</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end mr-4">
+<div class="flex items-center gap-2">
+<div class="h-2 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-success w-[70%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-status-success">₹42.5k</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-2 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[30%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-error">₹12.1k</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-150">notifications</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile pt-6 space-y-6">
+<!-- Summary & AI Input Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Quick Sale / AI Card -->
+<section class="lg:col-span-2">
+<div class="glass-card rounded-xl p-6 shadow-glow border-l-4 border-primary">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-primary">Quick Sale</h2>
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-full uppercase">Jarvis AI Active</span>
+</div>
+<div class="relative">
+<input class="w-full bg-white border border-outline-variant rounded-xl py-4 pl-4 pr-14 focus:ring-2 focus:ring-primary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/50 text-body-md font-body-md" placeholder="Boliye kya bika... jaise 'Drools 3kg 850 cash'" type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm">lightbulb</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant italic">Try: "2 Pedigree packs sold to Mrs. Sharma via GPay"</p>
+</div>
+</div>
+</section>
+<!-- Small Summary Desktop (Mobile is integrated elsewhere or hidden) -->
+<section class="hidden lg:block">
+<div class="bg-white rounded-xl p-6 shadow-glow h-full">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-on-surface">Financial Snapshot</h3>
+<span class="material-symbols-outlined text-on-surface-variant">trending_up</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Daily Income</span>
+<span class="text-label-sm font-label-sm text-status-success font-bold">₹42,500</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-status-success h-full" style="width: 78%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Daily Expense</span>
+<span class="text-label-sm font-label-sm text-error font-bold">₹12,120</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-error h-full" style="width: 28%"></div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-around">
+<div class="text-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Cash</p>
+<p class="font-bold text-primary">₹18k</p>
+</div>
+<div class="text-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant">UPI/Cards</p>
+<p class="font-bold text-secondary">₹24.5k</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Category Chips -->
+<section class="relative">
+<div class="flex overflow-x-auto gap-3 custom-scrollbar pb-2">
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap shadow-sm border border-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">grid_view</span> All Sales
+                </button>
+<button class="flex items-center gap-2 bg-white text-on-surface-variant px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap border border-outline-variant hover:bg-surface-container-low transition-all">
+                    🐕 Dog Food
+                </button>
+<button class="flex items-center gap-2 bg-white text-on-surface-variant px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap border border-outline-variant hover:bg-surface-container-low transition-all">
+                    🐱 Cat Food
+                </button>
+<button class="flex items-center gap-2 bg-white text-on-surface-variant px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap border border-outline-variant hover:bg-surface-container-low transition-all">
+                    💊 Medicine
+                </button>
+<button class="flex items-center gap-2 bg-white text-on-surface-variant px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap border border-outline-variant hover:bg-surface-container-low transition-all">
+                    🎾 Accessories
+                </button>
+<button class="flex items-center gap-2 bg-white text-on-surface-variant px-5 py-2.5 rounded-full font-label-sm text-label-sm whitespace-nowrap border border-outline-variant hover:bg-surface-container-low transition-all">
+                    ✂️ Grooming
+                </button>
+</div>
+</section>
+<!-- Main Content Area: List and Receipt -->
+<div class="flex flex-col xl:flex-row gap-8">
+<!-- Transaction List -->
+<section class="flex-grow space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-on-surface">Recent Transactions</h3>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+                        Filter <span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Transaction Row 1 -->
+<div class="relative overflow-hidden group rounded-xl">
+<!-- Undo Action (Swipe reveal mock) -->
+<div class="absolute right-0 top-0 h-full w-20 bg-error flex items-center justify-center text-white cursor-pointer active:bg-red-700 transition-colors">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined">undo</span>
+<span class="text-[10px] font-bold">Undo</span>
+</div>
+</div>
+<!-- Main Content -->
+<div class="relative bg-white p-4 flex items-center justify-between border border-outline-variant shadow-sm z-10 transition-transform duration-300 translate-x-0 group-hover:-translate-x-20">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pets</span>
+</div>
+<div>
+<h4 class="font-pet-name text-on-surface">Drools Focus Puppy</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-label-sm font-label-sm px-2 py-0.5 bg-status-success/10 text-status-success rounded">Cash</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant/60">2 mins ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">₹2,550</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">INV-0574</span>
+</div>
+</div>
+</div>
+<!-- Transaction Row 2 -->
+<div class="relative overflow-hidden group rounded-xl">
+<div class="absolute right-0 top-0 h-full w-20 bg-error flex items-center justify-center text-white">
+<span class="material-symbols-outlined">undo</span>
+</div>
+<div class="relative bg-white p-4 flex items-center justify-between border border-outline-variant shadow-sm z-10 transition-transform duration-300 translate-x-0 group-hover:-translate-x-20">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">medication</span>
+</div>
+<div>
+<h4 class="font-pet-name text-on-surface">Bravecto Chewable</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-label-sm font-label-sm px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded">UPI</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant/60">15 mins ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">₹1,890</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">INV-0573</span>
+</div>
+</div>
+</div>
+<!-- Transaction Row 3 -->
+<div class="relative overflow-hidden group rounded-xl">
+<div class="absolute right-0 top-0 h-full w-20 bg-error flex items-center justify-center text-white">
+<span class="material-symbols-outlined">undo</span>
+</div>
+<div class="relative bg-white p-4 flex items-center justify-between border border-outline-variant shadow-sm z-10 transition-transform duration-300 translate-x-0 group-hover:-translate-x-20">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">toys</span>
+</div>
+<div>
+<h4 class="font-pet-name text-on-surface">Kong Classic Large</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-label-sm font-label-sm px-2 py-0.5 bg-status-success/10 text-status-success rounded">Cash</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant/60">1 hour ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">₹1,250</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">INV-0572</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Receipt Preview Sidebar -->
+<section class="xl:w-[380px] shrink-0">
+<div class="sticky top-24 bg-white rounded-2xl shadow-xl overflow-hidden border border-outline-variant">
+<div class="bg-primary-container p-4 text-center">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm">
+<img alt="Shop Logo" class="w-10 h-10 object-contain" data-alt="A minimalist professional logo for 'Gulshan Pet Shop' featuring a stylized silhouette of a dog and cat in deep terracotta orange. The design is modern, vector-style, and placed on a clean white circular background with subtle amber glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABbgedXYdAeCzWVSpzYwlxL-zyf9M24Sxm6uQhWv2i5tEcxLEGLiNT7K8_K_FF4ta8WTKGmVDDqhtkocg5CxD10pnwLNIbbeaL7_kK9HA-NLoDfgetQ3JUruwAlpWkrAepmZPL-GCrohjEaHQ6ZpeeKSTPhCtv1U1siTgTdjnK9HZoPiHVOsZc7dVUODUUqvdloMma6S0DRYkxOu-f5a3NqbJTvFlwA6ca1qrpOEoYHOlMu0zaBtQk2p2m0Z0P9gd1aIv_6-oYDh0"/>
+</div>
+<h3 class="font-headline-md text-on-primary-container">Gulshan Pet Shop</h3>
+<p class="text-label-sm font-label-sm text-on-primary-container/80">HSR Layout, Bangalore</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-6 pb-4 border-b border-dashed border-outline-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Date: 24 May, 2024</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Order #00000000574</p>
+</div>
+<div class="w-24 h-8 bg-surface-container flex items-center justify-center">
+<img alt="Barcode" class="mix-blend-multiply" data-alt="A realistic digital barcode illustration for a retail receipt, crisp black lines on a clean white background, showing vertical scan lines and a serial number '00000000574' at the bottom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeHeQkB9z3qu5R1RHdIe3wyOKo-JmsWOsDUo2O7eLbfGh41_0Lm4C0hN98HR0nI5Kh9WagW_hhH99pi95sik3W6umhJOoxxqyvWpHu2DJYfc_i0oENXADC-1tP_q9nthSrP-jgRF2PHIMI8AbZPTbJnQts-QKf2ifHHneKW3VdMLmCPy7Tm2yfLgrrPi5Jp0PMxtW9dG1da0GPzqu14hptUKiAqf3XtWDA6i2YOA80bDW_FgLL_FQ9LyNgQQGe3pPRn5M9vCWxL3U"/>
+</div>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface">Whiskas Dry Food 1.2kg</span>
+<span class="font-bold">₹450</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface">Calcium Supplements</span>
+<span class="font-bold">₹800</span>
+</div>
+</div>
+<div class="pt-4 border-t-2 border-on-surface mb-6">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-on-surface">Total Amount</span>
+<span class="font-headline-md text-primary">₹1,250</span>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">share</span>
+                                Share Receipt
+                            </button>
+<button class="w-full bg-white text-secondary border border-secondary font-bold py-3.5 rounded-xl hover:bg-secondary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">print</span>
+                                Print Receipt
+                            </button>
+</div>
+</div>
+<!-- Aesthetic receipt bottom -->
+<div class="h-4 bg-white" style="mask-image: radial-gradient(circle at 10px 100%, transparent 10px, white 10px); mask-size: 20px 20px; background: linear-gradient(to right, #f97316, #9d4300);"></div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-4 bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-none shadow-[0_-4px_20px_rgba(249,115,22,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm font-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-2 shadow-lg transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-sm font-label-sm font-bold">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">hotel_class</span>
+<span class="text-label-sm font-label-sm">Hostel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-label-sm font-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-label-sm font-label-sm">More</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only for Sales Page) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl z-40 active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+        // Simple Interaction logic for Swiping
+        document.querySelectorAll('.group').forEach(item => {
+            let startX;
+            item.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+            });
+            item.addEventListener('touchmove', e => {
+                const moveX = e.touches[0].clientX;
+                const diff = startX - moveX;
+                if (diff > 50) {
+                    item.querySelector('.z-10').style.transform = 'translateX(-80px)';
+                } else if (diff < -50) {
+                    item.querySelector('.z-10').style.transform = 'translateX(0px)';
+                }
+            });
+        });
+
+        // Mic interaction simulation
+        const micBtn = document.querySelector('button .material-symbols-outlined:contains("mic")')?.parentElement;
+        if(micBtn) {
+            micBtn.addEventListener('mousedown', () => {
+                micBtn.classList.add('animate-pulse');
+                micBtn.style.backgroundColor = '#ba1a1a'; // Temporary error/active red
+            });
+            micBtn.addEventListener('mouseup', () => {
+                micBtn.classList.remove('animate-pulse');
+                micBtn.style.backgroundColor = '';
+            });
+        }
+    </script>
+</body></html>

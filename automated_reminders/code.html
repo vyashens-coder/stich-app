@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Automated Reminders & Alerts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "secondary-container": "#efdfdf",
+            "on-tertiary-container": "#a0bab7",
+            "tertiary": "#1c3433",
+            "surface-dim": "#d9dadb",
+            "on-surface-variant": "#504441",
+            "on-secondary-container": "#6d6262",
+            "tertiary-fixed": "#cde8e5",
+            "primary": "#442a22",
+            "on-secondary-fixed-variant": "#4e4445",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#e7bdb1",
+            "on-secondary-fixed": "#221a1a",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "on-primary-container": "#d4ada1",
+            "surface-tint": "#77574d",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "outline": "#827470",
+            "inverse-primary": "#e7bdb1",
+            "tertiary-container": "#334b49",
+            "surface": "#f8f9fa",
+            "primary-fixed": "#ffdbd0",
+            "secondary-fixed": "#efdfdf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#2c160e",
+            "surface-container-low": "#f3f4f5",
+            "secondary-fixed-dim": "#d2c3c3",
+            "primary-container": "#5d4037",
+            "on-primary-fixed-variant": "#5d4037",
+            "surface-container": "#edeeef",
+            "on-tertiary-fixed-variant": "#334b49",
+            "secondary": "#675c5c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1ccc9",
+            "on-tertiary-fixed": "#061f1e",
+            "outline-variant": "#d4c3be",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "4px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "lg": "48px",
+            "md": "24px"
+          },
+          "fontFamily": {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-color: #f8f9fa;
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .toast-popup {
+      animation: fadeInUp 0.3s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container min-h-screen p-4 flex flex-col justify-between">
+  <div>
+    <!-- Paw pattern background -->
+    <div class="paw-pattern"></div>
+
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+          <span class="material-symbols-outlined">notifications_active</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">System Alerts Center</h1>
+          <p class="text-xs text-on-surface-variant">Real-time Operations Reminders</p>
+        </div>
+      </div>
+      <span id="alertCount" class="bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-full">4 Active</span>
+    </header>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-12 bg-surface-container-lowest rounded-2xl border border-surface-container shadow-sm">
+      <span class="material-symbols-outlined text-primary/30 text-6xl mb-2">check_circle</span>
+      <p class="text-sm font-bold text-primary">All cleared!</p>
+      <p class="text-xs text-on-surface-variant">There are no pending operational alerts.</p>
+    </div>
+
+    <!-- Alerts Container -->
+    <div id="alertsContainer" class="space-y-4">
+      <!-- Alert 1 -->
+      <div class="alert-item bg-surface-container-lowest rounded-2xl p-5 border-l-4 border-error shadow-sm border border-surface-container flex flex-col md:flex-row justify-between md:items-center gap-4 transition-all duration-300">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+          <div>
+            <h3 class="text-sm font-bold text-primary">Deworming booster overdue</h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Bruno (Labrador) is overdue for his monthly deworming medicine booster.</p>
+            <span class="inline-block mt-2 text-[10px] font-bold text-error bg-error/10 px-2 py-0.5 rounded-full">High Priority</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 md:mt-0">
+          <button onclick="snoozeAlert(this, 'Deworming booster')" class="px-3 py-1.5 bg-surface-container text-primary font-bold text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">snooze</span> Snooze
+          </button>
+          <button onclick="resolveAlert(this, 'Deworming booster')" class="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:opacity-90 transition-opacity">
+            Resolve
+          </button>
+        </div>
+      </div>
+
+      <!-- Alert 2 -->
+      <div class="alert-item bg-surface-container-lowest rounded-2xl p-5 border-l-4 border-primary shadow-sm border border-surface-container flex flex-col md:flex-row justify-between md:items-center gap-4 transition-all duration-300">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary mt-0.5" style="font-variation-settings: 'FILL' 1;">hourglass_empty</span>
+          <div>
+            <h3 class="text-sm font-bold text-primary">Checkout approaching</h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Luna (Persian Cat) scheduled check-out at 4:00 PM today. Settle final invoices.</p>
+            <span class="inline-block mt-2 text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Medium Priority</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 md:mt-0">
+          <button onclick="snoozeAlert(this, 'Checkout')" class="px-3 py-1.5 bg-surface-container text-primary font-bold text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">snooze</span> Snooze
+          </button>
+          <button onclick="resolveAlert(this, 'Checkout')" class="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:opacity-90 transition-opacity">
+            Resolve
+          </button>
+        </div>
+      </div>
+
+      <!-- Alert 3 -->
+      <div class="alert-item bg-surface-container-lowest rounded-2xl p-5 border-l-4 border-error shadow-sm border border-surface-container flex flex-col md:flex-row justify-between md:items-center gap-4 transition-all duration-300">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">store</span>
+          <div>
+            <h3 class="text-sm font-bold text-primary">Out of Stock Alert</h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Applaws Wild Caviar Pate (Can) inventory reached 0 count. Order replenishment.</p>
+            <span class="inline-block mt-2 text-[10px] font-bold text-error bg-error/10 px-2 py-0.5 rounded-full">Critical Priority</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 md:mt-0">
+          <button onclick="snoozeAlert(this, 'Stock alert')" class="px-3 py-1.5 bg-surface-container text-primary font-bold text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">snooze</span> Snooze
+          </button>
+          <button onclick="resolveAlert(this, 'Stock alert')" class="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:opacity-90 transition-opacity">
+            Resolve
+          </button>
+        </div>
+      </div>
+
+      <!-- Alert 4 -->
+      <div class="alert-item bg-surface-container-lowest rounded-2xl p-5 border-l-4 border-outline-variant shadow-sm border border-surface-container flex flex-col md:flex-row justify-between md:items-center gap-4 transition-all duration-300">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-outline mt-0.5" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+          <div>
+            <h3 class="text-sm font-bold text-primary">Pending daily photo update</h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Coco (Pug) hasn't received a daily boarding photo update dispatch yet.</p>
+            <span class="inline-block mt-2 text-[10px] font-bold text-outline bg-surface-container px-2 py-0.5 rounded-full">Low Priority</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 md:mt-0">
+          <button onclick="snoozeAlert(this, 'Photo update')" class="px-3 py-1.5 bg-surface-container text-primary font-bold text-xs rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">snooze</span> Snooze
+          </button>
+          <button onclick="resolveAlert(this, 'Photo update')" class="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:opacity-90 transition-opacity">
+            Resolve
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function triggerNotification(msg) {
+      if (window.parent && typeof window.parent.showAIDrawerMessage === 'function') {
+        // Can call parent notifier
+      }
+      
+      const toast = document.createElement('div');
+      toast.className = 'toast-popup fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 flex items-center gap-2';
+      toast.innerHTML = `<span class="material-symbols-outlined text-sm">check_circle</span> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2500);
+    }
+
+    function updateAlertCount() {
+      const remaining = document.querySelectorAll('.alert-item').length;
+      const countBadge = document.getElementById('alertCount');
+      if (remaining === 0) {
+        countBadge.className = 'hidden';
+        document.getElementById('emptyState').classList.remove('hidden');
+      } else {
+        countBadge.textContent = `${remaining} Active`;
+      }
+    }
+
+    function snoozeAlert(button, alertName) {
+      const item = button.closest('.alert-item');
+      item.style.opacity = '0.5';
+      triggerNotification(`Snoozed: "${alertName}" reminder for 1 hour.`);
+      setTimeout(() => {
+        item.style.opacity = '1';
+      }, 5000);
+    }
+
+    function resolveAlert(button, alertName) {
+      const item = button.closest('.alert-item');
+      item.style.transform = 'scale(0.95)';
+      item.style.opacity = '0';
+      setTimeout(() => {
+        item.remove();
+        updateAlertCount();
+        triggerNotification(`Resolved: "${alertName}" task marked done.`);
+      }, 300);
+    }
+  </script>
+</body>
+</html>

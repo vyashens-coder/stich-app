@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hostel Occupancy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5D4037",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#2C160E",
+                        "surface": "#FFFFFF",
+                        "text-main": "#191C1D",
+                        "muted": "#504441",
+                        "accent": "#EFEBE9"
+                    },
+                    fontFamily: {
+                        "sans": ["DM Sans", "sans-serif"],
+                        "serif": ["Fraunces", "serif"],
+                        "display": ["DM Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "1.5rem", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'card': '0 8px 24px rgba(242, 122, 84, 0.08)'
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background-light');
+            color: theme('colors.text-main');
+            font-family: theme('fontFamily.sans');
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .avatar-ring {
+            box-shadow: 0 0 0 3px theme('colors.surface'), 0 0 0 6px theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative pb-20">
+<header class="sticky top-0 z-10 bg-background-light/90 backdrop-blur-md pt-12 pb-4 px-6 border-b border-muted/10">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+  <span class="font-serif font-semibold text-[26px] text-text-main leading-tight tracking-tight pt-1">Hostel</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface shadow-sm text-text-main hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</div>
+<!-- Filter Pills -->
+<div class="flex gap-3 overflow-x-auto hide-scrollbar -mx-6 px-6">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 transition-transform active:scale-95">
+<p class="text-white text-sm font-semibold leading-normal">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface border border-muted/20 px-5 text-muted hover:bg-gray-50 transition-transform active:scale-95 shadow-sm">
+<p class="text-sm font-medium leading-normal">Arriving</p>
+<span class="flex items-center justify-center bg-accent text-primary text-[10px] font-bold w-5 h-5 rounded-full">3</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface border border-muted/20 px-5 text-muted hover:bg-gray-50 transition-transform active:scale-95 shadow-sm">
+<p class="text-sm font-medium leading-normal">Departing</p>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 py-6 space-y-6">
+
+<!-- Dogs Section -->
+<section class="bg-surface rounded-2xl p-5 shadow-card">
+<div class="flex justify-between items-center mb-2">
+<h2 class="font-serif font-medium text-[22px] text-text-main flex items-center gap-2">
+  <span class="material-symbols-outlined text-primary">dog</span> Dogs Section
+</h2>
+<span class="text-sm font-medium text-muted bg-gray-50 px-3 py-1 rounded-full">6/10 Rooms Occupied</span>
+</div>
+<p class="text-xs text-muted mb-4 italic">Note: All dogs are housed in a separate, climate-controlled, soundproof dog room/zone designed specifically for canine security and comfort.</p>
+
+<h3 class="text-sm font-bold text-primary mb-3">Large Dog Suites</h3>
+<div class="flex gap-5 overflow-x-auto hide-scrollbar -mx-5 px-5 pb-4 mb-4 border-b border-muted/10">
+<!-- Occupied Avatar (Action Needed) -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden avatar-ring relative">
+<img alt="Buster" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-L84mwCwGb0SVYH5GHcveYlm31I_qZNz6dybLh5KhZK8HtD3d4p7PJ4ewo-38XQOGg3pkIK8kmLjMyrjSmmFwfj8lIVpowUFcHM320wH_47Tu9NYlTNlvIc5ZJMBiBjmFt7VQ3ew2pOhP-zjXN8JrfREoQ_wfI9cbK3KvniSt8z4d8guKyd3lW5Z3PAMxMbEgvZu-ctr7ee-g5CSB85op1WKuWxA-VSQ4fa9SL42qL-p3O_DJBB0gHe4hIRbYjRZRQVGY4jKIIAc"/>
+<div class="absolute bottom-0 right-0 bg-primary text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+</div>
+<p class="text-sm font-medium text-text-main">Buster</p>
+</div>
+<!-- Occupied Avatar Normal -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden relative shadow-sm border border-muted/10">
+<img alt="Daisy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX3gxq96rb-Y3VYxwkR4O4QkZoPSqwz11xjANc-GEBAAq7hnc3FnwtVSfxK5NqH3dGrDL8GroFtBa1wJSn1Y87d3-AOfLc1ShzZwj6FLWIoC7rAg3pb62-GNT3CaWrqSMRhVxpdHwZSJwVUbROY6DfTK8aRqJVDJ_s68pNZbRtiNmsrY4CBieOfn2quf2HrSv78qf2H2I4rIfeKlAlzhMFxwruwIL7d693xJ0PnqGenoqueAKGfl-IBdVvTy1FbUqivn3hi97dgMc"/>
+</div>
+<p class="text-sm font-medium text-text-main">Daisy</p>
+</div>
+<!-- Occupied Avatar Normal -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden relative shadow-sm border border-muted/10">
+<img alt="Shadow" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqc-B7-K37Au4Ne_M6WIkEuPP7PlanqbjFyhh1KgLVlvmBnMhSkCVSkpOkDX8noIYYeoteTNdaGiBYYTvwA5X1vG6ByWzGIRIHBgKMePTK63svd94QT4oVH5G1PyfUYbE-MkM3CS8_ltoiCCq_Yl-hQIxPcf6A8Fq9oIPx_8Xe7sV78YVLBexAIhgTbLnUUFau7O1jIB0cC0n5dVSTQTGPYjGCjAnS1KIOMNARSbnbpEdVOaoKAS-bTUjzULDZn2OP9u7r7702vLg"/>
+</div>
+<p class="text-sm font-medium text-text-main">Shadow</p>
+</div>
+<!-- Occupied Avatar Normal -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden relative shadow-sm border border-muted/10">
+<img alt="Snowball" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEsIauzVl72bJClvQMd2Drj4t_bGmeMmXVcB9r9HUAhP7qThoBSLqdt1PkzPkmqd1LfJf33Lt6d3l1J4Dx53SuiqrO06AgYoR7Lz1AfOa1irAU7Jxr9K0agrdhHrs0P1GuJzPVgbKghMe1HfZaIMlNu_9D81nZGBx6FIgdj19VvsGSP1JHMUWlxSaiy42D9X9FngN5KNY4I5g7tUeEqnSHSc1UwUMLOi8HI1bWfNtbaUzOqQf_lelzf62RMDcaUCJyRkuoAePqc8Q"/>
+</div>
+<p class="text-sm font-medium text-text-main">Snowball</p>
+</div>
+<!-- Empty Slot -->
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+<!-- Empty Slot -->
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+</div>
+
+<h3 class="text-sm font-bold text-primary mb-3">Small Dog Suites</h3>
+<div class="flex gap-5 overflow-x-auto hide-scrollbar -mx-5 px-5 pb-2">
+<!-- Occupied Avatar Normal -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden relative shadow-sm border border-muted/10">
+<img alt="Peanut" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3ey1TXGnQRvbiE8ZC4oI_y4tukj0KOFb3Gxf0klT-Strs8pyvdTisxyrEZqnwwHWtLQyq_QCExtiNluBzlPPVDhxLpKdzpxBcS1ZR7NoVTI30dm30fpX9Ldfg-G7SSrmXGVRwq-Qin32mxwuv57UsUBm7l9y8fYVj4FsAPFoJuGTwuQ7Q1zYUtSEJ_6vtIfyddgH-6DX3O5JhDoSn2KMSoZCbtNDbESzt5m3obbaoZFflQAst3qxNzbnRQ45x6_Mt5NjTg-WU4h4"/>
+</div>
+<p class="text-sm font-medium text-text-main">Peanut</p>
+</div>
+<!-- Occupied Avatar (Action Needed) -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden avatar-ring relative">
+<img alt="Frank" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcHulOFh9X5mpp2XifdmH99elYhw09ZzM2oQrfjBAtttlJgaCDPGOJ6hnJjiagEE0FPn0Q1CYyG9h3UctVWU0WY6REpbxAgf-cE5vEYp9irVOF2lNDAPX7-1mMqUu8u2lceoMxY6ksc8LwWez__18V-MbarT9ySh8DSHfLq2nLIeg6-UQDM_CErGoiBvq17O1OJziH9B750lJ6ccQNi7nB4ewIZazVUy0TkL4oOPh812bK-BttopKdsr1Yyarzcqka8wCKDY4gYM0"/>
+<div class="absolute bottom-0 right-0 bg-primary text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+</div>
+<p class="text-sm font-medium text-text-main">Frank</p>
+</div>
+<!-- Empty Slot -->
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+<!-- Empty Slot -->
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+</div>
+</section>
+
+<!-- Cats Section -->
+<section class="bg-surface rounded-2xl p-5 shadow-card mb-8">
+<div class="flex justify-between items-center mb-2">
+<h2 class="font-serif font-medium text-[22px] text-text-main flex items-center gap-2">
+  <span class="material-symbols-outlined text-primary">cat</span> Cats Section
+</h2>
+<span class="text-sm font-medium text-muted bg-gray-50 px-3 py-1 rounded-full">1/5 Rooms Occupied</span>
+</div>
+<p class="text-xs text-muted mb-4 italic">Note: All cats are housed in a dedicated, quiet, entirely dog-free room/zone to ensure a serene, stress-free boarding experience.</p>
+
+<h3 class="text-sm font-bold text-primary mb-3">Cat Condos</h3>
+<div class="flex gap-5 overflow-x-auto hide-scrollbar -mx-5 px-5 pb-2">
+<!-- Occupied Avatar Normal -->
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full overflow-hidden relative shadow-sm border border-muted/10">
+<img alt="Garfield" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtLK4f0p2ZMVo2NA7z2T-tUnciwWqL6fJsJaWybddIfFewCw62JKSBzhQr5nz7YsFoKo36kw5bMxOQrunm2vLgLbFIsrK8Lc87CAw9TuqLOm_LP-1llkuwfcsSEvvNlkUsXAxBM5vRKB1oZPB80Sm8MlquLmgPCruEyRFIIjt1HEp1LTKdYKelZ6zklZIwC0ecJYrXGME6sSmxA1eWQNEt_enBgqgNmZStb1NF4Ooe_3_fEVMM3Zvhuq6jErFucoTM2vjZup7H3b4"/>
+</div>
+<p class="text-sm font-medium text-text-main">Garfield</p>
+</div>
+<!-- Empty Slots -->
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+<button class="flex flex-col items-center gap-2 shrink-0 group active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-muted/40 flex items-center justify-center bg-gray-50/50 group-hover:bg-accent/30 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors text-[28px]" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<p class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Add Pet</p>
+</button>
+</div>
+</section>
+</main>
+<!-- Shared Bottom Nav Bar Component -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<div class="flex gap-2 border-t border-[#EDEEEF] bg-[#FFFFFF]/95 backdrop-blur-md px-4 pb-6 pt-3 shadow-[0_-4px_12px_rgba(0,0,0,0.02)]">
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#5D4037]" href="#">
+<div class="text-[#5D4037] flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">house</span>
+</div>
+<p class="text-[#5D4037] text-xs font-medium leading-normal tracking-[0.015em]">Dashboard</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-[#2C160E]" href="#">
+<div class="text-[#2C160E] flex h-8 items-center justify-center" data-icon="Bed" data-size="24px" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bed</span>
+</div>
+<p class="text-[#2C160E] text-xs font-medium leading-normal tracking-[0.015em]">Occupancy</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#5D4037]" href="#">
+<div class="text-[#5D4037] flex h-8 items-center justify-center" data-icon="ChartBar" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bar_chart</span>
+</div>
+<p class="text-[#5D4037] text-xs font-medium leading-normal tracking-[0.015em]">Sales</p>
+</a>
+<a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#5D4037]" href="#">
+<div class="text-[#5D4037] flex h-8 items-center justify-center" data-icon="CheckSquare" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">check_box</span>
+</div>
+<p class="text-[#5D4037] text-xs font-medium leading-normal tracking-[0.015em]">Tasks</p>
+</a>
+</div>
+</div>
+</body></html>

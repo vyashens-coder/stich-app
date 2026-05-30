@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Nutrition - Staff Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#efdfdf",
+                    "on-surface-variant": "#504441",
+                    "tertiary": "#1c3433",
+                    "surface-tint": "#77574d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#d4c3be",
+                    "inverse-primary": "#e7bdb1",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "tertiary-fixed": "#cde8e5",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary": "#ffffff",
+                    "primary": "#442a22",
+                    "on-secondary-container": "#6d6262",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#675c5c",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#5d4037",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "on-tertiary-container": "#a0bab7",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#ffdbd0",
+                    "on-primary-container": "#d4ada1",
+                    "on-background": "#191c1d",
+                    "outline": "#827470",
+                    "tertiary-container": "#334b49",
+                    "background": "#f8f9fa",
+                    "secondary-fixed-dim": "#d2c3c3",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-secondary-fixed": "#221a1a",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#efdfdf",
+                    "on-secondary-fixed-variant": "#4e4445",
+                    "on-primary-fixed": "#2c160e",
+                    "surface": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png"); /* Subtle texture fallback */
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .paw-backdrop {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%235d4037' d='M30,40 c0,5-5,10-10,10 s-10-5-10-10 s5-10,10-10 s10,5,10,10 z M50,30 c0,5-5,10-10,10 s-10-5-10-10 s5-10,10-10 s10,5,10,10 z M70,40 c0,5-5,10-10,10 s-10-5-10-10 s5-10,10-10 s10,5,10,10 z M50,70 c0,10-10,20-20,20 s-20-10-20-20 s10-15,20-15 s20,5,20,15 z'/%3E%3C/svg%3E");
+            background-size: 150px 150px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<div class="paw-backdrop"></div>
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-on-background shadow-none flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop"><div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 hover:bg-surface-variant active:scale-90">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary">Mastering Check-ins</h1>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 hover:bg-surface-variant active:scale-90">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button></header>
+<main class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop py-base md:py-lg mb-32">
+<!-- Hero Section -->
+<section class="mb-lg">
+<div class="relative rounded-xl overflow-hidden h-64 md:h-80 shadow-lg group">
+<img alt="Nutrition Training" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end professional kitchen scene focusing on a ceramic pet bowl filled with colorful nutrient-rich kibble and fresh greens. The lighting is bright and airy, typical of a modern light-mode interface, using soft shadows and a warm color palette. A professional hand wearing a dark brown apron is seen in the periphery, maintaining a sense of expert care and precision. The overall aesthetic is clean, corporate, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1sv5q2ARyjrioUIhihHc5LeHcBghM14tDvAFMyAnlhyWqxggXPkLI-H6RsSWSCtIbeUnhLwFjaUBQNEUY6QGgWCepfZD_bek4FoXGnnnGXCnjqV7SZqs8GSHaLAAgUHeWzpNuYTAppBb8ZoRJ-a3Uyg1IZO_VZHI8tVsJAjm5RnWfZ70LFQaE3up_PDuy2772PiVcjwWfaEGAOguBMxqq99xiNwf6WWOlaUJcv2BrCMDo6kDUJ3ZCWqvcat6lP7SAvv5K3VyuH9c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent flex items-end p-md">
+<div>
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md mb-xs">Step 1 of Training</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-white">Mastering Nutrition</h2>
+</div>
+</div>
+</div>
+</section>
+<!-- Instruction Text -->
+<section class="mb-lg space-y-sm">
+<h3 class="font-headline-sm text-primary">Instructions for Logging</h3>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                Proper nutrition management is the cornerstone of animal welfare. Accurate logging ensures every guest receives their specific dietary requirements on schedule. Follow these critical steps for every feeding session.
+            </p>
+</section>
+<!-- Checklist Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-lg">
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-transparent hover:border-primary/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container text-white p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">scale</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-primary text-lg mb-xs">Verify portion size</h4>
+<p class="font-body-md text-on-surface-variant">Consult the digital health record for the precise weight in grams before preparing the meal.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-transparent hover:border-primary/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container text-white p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-primary text-lg mb-xs">Check for dietary restrictions</h4>
+<p class="font-body-md text-on-surface-variant">Flag any red-coded allergies or sensitivities listed in the 'Critical Notes' section.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-transparent hover:border-primary/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container text-white p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">clean_hands</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-primary text-lg mb-xs">Clean bowl before serving</h4>
+<p class="font-body-md text-on-surface-variant">Sanitize all feeding equipment to prevent cross-contamination and bacterial growth.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border border-transparent hover:border-primary/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container text-white p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-primary text-lg mb-xs">Log time and consumption</h4>
+<p class="font-body-md text-on-surface-variant">Immediately record the exact timestamp and percentage of food consumed (e.g., 100%, 75%).</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pro Tip Card -->
+<section class="bg-secondary-container rounded-xl p-lg relative overflow-hidden border-l-4 border-primary">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex gap-4 items-center mb-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-primary tracking-widest">PRO TIP</span>
+</div>
+<p class="font-headline-sm text-on-secondary-container mb-xs">Observe Appetite Changes</p>
+<p class="font-body-md text-on-secondary-container/80 max-w-2xl">
+                Always note any hesitation or unusual enthusiasm during feeding. Sudden changes in appetite are often the first clinical sign of underlying stress or health issues. Document these nuances in the 'Behavior' field.
+            </p>
+</section>
+<!-- Action Area -->
+<div class="mt-lg flex justify-end">
+<button class="bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all shadow-md flex items-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_80}}'">
+                COMPLETE STEP 1
+                <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim rounded-t-xl shadow-[0px_-4px_20px_rgba(93,64,55,0.06)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-md text-label-md mt-1">Greeting</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="font-label-md text-label-md mt-1">Documents</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">bedroom_child</span>
+<span class="font-label-md text-label-md mt-1">Room</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-md text-label-md">Review</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for checklist items
+        document.querySelectorAll('.bg-surface-container-low').forEach(card => {
+            card.addEventListener('click', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon.innerText !== 'check_circle') {
+                    icon.dataset.original = icon.innerText;
+                    icon.innerText = 'check_circle';
+                    card.classList.add('bg-secondary-container');
+                    card.classList.add('scale-95');
+                    setTimeout(() => card.classList.remove('scale-95'), 150);
+                } else {
+                    icon.innerText = icon.dataset.original;
+                    card.classList.remove('bg-secondary-container');
+                }
+            });
+        });
+    </script>
+</body></html>

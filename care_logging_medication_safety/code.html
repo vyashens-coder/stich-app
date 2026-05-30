@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Step 2: Medication Safety - Care & Logging</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "secondary-container": "#efdfdf",
+            "on-tertiary-container": "#a0bab7",
+            "tertiary": "#1c3433",
+            "surface-dim": "#d9dadb",
+            "on-surface-variant": "#504441",
+            "on-secondary-container": "#6d6262",
+            "tertiary-fixed": "#cde8e5",
+            "primary": "#442a22",
+            "on-secondary-fixed-variant": "#4e4445",
+            "on-error-container": "#93000a",
+            "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#e7bdb1",
+            "on-secondary-fixed": "#221a1a",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "on-primary-container": "#d4ada1",
+            "surface-tint": "#77574d",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "outline": "#827470",
+            "inverse-primary": "#e7bdb1",
+            "tertiary-container": "#334b49",
+            "surface": "#f8f9fa",
+            "primary-fixed": "#ffdbd0",
+            "secondary-fixed": "#efdfdf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#2c160e",
+            "surface-container-low": "#f3f4f5",
+            "secondary-fixed-dim": "#d2c3c3",
+            "primary-container": "#5d4037",
+            "on-primary-fixed-variant": "#5d4037",
+            "surface-container": "#edeeef",
+            "on-tertiary-fixed-variant": "#334b49",
+            "secondary": "#675c5c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1ccc9",
+            "on-tertiary-fixed": "#061f1e",
+            "outline-variant": "#d4c3be",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "4px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "lg": "48px",
+            "md": "24px"
+          },
+          "fontFamily": {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-color: #f8f9fa;
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container min-h-screen pb-24">
+  <!-- Top App Bar -->
+  <nav class="w-full top-0 sticky bg-background dark:bg-on-background z-50">
+    <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+      <div class="flex items-center gap-4">
+        <button onclick="prevStep()" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="text-lg font-bold text-primary">Care & Logging</h1>
+      </div>
+      <button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/5 active:scale-95 transition-all text-primary">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="relative min-h-screen pb-32">
+    <div class="paw-pattern"></div>
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+      <!-- Progress Bar -->
+      <div class="mb-8">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Step 2: Medication Safety</span>
+          <span class="text-xs font-bold text-primary">50% Complete</span>
+        </div>
+        <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+          <div class="h-full bg-primary w-2/4 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="mb-8">
+        <span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-3 uppercase tracking-wider">
+          Module 3 Step 2
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-primary mb-3">Medication Double-Check Protocol</h2>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-2xl">
+          Observe clinical double-check confirmation guidelines before administering veterinary medicine.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Main Form (Left Column) -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Active Prescription Overview -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">pill</span>
+              Prescription Order
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container/30 p-4 rounded-xl border border-surface-container">
+              <div>
+                <span class="block text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Pet Guest</span>
+                <span class="text-sm font-bold text-primary">Bruno (Labrador)</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Medication & Dose</span>
+                <span class="text-sm font-bold text-primary">Apoquel 16mg - 1 Tab</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Schedule</span>
+                <span class="text-sm font-bold text-primary">Morning feed (with food)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <h3 class="text-base font-bold text-primary mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">checklist</span>
+              Required Safety Checks
+            </h3>
+            <div class="space-y-3">
+              <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-surface-container/20 transition-all cursor-pointer">
+                <input type="checkbox" id="checkCollar" class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                <div>
+                  <span class="text-sm font-semibold text-primary block">Verify collar matches prescription sheet</span>
+                  <span class="text-[11px] text-on-surface-variant">Read the guest's tag name and owner phone directly to avoid errors.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-surface-container/20 transition-all cursor-pointer">
+                <input type="checkbox" id="checkDrug" class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                <div>
+                  <span class="text-sm font-semibold text-primary block">Confirm correct medicine & dosage strength</span>
+                  <span class="text-[11px] text-on-surface-variant">Check pill box label. Verify weight-based strength prescription.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-surface-container/20 transition-all cursor-pointer">
+                <input type="checkbox" id="checkFood" class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant w-5 h-5">
+                <div>
+                  <span class="text-sm font-semibold text-primary block">Verify diet requirement (with/without food)</span>
+                  <span class="text-[11px] text-on-surface-variant">Some medications require yogurt, peanut butter, or empty stomach.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Verification Canvas -->
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-base font-bold text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">draw</span>
+                Handler Confirmation Signature
+              </h3>
+              <button onclick="clearCanvas()" class="text-xs text-error hover:underline font-bold">Clear</button>
+            </div>
+            <div class="border border-surface-container rounded-xl bg-surface-container/20 overflow-hidden relative">
+              <canvas id="sigPad" class="w-full h-32 block cursor-crosshair"></canvas>
+            </div>
+            <p class="text-[10px] text-on-surface-variant mt-2 text-center">Sign inside the box to confirm you completed all checks.</p>
+          </div>
+        </div>
+
+        <!-- Right Column (Tips & Nav) -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-secondary-container/40 rounded-2xl p-6 border-l-4 border-primary shadow-sm relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 mb-3 text-primary">
+                <span class="material-symbols-outlined text-md">lightbulb</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Veterinary Standard</span>
+              </div>
+              <p class="text-sm text-on-surface leading-relaxed">
+                All medications administered must be signed off by both the kennel handler and veterinarian Parmesh. Never leave pills unattended in bowls. Confirm swallowing visually.
+              </p>
+            </div>
+            <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-primary/5 rotate-12">medical_services</span>
+          </div>
+
+          <!-- Quick Navigation Card -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col gap-4">
+            <button onclick="nextStep()" class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all shadow-md">
+              Next: Wellness & Mood
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button onclick="prevStep()" class="w-full bg-transparent border border-outline text-primary py-3.5 rounded-xl font-bold text-sm hover:bg-surface-container-low transition-colors">
+              Back to Nutrition
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar (Mobile) -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-2xl md:hidden">
+    <div class="flex justify-around items-center h-20 px-2 pb-safe">
+      <button onclick="prevStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">restaurant</span>
+        <span class="text-[10px] font-bold mt-1">Nutrition</span>
+      </button>
+      <div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pill</span>
+        <span class="text-[10px] font-bold mt-0.5">Med Safety</span>
+      </div>
+      <button onclick="nextStep()" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">favorite</span>
+        <span class="text-[10px] font-bold mt-1">Wellness</span>
+      </button>
+      <button onclick="window.parent.loadScreen('care_logging_daily_reports_with_back')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/20 transition-colors">
+        <span class="material-symbols-outlined">description</span>
+        <span class="text-[10px] font-bold mt-1">Reports</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Canvas signature logic
+    const canvas = document.getElementById('sigPad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    // Resize canvas bounding rect
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.strokeStyle = '#442a22';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+    }
+
+    window.addEventListener('load', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas);
+
+    canvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      const x = e.clientX - canvas.getBoundingClientRect().left;
+      const y = e.clientY - canvas.getBoundingClientRect().top;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (!drawing) return;
+      const x = e.clientX - canvas.getBoundingClientRect().left;
+      const y = e.clientY - canvas.getBoundingClientRect().top;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('mouseleave', () => drawing = false);
+
+    // Touch support for mobiles
+    canvas.addEventListener('touchstart', (e) => {
+      drawing = true;
+      const touch = e.touches[0];
+      const x = touch.clientX - canvas.getBoundingClientRect().left;
+      const y = touch.clientY - canvas.getBoundingClientRect().top;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      e.preventDefault();
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!drawing) return;
+      const touch = e.touches[0];
+      const x = touch.clientX - canvas.getBoundingClientRect().left;
+      const y = touch.clientY - canvas.getBoundingClientRect().top;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      e.preventDefault();
+    });
+
+    canvas.addEventListener('touchend', (e) => {
+      drawing = false;
+      e.preventDefault();
+    });
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function nextStep() {
+      // Validate checks are checked
+      const checked1 = document.getElementById('checkCollar').checked;
+      const checked2 = document.getElementById('checkDrug').checked;
+      const checked3 = document.getElementById('checkFood').checked;
+
+      if (!checked1 || !checked2 || !checked3) {
+        alert('Please complete and verify all safety checks first!');
+        return;
+      }
+
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('care_logging_wellness_mood_with_back');
+      } else {
+        window.location.href = '../care_logging_wellness_mood_with_back/code.html';
+      }
+    }
+
+    function prevStep() {
+      if (window.parent && typeof window.parent.loadScreen === 'function') {
+        window.parent.loadScreen('care_logging_nutrition_masterclass_with_back');
+      } else {
+        window.location.href = '../care_logging_nutrition_masterclass_with_back/code.html';
+      }
+    }
+  </script>
+</body>
+</html>

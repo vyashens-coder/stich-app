@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw World - Stock Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paw-pattern {
+            background-image: radial-gradient(#5d4037 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            opacity: 0.04;
+        }
+        .voice-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#5d4037",
+                        "on-primary": "#ffffff",
+                        "secondary": "#d2c3c3",
+                        "accent": "#e7bdb1", /* Dusty Rose accent */
+                        "surface": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "outline": "#827470"
+                    },
+                    "borderRadius": {
+                        "card": "24px",
+                        "DEFAULT": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "base": "8px",
+                        "card-padding": "20px",
+                        "section-gap": "32px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-primary min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-surface-container shadow-sm flex justify-between items-center px-container-margin py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+<img alt="Paw World Logo" class="w-8 h-8 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgJqFR5awchtF7XRE3o2fHW3i4u5grj-OD1sYxuKV2N54y9DaTGuHITZZAquZs6fFWoyf7To1kGgvVFw5WGkeVXTaqlPlfrnGLMrU1_TomBDVEMgsR5kt7M-CNvO41QB70NqGG7feD9gO1UEx7hI398PhTLSRaddKrX1wSR6ZaTst7-5FABeR37ii5hcQTtDKd2J9XsSZSjMxzkffNhSN6_fNNvJSv3l2XaOd-I-9G8p9G8af2F_lrlc5II-LrodNiBNzLhwOd6Tg"/>
+</div>
+<h1 class="text-xl font-bold tracking-tight">Paw World</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin max-w-2xl mx-auto">
+<!-- Stock Intelligence Header -->
+<section class="mb-8">
+<div class="flex flex-col gap-2 mb-6">
+<h2 class="text-3xl font-extrabold text-primary">Stock Intelligence</h2>
+<div class="bg-white rounded-card p-5 shadow-sm border border-surface-container relative overflow-hidden">
+<div class="paw-pattern absolute inset-0 pointer-events-none"></div>
+<div class="relative z-10 flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<p class="text-sm font-medium text-primary/80">Morning Summary</p>
+<p class="text-base text-primary mt-1 font-semibold">
+<span class="text-error">3 critical items</span> require survival-level restock. 
+                                <span class="text-primary/70">2 automated reorders sent</span> based on thresholds.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Critical (Immediate) -->
+<section class="mb-section-gap">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                    Critical (Immediate)
+                </h3>
+<span class="text-xs font-bold text-error uppercase tracking-widest bg-error/10 px-2 py-1 rounded">Urgent Action</span>
+</div>
+<div class="space-y-4">
+<!-- Critical Item 1 -->
+<div class="bg-white rounded-card p-card-padding shadow-sm border-l-4 border-error relative overflow-hidden">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Royal Canin Kibble" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBozp184oADd-I_vNSc_Z5bETHjN5J57H_hk-puIsOqBChZrLgZaTs9d3C3KJoXmwAo6pHXECJfVrZ9iE8v7tzv4cogOq7xntcTcA3rpP23Hq5BOH8E6UsSNNBp5bgXcuoiLlHnQ0Tqd38sjNeR--tHISev4W9HQru8zzshR6NsPxuD0tvNF_YO0SJj7FE7Y7z1uk8tNKTe0eHVw3p1Dkae1BtSdMwzktq1Vibh-W_XP9RyWmpSFP8ok0SNwQ-peJPw5x_0add8D6A"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-primary leading-tight">Royal Canin Adult 2kg</h4>
+<span class="text-[10px] font-bold text-primary/40">ID: RC-202</span>
+</div>
+<p class="text-sm text-primary/60 mt-1">Below survival threshold (5)</p>
+<div class="mt-3 flex items-end justify-between">
+<div>
+<span class="text-2xl font-black text-error">2</span>
+<span class="text-sm text-primary/40 font-medium"> / 25 in stock</span>
+</div>
+<div class="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full border border-green-100">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="text-[10px] font-bold uppercase">Reorder Sent</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+                        View Order Details
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section 2: Audit Discrepancies -->
+<section class="mb-section-gap">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent"></span>
+                    Audit Discrepancies
+                </h3>
+<a class="text-xs font-bold text-primary/60 underline" href="#">Recent Audit Report</a>
+</div>
+<div class="space-y-4">
+<div class="bg-white rounded-card p-card-padding shadow-sm border border-surface-container relative overflow-hidden">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Ticks Spray" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhZGG5r7bARpnJuhIgtPxJ1nUxHtdK8ztCETV-vIODm2N_wrjwhiGs7EMZwjro4Cb0MwRe7qjBskEREzUtYS_3dtIzi5ZHedgRAiW9mHf2NyMHUATRr-MiXscS8RtUQ4oXNGr3oIQbRZtUemrN_ralIgyTPGadgcHfmtRuictF1MToew3SOSxXn7eGhdXV9iD2S8OPHjdq6xT3mcwX4k6CIytbJsmZ_3_-egGJWjBa29vedeCJnTZxkTKFyK1enah8f7GR_4ziDi4"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-primary leading-tight">Ticks &amp; Flea Spray</h4>
+<span class="text-[10px] font-bold text-primary/40">ID: TF-88</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-3 py-2 border-y border-dashed border-surface-container">
+<div>
+<p class="text-[10px] uppercase font-bold text-primary/40">Expected</p>
+<p class="text-lg font-bold">14</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-error">Actual Audit</p>
+<p class="text-lg font-bold text-error">9</p>
+</div>
+</div>
+<p class="text-[11px] text-error mt-2 font-medium">Discrepancy: -5 units (Possible Shrinkage)</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-lg">history_edu</span>
+                        Reconcile Inventory
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section 3: Low Stock -->
+<section class="mb-section-gap">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold flex items-center gap-2 text-primary/80">
+<span class="w-2 h-2 rounded-full bg-primary/20"></span>
+                    Low Stock
+                </h3>
+</div>
+<div class="space-y-4">
+<div class="bg-white rounded-card p-card-padding shadow-sm border border-surface-container opacity-90 transition-opacity hover:opacity-100">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-xl bg-surface-container overflow-hidden flex-shrink-0 grayscale-[0.5]">
+<img alt="Orthopedic Bed" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvmpUV005eYpp3U0LfP_NZ0sXAGl7J1HjPdz8RY-SSYfjLpVlmKQ3EWbIIskTK1dI1QRbzbalQgr8cxS5rsRe3LovuI_TZ3fMx_rb2f8ZFyKzMgysQxMUSxD9rX_9ZoXr6zZysjnBfmA_u1AJ6mGt9drdczNHv-Y2Yi__ckELZr0XiY2hucmEvqwZoLawHiwzTthM6AHdlqwM8-gP1rdAvbqvO-B7GLHBzdJCg7Ldm-iH9-UpXUY0S8Nf01tMjD5hsgBeevL0fy2A"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary">Velvet Orthopedic Bed (M)</h4>
+<p class="text-xs text-primary/60 mt-1">Approaching threshold of 5</p>
+<div class="mt-4 w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-accent" style="width: 35%"></div>
+</div>
+<div class="mt-2 flex justify-between items-center">
+<span class="text-sm font-bold">7 in stock</span>
+<button class="text-xs font-extrabold text-primary flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                                    Restock Now
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Voice Command Button -->
+<div class="fixed bottom-24 right-6 z-50 flex flex-col items-center gap-2">
+<div class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-bold shadow-lg mb-2 opacity-0 transition-opacity duration-300 pointer-events-none" id="voice-label">
+                "Order 2 cases of Royal Canin"
+            </div>
+<button class="w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-2xl relative transition-transform active:scale-90" id="voice-mic">
+<div class="voice-pulse absolute inset-0 bg-primary/30 rounded-full"></div>
+<span class="material-symbols-outlined text-white text-[32px] relative z-10">mic</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-surface-container-high flex justify-around items-center px-4 pb-6 pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.03)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-primary/40 p-2 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold uppercase mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary p-2 relative transition-all active:scale-95" href="#">
+<div class="absolute -top-1 right-1 w-2 h-2 bg-error rounded-full"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="text-[10px] font-bold uppercase mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/40 p-2 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="text-[10px] font-bold uppercase mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/40 p-2 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-[10px] font-bold uppercase mt-1">Audits</span>
+</a>
+</nav>
+<script>
+        const micBtn = document.getElementById('voice-mic');
+        const voiceLabel = document.getElementById('voice-label');
+        let isListening = false;
+
+        micBtn.addEventListener('click', () => {
+            isListening = !isListening;
+            if(isListening) {
+                voiceLabel.style.opacity = '1';
+                micBtn.classList.add('scale-110');
+            } else {
+                voiceLabel.style.opacity = '0';
+                micBtn.classList.remove('scale-110');
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('translate-y-0', 'opacity-100');
+                    entry.target.classList.remove('translate-y-4', 'opacity-0');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div.space-y-4 > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-500', 'translate-y-4', 'opacity-0');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

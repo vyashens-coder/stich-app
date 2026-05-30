@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Business Analytics | Paw World</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#442a22",
+                        "primary-container": "#5d4037",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#d4ada1",
+                        "secondary": "#675c5c",
+                        "secondary-container": "#efdfdf",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#6d6262",
+                        "tertiary": "#1c3433",
+                        "tertiary-container": "#334b49",
+                        "tertiary-fixed": "#cde8e8",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#504441",
+                        "outline": "#827470",
+                        "outline-variant": "#d4c3be",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#5d403711 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .chart-curved {
+            clip-path: polygon(0% 100%, 0% 40%, 15% 35%, 30% 55%, 45% 25%, 60% 45%, 75% 20%, 90% 40%, 100% 30%, 100% 100%);
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .tab-btn.active {
+            border-bottom-color: #442a22;
+            color: #442a22;
+            font-weight: 700;
+        }
+        .dark .tab-btn.active {
+            border-bottom-color: #e7bdb1;
+            color: #e7bdb1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .dark .glass-card {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="font-sans text-on-surface mb-32 dark:bg-zinc-950 dark:text-zinc-50">
+
+<header class="bg-surface-container-lowest dark:bg-zinc-900 border-b border-surface-container dark:border-zinc-800 fixed top-0 w-full z-50">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-sm w-full">
+        <div class="flex items-center gap-base">
+            <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-3xl">analytics</span>
+            <h1 class="font-bold text-xl text-primary dark:text-primary-fixed-dim tracking-tight">Business Analytics</h1>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="window.print()" class="bg-surface-container-high dark:bg-zinc-800 text-on-surface dark:text-zinc-300 px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[18px]">print</span> Print
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="mt-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto space-y-lg">
+    <!-- Header Summary Description -->
+    <section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-sm">
+        <div>
+            <h2 class="text-2xl font-bold text-primary dark:text-primary-fixed-dim">Operations Dashboard</h2>
+            <p class="text-on-surface-variant dark:text-zinc-400 mt-xs text-sm">Review financial performance, SKU profit margins, and AI projections.</p>
+        </div>
+    </section>
+
+    <!-- Unified Summary Cards (Always Visible) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] hover:scale-[1.02] transition-transform">
+            <div class="flex justify-between items-start mb-sm">
+                <span class="material-symbols-outlined text-primary bg-secondary-container dark:bg-zinc-800 p-sm rounded-xl">payments</span>
+                <span class="text-emerald-600 font-bold text-sm">+12.5%</span>
+            </div>
+            <p class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">Total Revenue</p>
+            <h3 class="text-3xl font-bold text-primary dark:text-primary-fixed-dim mt-xs">₹8,42,000</h3>
+        </div>
+        <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] hover:scale-[1.02] transition-transform">
+            <div class="flex justify-between items-start mb-sm">
+                <span class="material-symbols-outlined text-primary bg-secondary-container dark:bg-zinc-800 p-sm rounded-xl">shopping_bag</span>
+                <span class="text-emerald-600 font-bold text-sm">+5.2%</span>
+            </div>
+            <p class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">Avg Order Value</p>
+            <h3 class="text-2xl font-bold text-primary dark:text-primary-fixed-dim mt-xs">₹1,250</h3>
+        </div>
+        <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] hover:scale-[1.02] transition-transform">
+            <div class="flex justify-between items-start mb-sm">
+                <span class="material-symbols-outlined text-primary bg-secondary-container dark:bg-zinc-800 p-sm rounded-xl">trending_up</span>
+                <span class="text-emerald-600 font-bold text-sm">+24%</span>
+            </div>
+            <p class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">Customer Growth</p>
+            <h3 class="text-2xl font-bold text-primary dark:text-primary-fixed-dim mt-xs">1,452</h3>
+        </div>
+        <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] hover:scale-[1.02] transition-transform">
+            <div class="flex justify-between items-start mb-sm">
+                <span class="material-symbols-outlined text-error bg-error-container dark:bg-zinc-800 p-sm rounded-xl">history_toggle_off</span>
+                <span class="text-error font-bold text-sm">High</span>
+            </div>
+            <p class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">Pending Payments</p>
+            <h3 class="text-2xl font-bold text-primary dark:text-primary-fixed-dim mt-xs">₹42,500</h3>
+        </div>
+    </section>
+
+    <!-- Tabbed Navigation Switcher -->
+    <div class="flex border-b border-surface-container dark:border-zinc-800 mt-md">
+        <button id="tab-summary-btn" class="tab-btn border-b-2 border-primary dark:border-primary-fixed-dim py-2 px-6 text-sm font-bold text-primary dark:text-primary-fixed-dim" onclick="switchTab('summary')">
+            Sales Summary
+        </button>
+        <button id="tab-projections-btn" class="tab-btn border-b-2 border-transparent py-2 px-6 text-sm font-medium text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-primary-fixed-dim" onclick="switchTab('projections')">
+            Financial Projections
+        </button>
+        <button id="tab-margins-btn" class="tab-btn border-b-2 border-transparent py-2 px-6 text-sm font-medium text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-primary-fixed-dim" onclick="switchTab('margins')">
+            Margins & Pricing
+        </button>
+    </div>
+
+    <!-- TAB 1: Sales Summary -->
+    <div id="summaryTabContent" class="space-y-lg active-tab-view">
+        <div class="bento-grid">
+            <!-- Weekly Revenue Trend -->
+            <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] flex flex-col h-[400px]">
+                <div class="flex justify-between items-center mb-md">
+                    <h4 class="font-bold text-lg text-primary dark:text-primary-fixed-dim">Weekly Revenue Trend</h4>
+                    <select class="bg-surface-container-low dark:bg-zinc-850 border-none rounded-lg text-xs font-semibold text-on-surface-variant dark:text-zinc-300 focus:ring-primary">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                    </select>
+                </div>
+                <div class="flex-grow relative overflow-hidden rounded-xl bg-surface-container-low dark:bg-zinc-850">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent chart-curved"></div>
+                    <div class="absolute bottom-4 w-full flex justify-between px-md text-xs text-on-surface-variant dark:text-zinc-400">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 300">
+                        <path d="M0,150 Q150,120 300,180 T600,100 T1000,140" fill="none" stroke="#442a22" stroke-linecap="round" stroke-width="4"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Category split and best seller -->
+            <div class="col-span-12 lg:col-span-4 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] flex flex-col justify-between">
+                <div>
+                    <h4 class="font-bold text-lg text-primary dark:text-primary-fixed-dim mb-md">Category Split</h4>
+                    <div class="space-y-md">
+                        <div>
+                            <div class="flex justify-between mb-xs">
+                                <span class="text-on-surface-variant dark:text-zinc-450 text-sm">Retail Sales</span>
+                                <span class="text-primary dark:text-primary-fixed-dim font-bold">65%</span>
+                            </div>
+                            <div class="w-full bg-surface-container dark:bg-zinc-800 h-3 rounded-full overflow-hidden">
+                                <div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-xs">
+                                <span class="text-on-surface-variant dark:text-zinc-450 text-sm">Hostel Services</span>
+                                <span class="text-primary dark:text-primary-fixed-dim font-bold">35%</span>
+                            </div>
+                            <div class="w-full bg-surface-container dark:bg-zinc-800 h-3 rounded-full overflow-hidden">
+                                <div class="bg-secondary h-full rounded-full" style="width: 35%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-lg p-md bg-secondary-container/30 dark:bg-zinc-800/40 rounded-xl relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <p class="text-on-secondary-container dark:text-zinc-300 text-xs font-semibold">Best Seller</p>
+                        <h5 class="text-primary dark:text-primary-fixed-dim font-bold text-lg mt-1">Organic Puppy Treat Mix</h5>
+                        <button class="mt-sm bg-primary text-on-primary px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-container transition-colors">Order Stock</button>
+                    </div>
+                    <img class="absolute -right-4 -bottom-4 w-32 h-32 object-cover opacity-20 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQXtQLOR51BqD_WBbYet8l1Ukvq88hnNmNyobaonHMiSvcZ_omb7oIhlsuOSEheFxrq4Zf04nXeLUajTPcp6ilm5wEC-xDreyaZzZ3Y7EYS2gwyU9wDCew1_IKh_8INzprCWu6u3dOAlghd0Bkpw3ulkatato5DvlmiHytwqsR-LQ84gKI_I6_PJZEcOnrK0YhgS7YXDQtKc-EXezfc4jIZAoD-MztLyK8JrxInQ5s5InqgjRbINyQMDpjSC-7Y3crfkbtOiyZYEM"/>
+                </div>
+            </div>
+
+            <!-- Staff Performance Leaderboard -->
+            <div class="col-span-12 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)]">
+                <div class="flex justify-between items-center mb-md">
+                    <h4 class="font-bold text-lg text-primary dark:text-primary-fixed-dim">Staff Performance Leaderboard</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider border-b border-surface-container dark:border-zinc-800">
+                                <th class="pb-base px-sm">Member</th>
+                                <th class="pb-base px-sm">Status</th>
+                                <th class="pb-base px-sm">Monthly Sales</th>
+                                <th class="pb-base px-sm">Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-surface-container dark:divide-zinc-800">
+                            <tr class="hover:bg-surface-container-low dark:hover:bg-zinc-850/50 transition-colors">
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-10 h-10 rounded-full bg-secondary-container dark:bg-zinc-800 flex items-center justify-center font-bold text-primary dark:text-zinc-300">AR</div>
+                                        <div>
+                                            <p class="font-bold text-primary dark:text-zinc-300">Arjun Rao</p>
+                                            <p class="text-xs text-on-surface-variant dark:text-zinc-450">Senior Groomer</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-md px-sm">
+                                    <span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">Top Performer</span>
+                                </td>
+                                <td class="py-md px-sm font-bold">₹1,24,000</td>
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-24 h-2 bg-surface-container dark:bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="bg-primary h-full w-[94%]"></div>
+                                        </div>
+                                        <span class="text-sm font-bold">94%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low dark:hover:bg-zinc-850/50 transition-colors">
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-10 h-10 rounded-full bg-secondary-container dark:bg-zinc-800 flex items-center justify-center font-bold text-primary dark:text-zinc-300">SK</div>
+                                        <div>
+                                            <p class="font-bold text-primary dark:text-zinc-300">Sarah Khan</p>
+                                            <p class="text-xs text-on-surface-variant dark:text-zinc-450">Retail Specialist</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-md px-sm">
+                                    <span class="px-3 py-1 bg-secondary-container dark:bg-zinc-800 text-on-secondary-container dark:text-zinc-300 rounded-full text-xs font-bold">Active</span>
+                                </td>
+                                <td class="py-md px-sm font-bold">₹98,500</td>
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-24 h-2 bg-surface-container dark:bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="bg-primary h-full w-[88%]"></div>
+                                        </div>
+                                        <span class="text-sm font-bold">88%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low dark:hover:bg-zinc-850/50 transition-colors">
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-10 h-10 rounded-full bg-secondary-container dark:bg-zinc-800 flex items-center justify-center font-bold text-primary dark:text-zinc-300">PV</div>
+                                        <div>
+                                            <p class="font-bold text-primary dark:text-zinc-300">Priya Verma</p>
+                                            <p class="text-xs text-on-surface-variant dark:text-zinc-450">Hostel Manager</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-md px-sm">
+                                    <span class="px-3 py-1 bg-secondary-container dark:bg-zinc-800 text-on-secondary-container dark:text-zinc-300 rounded-full text-xs font-bold">Active</span>
+                                </td>
+                                <td class="py-md px-sm font-bold">₹82,200</td>
+                                <td class="py-md px-sm">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-24 h-2 bg-surface-container dark:bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="bg-primary h-full w-[76%]"></div>
+                                        </div>
+                                        <span class="text-sm font-bold">76%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: Financial Projections -->
+    <div id="projectionsTabContent" class="space-y-lg hidden">
+        <div class="bento-grid">
+            <!-- Paw AI Projections Card -->
+            <div class="col-span-12 lg:col-span-4 bg-secondary-container dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 opacity-10">
+                    <span class="material-symbols-outlined text-[160px] text-primary">psychology</span>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-xs mb-md">
+                        <div class="bg-primary-container p-2 rounded-lg text-white">
+                            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        </div>
+                        <span class="font-semibold text-xs text-primary dark:text-primary-fixed-dim uppercase tracking-wider">Paw AI Projection</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary dark:text-primary-fixed-dim mb-sm">Projected Q4 Profit Growth</h3>
+                    <p class="text-sm text-on-surface-variant dark:text-zinc-400 mb-lg leading-relaxed">Based on current booking velocity and retail restock cycles, we anticipate a 24.5% increase in seasonal boutique revenue.</p>
+                </div>
+                <div class="relative z-10 flex items-baseline gap-xs">
+                    <span class="text-4xl font-extrabold text-primary dark:text-primary-fixed-dim">₹14,28,000</span>
+                    <span class="text-emerald-700 font-bold text-sm flex items-center">+12% YoY</span>
+                </div>
+            </div>
+
+            <!-- Monthly Revenue Trend (Dynamic Bars) -->
+            <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] flex flex-col h-[350px]">
+                <div class="flex justify-between items-center mb-md">
+                    <h4 class="font-bold text-lg text-primary dark:text-primary-fixed-dim">Monthly Revenue Projections</h4>
+                    <div class="flex gap-xs bg-surface-container dark:bg-zinc-800 rounded-full p-1 text-xs">
+                        <button class="px-3 py-1 rounded-full bg-surface-container-lowest dark:bg-zinc-900 shadow-sm text-primary dark:text-primary-fixed-dim">6M</button>
+                        <button class="px-3 py-1 rounded-full text-secondary dark:text-zinc-400">1Y</button>
+                    </div>
+                </div>
+                <div class="flex items-end justify-between h-56 gap-md px-md pb-4">
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 45%;"></div>
+                        </div>
+                        <span class="text-xs text-secondary dark:text-zinc-400">Jan</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 60%;"></div>
+                        </div>
+                        <span class="text-xs text-secondary dark:text-zinc-400">Feb</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 55%;"></div>
+                        </div>
+                        <span class="text-xs text-secondary dark:text-zinc-400">Mar</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary-container/60 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 80%;"></div>
+                        </div>
+                        <span class="text-xs text-secondary dark:text-zinc-400">Apr</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary-container/40 rounded-t-lg group-hover:bg-primary-container transition-colors" style="height: 70%;"></div>
+                        </div>
+                        <span class="text-xs text-secondary dark:text-zinc-400">May</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-sm group">
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-t-lg relative flex items-end h-full">
+                            <div class="chart-bar w-full bg-primary rounded-t-lg" style="height: 95%;"></div>
+                        </div>
+                        <span class="text-xs text-primary dark:text-primary-fixed-dim font-bold">Jun</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Sources Progress Bars -->
+            <div class="col-span-12 lg:col-span-5 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)]">
+                <h3 class="font-bold text-lg text-primary dark:text-primary-fixed-dim mb-md">Revenue Sources</h3>
+                <div class="space-y-md">
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm font-semibold text-primary dark:text-zinc-300">Pet Hostel &amp; Boarding</span>
+                            <span class="text-sm font-bold text-primary dark:text-primary-fixed-dim">₹45,200</span>
+                        </div>
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-full h-2.5">
+                            <div class="bg-primary-container h-full rounded-full w-[65%]"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm font-semibold text-primary dark:text-zinc-300">Retail &amp; Boutique</span>
+                            <span class="text-sm font-bold text-primary dark:text-primary-fixed-dim">₹28,900</span>
+                        </div>
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-full h-2.5">
+                            <div class="bg-primary h-full rounded-full w-[45%]"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm font-semibold text-primary dark:text-zinc-300">Medical Services</span>
+                            <span class="text-sm font-bold text-primary dark:text-primary-fixed-dim">₹18,400</span>
+                        </div>
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-full h-2.5">
+                            <div class="bg-outline h-full rounded-full w-[30%]"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm font-semibold text-primary dark:text-zinc-300">Grooming Packages</span>
+                            <span class="text-sm font-bold text-primary dark:text-primary-fixed-dim">₹12,500</span>
+                        </div>
+                        <div class="w-full bg-surface-container dark:bg-zinc-800 rounded-full h-2.5">
+                            <div class="bg-secondary-container dark:bg-zinc-700 h-full rounded-full w-[20%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High-Value Transactions (Synced dynamically via class space-y-3) -->
+            <div class="col-span-12 lg:col-span-7 bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)]">
+                <div class="flex items-center justify-between mb-md">
+                    <h3 class="font-bold text-lg text-primary dark:text-primary-fixed-dim">Recent Transactions</h3>
+                    <span class="text-xs text-on-surface-variant dark:text-zinc-400">Updates live</span>
+                </div>
+                <!-- Transactions list wrapper -->
+                <div class="space-y-3" id="dynamicTransactionsList">
+                    <!-- Standard mockup list as fallback -->
+                    <div class="bg-surface dark:bg-zinc-850 p-4 rounded-2xl flex items-center justify-between border border-surface-container dark:border-zinc-800">
+                        <div>
+                            <h4 class="text-sm font-bold text-primary dark:text-zinc-300">VIP Golden Retriever Boarding</h4>
+                            <p class="text-xs text-on-surface-variant dark:text-zinc-450 mt-1">ID: #TRX-9402 • June 12, 2024</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-emerald-600">₹2,450.00</p>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 text-[10px] font-bold">Completed</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface dark:bg-zinc-850 p-4 rounded-2xl flex items-center justify-between border border-surface-container dark:border-zinc-800">
+                        <div>
+                            <h4 class="text-sm font-bold text-primary dark:text-zinc-300">Full Surgery Package</h4>
+                            <p class="text-xs text-on-surface-variant dark:text-zinc-450 mt-1">ID: #TRX-9388 • June 11, 2024</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-emerald-600">₹1,890.00</p>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 text-[10px] font-bold">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: Margins & Pricing -->
+    <div id="marginsTabContent" class="space-y-lg hidden">
+        <!-- Sub Grid: Financial KPI Summary -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex items-center gap-md">
+                <div class="p-3 bg-secondary-container dark:bg-zinc-800 rounded-xl text-primary dark:text-primary-fixed-dim">
+                    <span class="material-symbols-outlined text-2xl">analytics</span>
+                </div>
+                <div>
+                    <h3 class="text-on-surface-variant dark:text-zinc-400 text-xs uppercase tracking-wider font-semibold">Avg. Profit Margin</h3>
+                    <p class="text-2xl font-bold text-primary dark:text-primary-fixed-dim">34.8%</p>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex items-center gap-md">
+                <div class="p-3 bg-primary-container rounded-xl text-white">
+                    <span class="material-symbols-outlined text-2xl">trending_up</span>
+                </div>
+                <div>
+                    <h3 class="text-on-surface-variant dark:text-zinc-400 text-xs uppercase tracking-wider font-semibold">Monthly Profit</h3>
+                    <p class="text-2xl font-bold text-primary dark:text-primary-fixed-dim">₹12,450</p>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest dark:bg-zinc-900 p-md rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.06)] flex items-center gap-md">
+                <div class="p-3 bg-tertiary-container rounded-xl text-white">
+                    <span class="material-symbols-outlined text-2xl">inventory_2</span>
+                </div>
+                <div>
+                    <h3 class="text-on-surface-variant dark:text-zinc-400 text-xs uppercase tracking-wider font-semibold">Monitored SKUs</h3>
+                    <p class="text-2xl font-bold text-primary dark:text-primary-fixed-dim">1,284 SKUs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic SKU Pricing list and Pricing Suggestions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+            <section class="lg:col-span-2 space-y-md">
+                <div class="flex items-center justify-between px-2">
+                    <h3 class="text-lg font-bold text-primary dark:text-primary-fixed-dim">Active Inventory Pricing &amp; Margins</h3>
+                    <!-- Dynamic Search bar -->
+                    <div class="flex items-center bg-surface-container-low dark:bg-zinc-850 px-3 py-1 rounded-full border border-outline-variant dark:border-zinc-800">
+                        <span class="material-symbols-outlined text-on-surface-variant dark:text-zinc-450 text-sm mr-2">search</span>
+                        <input id="skuSearchInput" class="bg-transparent border-none focus:ring-0 text-xs w-36 placeholder:text-outline" placeholder="Search SKU..." type="text"/>
+                    </div>
+                </div>
+                
+                <div class="bg-surface-container-lowest dark:bg-zinc-900 rounded-2xl border border-surface-container dark:border-zinc-800 shadow-[0px_4px_20px_rgba(93,64,55,0.04)] overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-surface-container-low dark:bg-zinc-850 border-b border-outline-variant dark:border-zinc-800">
+                                <tr>
+                                    <th class="px-md py-4 text-xs font-semibold text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider">Product &amp; SKU</th>
+                                    <th class="px-md py-4 text-xs font-semibold text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider">Current Price</th>
+                                    <th class="px-md py-4 text-xs font-semibold text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider">Cost Price</th>
+                                    <th class="px-md py-4 text-xs font-semibold text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider">Margin</th>
+                                    <th class="px-md py-4 text-xs font-semibold text-on-surface-variant dark:text-zinc-400 text-right uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-container dark:divide-zinc-850" id="pricingTableBody">
+                                <!-- Row 1 -->
+                                <tr class="hover:bg-surface-bright dark:hover:bg-zinc-850/50 transition-colors">
+                                    <td class="px-md py-4">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-surface-container-high dark:bg-zinc-800 flex items-center justify-center mr-3 shrink-0">
+                                                <img class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHgv2jTeBKX47ORibR7Dxk14ao7MIzujjm9y3s2tV-nQudoCzsUxPvxU84EpYOcGqMJqRPyLG-WuacJ982ECtA_V9EZBlCkJVGkYy6sblQWFKbPVwp6e_Ed3bHhWqNd6u9c4n9Wc0ZcX7U9gna3fdrotauO7kZxTv_ZptvvK5_Tk-NXW5QKwAJTAXBpf9NP3z0i-Kikb8qtUaZlhzsyecOJ-zjpRyP0qr5wRGhB2EIhzX4nzObanLbbdEjpkqZLw4KcE5ht2F8ulw"/>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-primary dark:text-zinc-300 text-sm">Royal Canin Adult 2kg</p>
+                                                <p class="text-xs text-outline dark:text-zinc-500">SKU: RC-ADL-02</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-md py-4 text-sm font-semibold text-on-surface dark:text-zinc-300">₹3,750</td>
+                                    <td class="px-md py-4 text-sm text-on-surface dark:text-zinc-300">₹2,300</td>
+                                    <td class="px-md py-4">
+                                        <span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 text-xs font-bold rounded-full">38%</span>
+                                    </td>
+                                    <td class="px-md py-4 text-right">
+                                        <button onclick="openPriceModal('Royal Canin Adult 2kg', 'RC-ADL-02', 3750, 2300)" class="bg-primary text-on-primary dark:bg-zinc-800 text-xs font-semibold px-3 py-1.5 rounded-lg active:scale-95 hover:opacity-90 transition-all">Edit</button>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr class="hover:bg-surface-bright dark:hover:bg-zinc-850/50 transition-colors">
+                                    <td class="px-md py-4">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-surface-container-high dark:bg-zinc-800 flex items-center justify-center mr-3 shrink-0">
+                                                <img class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKE7NFqiQNh6XZV7qb5vjVLVem57lTPDb6t8d2xteJPsxwny2xExjYFUXjgA6-UKEMZpv5Ty-Hwt-D6TZkF44tbm20D_hS-ckFXHxrVjKnGiaSxnJngDR4pHygmV4RlEXAclJtwDBEfhvNEYynIqlvofh1pLrSlsKeb97y2_L17wPSIuLfF-woe5rxGCCCXVvv11mBYni2QUQDjsN2k6OIlsmVhR25oAGfJa0ROZY35KrrqLj-HKXW1TjwvQp9WrF0UZk-q7Ilrxo"/>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-primary dark:text-zinc-300 text-sm">Ticks &amp; Flea Spray</p>
+                                                <p class="text-xs text-outline dark:text-zinc-500">SKU: TF-SPR-250</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-md py-4 text-sm font-semibold text-on-surface dark:text-zinc-300">₹1,500</td>
+                                    <td class="px-md py-4 text-sm text-on-surface dark:text-zinc-300">₹1,150</td>
+                                    <td class="px-md py-4">
+                                        <span class="px-2 py-0.5 bg-orange-100 dark:bg-orange-950/40 text-orange-700 text-xs font-bold rounded-full">23%</span>
+                                    </td>
+                                    <td class="px-md py-4 text-right">
+                                        <button onclick="openPriceModal('Ticks & Flea Spray', 'TF-SPR-250', 1500, 1150)" class="bg-primary text-on-primary dark:bg-zinc-800 text-xs font-semibold px-3 py-1.5 rounded-lg active:scale-95 hover:opacity-90 transition-all">Edit</button>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr class="hover:bg-surface-bright dark:hover:bg-zinc-850/50 transition-colors">
+                                    <td class="px-md py-4">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-surface-container-high dark:bg-zinc-800 flex items-center justify-center mr-3 shrink-0">
+                                                <img class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADceWbzgm3sWnt3LeCgORdZYnlFPPWOmUBy39BCrueRwZIjmbHcaiHepxme0q7CUYmEaJvdyGTfGEza9ybpqe8b3UulLM25DabA1Z4f85isI5CRukYMPCgHp8cc1egt4N_dI_3FHg3wwzRT7r7Ox-P-idqhCIfHpClJ1rcYdH3dgB6RIe8LElPHfdBSyBW06Z9-5OD4ApJhSTYOB5OB04uz5wTNx8RqCi8ulx3srEXSrDhqADkp0qfCyGf4SNgne6btEoS4aToxT8"/>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-primary dark:text-zinc-300 text-sm">Orthopedic Pet Bed (L)</p>
+                                                <p class="text-xs text-outline dark:text-zinc-500">SKU: OR-BED-XL</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-md py-4 text-sm font-semibold text-on-surface dark:text-zinc-300">₹7,200</td>
+                                    <td class="px-md py-4 text-sm text-on-surface dark:text-zinc-300">₹4,200</td>
+                                    <td class="px-md py-4">
+                                        <span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 text-xs font-bold rounded-full">41%</span>
+                                    </td>
+                                    <td class="px-md py-4 text-right">
+                                        <button onclick="openPriceModal('Orthopedic Pet Bed (L)', 'OR-BED-XL', 7200, 4200)" class="bg-primary text-on-primary dark:bg-zinc-800 text-xs font-semibold px-3 py-1.5 rounded-lg active:scale-95 hover:opacity-90 transition-all">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Suggestions Card Stack -->
+            <aside class="space-y-md">
+                <div class="flex items-center gap-2 px-2">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-lg">auto_awesome</span>
+                    <h3 class="font-bold text-base text-primary dark:text-primary-fixed-dim">Smart Pricing Signals</h3>
+                </div>
+                <div class="space-y-4">
+                    <!-- High Demand Suggestion -->
+                    <div class="bg-primary text-on-primary p-md rounded-2xl shadow-lg relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined text-primary bg-primary-fixed p-1 rounded-full text-xs">trending_up</span>
+                                <span class="text-xs font-bold uppercase tracking-wider">High Demand Signal</span>
+                            </div>
+                            <p class="text-sm mb-4 leading-snug">Demand for <b>"Salmon Delights Treats"</b> is up 40% this week. Recommended target price increase: <b>+8%</b>.</p>
+                            <div class="flex gap-2">
+                                <button onclick="applyPricingSuggestion(this, 'Salmon Delights Treats', '+8%')" class="flex-1 bg-white text-primary py-2 rounded-lg text-xs font-bold hover:bg-secondary-container transition-colors">Apply Now</button>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 opacity-10">
+                            <span class="material-symbols-outlined text-8xl">bolt</span>
+                        </div>
+                    </div>
+
+                    <!-- Market competitors sync info -->
+                    <div class="p-md bg-surface-container-lowest dark:bg-zinc-900 border border-surface-container dark:border-zinc-800 rounded-2xl">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-sm">monitoring</span>
+                            <span class="text-xs font-bold text-primary dark:text-primary-fixed-dim uppercase tracking-wider">Competitor Index</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant dark:text-zinc-400 mb-3">Your average SKU boutique prices are 4.2% lower than regional rates. Aligning prices could gain up to <b>₹12,000/mo</b>.</p>
+                        <button onclick="alert('Pricing matched with local indices!')" class="w-full bg-surface-container-high dark:bg-zinc-800 text-on-surface dark:text-zinc-300 py-2 rounded-lg text-xs font-semibold hover:opacity-90 active:scale-95 transition-all">Synchronize Index</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<!-- In-page pricing adjuster modal -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition-all" id="pricingModal">
+    <div class="bg-surface-container-lowest dark:bg-zinc-900 max-w-md w-full rounded-2xl border border-surface-container dark:border-zinc-850 p-6 shadow-2xl relative">
+        <h3 class="text-lg font-bold text-primary dark:text-primary-fixed-dim mb-1" id="modalSkuName">Edit SKU Pricing</h3>
+        <p class="text-xs text-on-surface-variant dark:text-zinc-500 mb-4" id="modalSkuId">SKU: RC-ADL-02</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant dark:text-zinc-450 mb-1">Cost Price (₹)</label>
+                <input type="number" id="inputCostPrice" class="w-full rounded-lg bg-surface-container-low dark:bg-zinc-800 border-none focus:ring-primary text-sm font-semibold" disabled />
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant dark:text-zinc-450 mb-1">Selling Price (₹)</label>
+                <input type="number" id="inputSellingPrice" oninput="calculateModalMargin()" class="w-full rounded-lg bg-surface-container-low dark:bg-zinc-800 border-none focus:ring-primary text-sm font-semibold" />
+            </div>
+            <div class="bg-surface-container-low dark:bg-zinc-850 p-3 rounded-xl flex justify-between items-center text-sm">
+                <span class="text-on-surface-variant dark:text-zinc-400 text-xs font-semibold">Resulting Profit Margin:</span>
+                <span id="labelModalMargin" class="text-emerald-700 dark:text-emerald-500 font-bold text-sm">38%</span>
+            </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+            <button onclick="closePricingModal()" class="flex-1 bg-surface-container-high dark:bg-zinc-800 text-on-surface dark:text-zinc-300 py-2.5 rounded-xl text-xs font-semibold hover:opacity-90 transition-opacity">Cancel</button>
+            <button onclick="saveSkuPricing()" class="flex-1 bg-primary text-on-primary py-2.5 rounded-xl text-xs font-bold hover:bg-primary-container transition-colors">Save Adjustments</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab Toggling Logic
+    function switchTab(tabId) {
+        // Toggle tab button states
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.className = 'tab-btn border-b-2 border-transparent py-2 px-6 text-sm font-medium text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-primary-fixed-dim';
+        });
+        const activeBtn = document.getElementById(`tab-${tabId}-btn`);
+        if (activeBtn) {
+            activeBtn.className = 'tab-btn border-b-2 border-primary dark:border-primary-fixed-dim py-2 px-6 text-sm font-bold text-primary dark:text-primary-fixed-dim';
+        }
+
+        // Toggle visibility
+        document.getElementById('summaryTabContent').classList.add('hidden');
+        document.getElementById('projectionsTabContent').classList.add('hidden');
+        document.getElementById('marginsTabContent').classList.add('hidden');
+
+        document.getElementById(`${tabId}TabContent`).classList.remove('hidden');
+
+        // Animate charts if tab changes
+        if (tabId === 'projections') {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 80 * index);
+            });
+        }
+    }
+
+    // Weekly trend graph loader/animator
+    document.addEventListener('DOMContentLoaded', () => {
+        const path = document.querySelector('path');
+        if (path) {
+            const length = path.getTotalLength();
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+            path.animate([
+                { strokeDashoffset: length },
+                { strokeDashoffset: 0 }
+            ], {
+                duration: 1500,
+                easing: 'ease-out',
+                fill: 'forwards'
+            });
+        }
+
+        // In-page search implementation
+        const searchInput = document.getElementById('skuSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                document.querySelectorAll('#pricingTableBody tr').forEach(row => {
+                    const text = row.innerText.toLowerCase();
+                    row.style.display = text.includes(query) ? '' : 'none';
+                });
+            });
+        }
+    });
+
+    // Suggestion quick applicator
+    function applyPricingSuggestion(btn, item, change) {
+        alert(`Price signal applied successfully! "${item}" updated by ${change}.`);
+        btn.closest('div.bg-primary').remove();
+    }
+
+    // Pricing Adjustment Modal handlers
+    let activeModalRow = null;
+
+    function openPriceModal(name, sku, currentVal, costVal) {
+        document.getElementById('modalSkuName').innerText = name;
+        document.getElementById('modalSkuId').innerText = `SKU: ${sku}`;
+        document.getElementById('inputCostPrice').value = costVal;
+        document.getElementById('inputSellingPrice').value = currentVal;
+        
+        // Find row
+        document.querySelectorAll('#pricingTableBody tr').forEach(row => {
+            if (row.innerText.includes(sku)) {
+                activeModalRow = row;
+            }
+        });
+
+        calculateModalMargin();
+        document.getElementById('pricingModal').classList.remove('hidden');
+    }
+
+    function closePricingModal() {
+        document.getElementById('pricingModal').classList.add('hidden');
+        activeModalRow = null;
+    }
+
+    function calculateModalMargin() {
+        const cost = parseFloat(document.getElementById('inputCostPrice').value) || 0;
+        const sell = parseFloat(document.getElementById('inputSellingPrice').value) || 0;
+        if (sell <= 0) {
+            document.getElementById('labelModalMargin').innerText = '0%';
+            return;
+        }
+        const margin = Math.round(((sell - cost) / sell) * 100);
+        document.getElementById('labelModalMargin').innerText = `${margin}%`;
+    }
+
+    function saveSkuPricing() {
+        const sellPrice = parseFloat(document.getElementById('inputSellingPrice').value) || 0;
+        const costPrice = parseFloat(document.getElementById('inputCostPrice').value) || 0;
+        const margin = document.getElementById('labelModalMargin').innerText;
+
+        if (activeModalRow) {
+            // Update table cells
+            const cells = activeModalRow.querySelectorAll('td');
+            cells[1].innerText = `₹${sellPrice.toLocaleString('en-IN')}`;
+            cells[3].querySelector('span').innerText = margin;
+            
+            // Adjust margin badge color
+            const marginVal = parseInt(margin);
+            const badge = cells[3].querySelector('span');
+            if (marginVal >= 30) {
+                badge.className = 'px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 text-xs font-bold rounded-full';
+            } else {
+                badge.className = 'px-2 py-0.5 bg-orange-100 dark:bg-orange-950/40 text-orange-700 text-xs font-bold rounded-full';
+            }
+        }
+        closePricingModal();
+        alert('Pricing adjustment updated in inventory db catalog successfully!');
+    }
+</script>
+</body>
+</html>

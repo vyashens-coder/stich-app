@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 3: Verification &amp; QR Link</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#675c5c",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#827470",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#77574d",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary": "#1c3433",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "on-surface-variant": "#504441",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#a0bab7",
+                        "tertiary-fixed": "#cde8e5",
+                        "primary-container": "#5d4037",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "on-secondary-fixed": "#221a1a",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary-container": "#efdfdf",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#442a22",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-container": "#6d6262",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "outline-variant": "#d4c3be",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-indicator {
+            background: linear-gradient(90deg, #442a22 75%, #e1e3e4 75%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-background z-50 flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary">Mastering Check-ins</h1>
+</div>
+<div class="flex items-center">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-base">
+<!-- Progress Section -->
+<div class="mb-lg">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-md text-label-md text-primary">Step 3 of 4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Verification &amp; QR Link</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-[75%] h-full bg-primary transition-all duration-500"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Verification Content -->
+<div class="lg:col-span-7 space-y-md">
+<section class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(93,64,55,0.06)] border-l-4 border-primary">
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Verification Checklist</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Ensure all details are accurate before generating the final digital receipt link.</p>
+<div class="space-y-sm">
+<!-- Checklist Item 1 -->
+<label class="flex items-center p-sm bg-background rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border border-outline-variant/30">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary mr-sm" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Check Grand Total</span>
+<span class="font-caption text-caption text-on-surface-variant">Validate all line items and service taxes match.</span>
+</div>
+</label>
+<!-- Checklist Item 2 -->
+<label class="flex items-center p-sm bg-background rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border border-outline-variant/30">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary mr-sm" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Verify Pet Name</span>
+<span class="font-caption text-caption text-on-surface-variant">Ensure the patient/pet name is spelled correctly.</span>
+</div>
+</label>
+<!-- Checklist Item 3 -->
+<label class="flex items-center p-sm bg-background rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border border-outline-variant/30">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary mr-sm" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Confirm Owner Address</span>
+<span class="font-caption text-caption text-on-surface-variant">Verify the billing address for regulatory compliance.</span>
+</div>
+</label>
+</div>
+</section>
+<section class="bg-primary-container rounded-xl p-md text-on-primary-container">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]">info</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Important: Digital Receipt Only</h3>
+<p class="font-body-md text-body-md opacity-90">
+                                The QR code generated in the next step provides a direct link to the <strong>Digital PDF Receipt</strong>. It is NOT for UPI or bank transfers. Remind the pet owner that payments must be processed separately through the billing terminal.
+                            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Visual Aids / Preview -->
+<div class="lg:col-span-5 space-y-md">
+<div class="bg-surface-dim rounded-xl aspect-square flex flex-col items-center justify-center p-md relative overflow-hidden group">
+<img alt="QR Code concept" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale group-hover:scale-105 transition-transform duration-700" data-alt="A clean, minimalist high-angle shot of a digital tablet displaying a sophisticated QR code on a Cloud White desk. Soft morning sunlight filters through a window, casting gentle shadows. The surrounding environment is a professional, high-end veterinary clinic lobby with warm wood accents and pristine glass surfaces. The mood is calm, modern, and efficient, emphasizing technological precision within a warm hospitality setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABKBD6mBuoUOT85NmtLUzZE1PamaakIdkmNirkyU3stFxtfC5F9A39MtXYze5Dwzj6lIXSN8p9VA-XqH4oLI-G-sMNIK1q9Y-82DmL2akWSwHH8lDBT44cm69YqoeAd50KwZmiWHoUpP2JtBYzVOEHWNmR0iTuiOi-CCO5ApJLZQie5g44c2ISFFy7WDgLwXx7X25VwyZc3Q__NxqmAnkaxDZcEgMIjrnyI6C6-T-okSMCfN6oozJUI-WkXYodlHuRjVOMQ-OzVKs"/>
+<div class="z-10 bg-surface-container-lowest p-lg rounded-xl shadow-lg border-2 border-primary/10 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[64px] mb-sm">qr_code_2</span>
+<div class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-caption font-label-md mb-md">
+                            PREVIEW: PDF LINK
+                        </div>
+<p class="font-label-md text-label-md text-primary max-w-[200px]">
+                            "Scan to download your pet's medical receipt"
+                        </p>
+</div>
+</div>
+<div class="bg-secondary-fixed rounded-xl p-md flex flex-col gap-sm">
+<div class="flex items-center gap-sm text-on-secondary-fixed">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-label-md text-label-md">Accuracy Guarantee</span>
+</div>
+<p class="font-caption text-caption text-on-secondary-fixed-variant">
+                        Once verified, the system locks the bill. Any further edits will require manager override and a new QR generation.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="mt-xl mb-xl flex flex-col md:flex-row gap-md justify-between items-center">
+<button class="w-full md:w-auto px-lg py-sm font-label-md text-label-md text-primary border border-primary rounded-lg hover:bg-primary/5 transition-colors">
+                Back to Details
+            </button>
+<button class="w-full md:w-auto px-xl py-sm font-label-md text-label-md bg-primary text-on-primary rounded-lg shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_10}}'">
+                Generate QR Link
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] px-2 pb-safe md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-md text-[10px] mt-1">Greeting</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="font-label-md text-[10px] mt-1">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">bedroom_child</span>
+<span class="font-label-md text-[10px] mt-1">Room</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-[10px] mt-1">Review</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for checklist
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const label = this.closest('label');
+                if (this.checked) {
+                    label.classList.add('bg-primary/5', 'border-primary/50');
+                } else {
+                    label.classList.remove('bg-primary/5', 'border-primary/50');
+                }
+            });
+        });
+    </script>
+</body></html>

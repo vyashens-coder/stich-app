@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wellness &amp; Mood Training</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#efdfdf",
+                    "on-surface-variant": "#504441",
+                    "tertiary": "#1c3433",
+                    "surface-tint": "#77574d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#d4c3be",
+                    "inverse-primary": "#e7bdb1",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "tertiary-fixed": "#cde8e5",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary": "#ffffff",
+                    "primary": "#442a22",
+                    "on-secondary-container": "#6d6262",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#675c5c",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#5d4037",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "on-tertiary-container": "#a0bab7",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#ffdbd0",
+                    "on-primary-container": "#d4ada1",
+                    "on-background": "#191c1d",
+                    "outline": "#827470",
+                    "tertiary-container": "#334b49",
+                    "background": "#f8f9fa",
+                    "secondary-fixed-dim": "#d2c3c3",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-secondary-fixed": "#221a1a",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#efdfdf",
+                    "on-secondary-fixed-variant": "#4e4445",
+                    "on-primary-fixed": "#2c160e",
+                    "surface": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .paw-pattern {
+            background-color: #f8f9fa;
+            background-image: url("https://www.transparenttextures.com/patterns/paws.png");
+            background-opacity: 0.05;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #442a22;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0px 4px 10px rgba(93, 64, 55, 0.2);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #efdfdf;
+            border-radius: 4px;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Anchor (Manual Implementation based on JSON for Step Logic) -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-on-background flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform rounded-full p-2 hover:bg-primary/10">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">Wellness &amp; Mood</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">STEP 3 / 4</span>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="min-h-screen pb-32">
+<!-- Hero Section with Subtle Pattern -->
+<section class="paw-pattern py-lg md:py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-low border-b border-surface-variant/30 relative overflow-hidden">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-md">
+<div class="flex-1 space-y-4">
+<span class="font-label-md text-label-md text-primary tracking-widest uppercase">Care &amp; Logging Module</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Mastering Check-ins</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        A pet's emotional well-being is as vital as their physical health. Learn to observe the subtle cues that define their temperament.
+                    </p>
+</div>
+<div class="hidden md:block w-72 h-72 rounded-2xl overflow-hidden shadow-xl rotate-3 bg-white p-2">
+<img alt="Caring interaction with pet" class="w-full h-full object-cover rounded-xl" data-alt="A warm, brightly lit close-up of a professional pet caregiver gently stroking a calm golden retriever in a modern, cloud-white studio setting. The lighting is soft and high-key, creating an atmosphere of trust and serene clarity. The caregiver wears a dark brown professional uniform, harmonizing with the brand's primary color palette. The composition is clean and editorial-grade, emphasizing emotional resonance and care quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe0dC8m983ZPF1j9-qSR_6Tb0FE64X6QUFalxtGSWUEMK7dKhaGW4c01ugi5YTXsuGUgGbHniBq1B6ah6dfKahdNnPNMvAopjv4_lX1OoTFL9QMemoqapVmFpoxrlFdrtId4qRPUQzNI6pjw8R3R_7gxP9B1_1QoJBNUH09KpLC8pDrTrOPlXDCJ3_4h8lgKJCwXkHU1PY00z4ahC5DjzrlD0k4LjCugHimoRDt8RT7NN8P7h_KdSIYOXoaCm5JhSFLfpye242ET8"/>
+</div>
+</div>
+</section>
+<!-- Training Content Bento Grid -->
+<div class="px-margin-mobile md:px-margin-desktop mt-lg">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Mood Tracker Interactive Card -->
+<div class="md:col-span-7 bg-white p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.01] transition-transform duration-300">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary p-2 bg-secondary-container rounded-lg">mood</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Mood Tracking</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Use the interactive scale to gauge a pet's daily temperament. Frequent logs help identify shifts in baseline behavior.
+                    </p>
+<div class="space-y-10 px-4 py-6 bg-surface-container-low rounded-lg border border-surface-variant/20">
+<div class="relative pt-2">
+<input class="w-full" id="moodSlider" max="100" min="0" type="range" value="75"/>
+<div class="flex justify-between mt-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-1">sentiment_dissatisfied</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Anxious</p>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-1">sentiment_neutral</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Neutral</p>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-primary mb-1">sentiment_very_satisfied</span>
+<p class="font-label-md text-label-md text-primary">Playful</p>
+</div>
+</div>
+</div>
+<div class="text-center p-3 rounded-lg bg-primary-container/10 border border-primary-container/20" id="moodFeedback">
+<p class="font-label-md text-label-md text-primary font-bold">Current Log: Highly Energetic &amp; Playful</p>
+</div>
+</div>
+</div>
+<!-- Checklist Card -->
+<div class="md:col-span-5 bg-primary-container text-white p-md rounded-xl shadow-lg relative overflow-hidden">
+<!-- Subtle background paw -->
+<span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[200px] opacity-10 rotate-12">pets</span>
+<h3 class="font-headline-sm text-headline-sm mb-6 relative z-10">Daily Wellness Log</h3>
+<ul class="space-y-4 relative z-10">
+<li class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-fixed-dim flex items-center justify-center group-hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary hidden check-icon">check</span>
+</div>
+<span class="font-body-md text-body-md">Observe social energy</span>
+</li>
+<li class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-fixed-dim flex items-center justify-center group-hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary hidden check-icon">check</span>
+</div>
+<span class="font-body-md text-body-md">Track hydration levels</span>
+</li>
+<li class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-fixed-dim flex items-center justify-center group-hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary hidden check-icon">check</span>
+</div>
+<span class="font-body-md text-body-md">Log outdoor &amp; active time</span>
+</li>
+<li class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-fixed-dim flex items-center justify-center group-hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary hidden check-icon">check</span>
+</div>
+<span class="font-body-md text-body-md">Note any unusual behaviors</span>
+</li>
+</ul>
+<div class="mt-xl">
+<button class="w-full bg-secondary-fixed text-primary py-3 rounded-lg font-label-md text-label-md hover:bg-white transition-colors active:scale-95 duration-200" onclick="window.location.href='{{DATA:SCREEN:SCREEN_94}}'">
+                            COMPLETE STEP 3
+                        </button>
+</div>
+</div>
+<!-- Guidance Section -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-sm bg-surface-container rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Visual Cues</h4>
+<p class="font-caption text-caption text-on-surface-variant">Look for ear positioning, tail movement, and vocalizations.</p>
+</div>
+</div>
+<div class="p-sm bg-surface-container rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Detailed Notes</h4>
+<p class="font-caption text-caption text-on-surface-variant">Always specify if changes occur after feeding or exercise.</p>
+</div>
+</div>
+<div class="p-sm bg-surface-container rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Health Safety</h4>
+<p class="font-caption text-caption text-on-surface-variant">Rapid mood swings should be reported to the on-site vet.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Implementation from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl">
+<!-- Destination: Greeting -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-md text-label-md">Greeting</span>
+</a>
+<!-- Destination: Documents -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<!-- Destination: Room (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bedroom_child</span>
+<span class="font-label-md text-label-md">Room</span>
+</a>
+<!-- Destination: Review -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Review</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for checklist
+        document.querySelectorAll('li.group').forEach(item => {
+            item.addEventListener('click', () => {
+                const icon = item.querySelector('.check-icon');
+                const box = item.querySelector('div');
+                if (icon.classList.contains('hidden')) {
+                    icon.classList.remove('hidden');
+                    box.classList.add('bg-primary-fixed-dim');
+                } else {
+                    icon.classList.add('hidden');
+                    box.classList.remove('bg-primary-fixed-dim');
+                }
+            });
+        });
+
+        // Mood Slider interaction
+        const slider = document.getElementById('moodSlider');
+        const feedback = document.getElementById('moodFeedback');
+        
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let label = "";
+            if (val < 25) label = "Anxious & Hesitant";
+            else if (val < 50) label = "Quiet but Observant";
+            else if (val < 75) label = "Relaxed & Comfortable";
+            else label = "Highly Energetic & Playful";
+            
+            feedback.innerHTML = `<p class="font-label-md text-label-md text-primary font-bold">Current Log: ${label}</p>`;
+        });
+    </script>
+</body></html>

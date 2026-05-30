@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 4: Profile Activation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .success-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9fa",
+                      "background": "#f8f9fa",
+                      "secondary-container": "#efdfdf",
+                      "on-tertiary-container": "#a0bab7",
+                      "tertiary": "#1c3433",
+                      "surface-dim": "#d9dadb",
+                      "on-surface-variant": "#504441",
+                      "on-secondary-container": "#6d6262",
+                      "tertiary-fixed": "#cde8e5",
+                      "primary": "#442a22",
+                      "on-secondary-fixed-variant": "#4e4445",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191c1d",
+                      "surface-variant": "#e1e3e4",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#e7bdb1",
+                      "on-secondary-fixed": "#221a1a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface": "#191c1d",
+                      "on-primary-container": "#d4ada1",
+                      "surface-tint": "#77574d",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "outline": "#827470",
+                      "inverse-primary": "#e7bdb1",
+                      "tertiary-container": "#334b49",
+                      "surface": "#f8f9fa",
+                      "primary-fixed": "#ffdbd0",
+                      "secondary-fixed": "#efdfdf",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#2c160e",
+                      "surface-container-low": "#f3f4f5",
+                      "secondary-fixed-dim": "#d2c3c3",
+                      "primary-container": "#5d4037",
+                      "on-primary-fixed-variant": "#5d4037",
+                      "surface-container": "#edeeef",
+                      "on-tertiary-fixed-variant": "#334b49",
+                      "secondary": "#675c5c",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#b1ccc9",
+                      "on-tertiary-fixed": "#061f1e",
+                      "outline-variant": "#d4c3be",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#2e3132"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "xl": "80px",
+                      "base": "8px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "lg": "48px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "caption": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen pb-24">
+<!-- Top Navigation Shell -->
+<header class="w-full top-0 sticky z-40 bg-background flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-all active:scale-90">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary">Mastering Check-ins</h1>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-all active:scale-90">
+<span class="material-symbols-outlined text-primary" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+<!-- Progress Indicator -->
+<div class="mb-10">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Step 4 of 4</span>
+<span class="font-label-md text-label-md text-primary font-bold">100% Complete</span>
+</div>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-full transition-all duration-1000 ease-out" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Header Section -->
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Step 4: Profile Activation</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Review and launch. A complete profile triggers a welcome message to the owner and syncs the pet's data across all staff devices instantly.
+            </p>
+</div>
+<!-- Content Grid: Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-xl">
+<!-- Success Card (Left Column) -->
+<div class="lg:col-span-7">
+<div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] p-8 relative overflow-hidden h-full flex flex-col justify-center">
+<div class="absolute top-0 right-0 p-6 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="verified">verified</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-secondary-container rounded-full flex items-center justify-center mb-6 success-pulse">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Profile Complete</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-sm">
+                            Bella's digital record is fully validated and ready for the ecosystem.
+                        </p>
+<!-- Mini Preview List -->
+<div class="w-full space-y-4 text-left border-t border-surface-cool-grey pt-8">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Health Clearances</p>
+<p class="font-caption text-caption text-on-surface-variant">Validated &amp; Uploaded</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Staff Visibility</p>
+<p class="font-caption text-caption text-on-surface-variant">Instant Sync Active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Preview (Right Column) -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Phone Mockup Frame -->
+<div class="bg-surface-container-highest rounded-[2.5rem] p-4 shadow-xl border-4 border-on-surface-variant/10 aspect-[9/16] max-w-[320px] mx-auto lg:ml-auto">
+<div class="bg-black rounded-[2rem] h-full overflow-hidden relative">
+<!-- Screen Image -->
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A high-end, modern smartphone screen displaying a WhatsApp conversation. The interface is clean and minimalist, showing a welcome message for a pet boarding service. Soft morning light reflects off the glass screen, creating a realistic, premium aesthetic. The background behind the phone is a soft-focus Cloud White studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Z9sokW6qVbh_mJcMpCqIBadon23dxyHhrd5Ozhsq2dVaG_hGQA0M1EECKQTkCOhwIs0DxEujgOZfOHb66OfZ0fDdUO4251ItJq4ZJiVciLOdXeaSDpbW79XssPGrKsO_CBp56h5H3PhIXrA6lVS8d-wgLYidQ2tqxr1sNZRd4O09UsZKnrJVyeDYOSvDhYmCDyA4PRONg7khl3YubOzLUyno49ZH3AESPAHILTU0S85LX_msw7KNfJCYj40bQVVCKKnV2SP-D7Q"/>
+<!-- Notification Overlay -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[90%] glass-effect p-4 rounded-2xl shadow-lg border border-white/50">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 bg-[#25D366] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="chat">chat</span>
+</div>
+<span class="font-caption text-caption font-bold text-gray-800">WhatsApp</span>
+</div>
+<span class="font-caption text-caption text-gray-500">now</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold text-gray-900 mb-1">Paws &amp; Palms Resort</h4>
+<p class="font-caption text-caption text-gray-700 leading-tight">
+                                Hi Sarah! Bella is all checked in. You can now view her daily logs in your portal. 🐾
+                            </p>
+</div>
+<!-- Interface Labels -->
+<div class="absolute bottom-10 left-0 w-full text-center">
+<div class="inline-block px-4 py-2 bg-white/20 backdrop-blur-md rounded-full border border-white/10">
+<span class="font-label-md text-label-md text-white">Owner Notification Preview</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 bg-secondary-container/30 rounded-xl border border-secondary-container">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            This message will be sent automatically as soon as you tap 'Complete Onboarding'.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 py-12 border-t border-surface-variant">
+<button class="w-full md:w-auto px-12 py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20" onclick="completeOnboarding()">
+                Complete Onboarding
+            </button>
+<button class="w-full md:w-auto px-12 py-4 bg-transparent border border-outline text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-colors" onclick="prevStep()">
+                Back to Personality
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Always Visible on this Step) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors cursor-pointer" onclick="window.parent.loadScreen('new_onboarding_digital_registration_with_back')">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md mt-1">Registration</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors cursor-pointer" onclick="window.parent.loadScreen('new_onboarding_vitals_health')">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-md text-label-md mt-1">Vitals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors cursor-pointer" onclick="prevStep()">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md mt-1">Personality</span>
+</div>
+<!-- Active Tab: Activation -->
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md mt-1">Activation</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction: Update progress bar on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.querySelector('.bg-primary.h-full');
+            progressBar.style.width = '100%';
+        });
+
+        function completeOnboarding() {
+            if (window.parent && typeof window.parent.loadScreen === 'function') {
+                window.parent.loadScreen('paw_ai_daily_briefing_4');
+                if (typeof window.parent.showNotification === 'function') {
+                    window.parent.showNotification('Pet Onboarding Completed Successfully!', 'success');
+                }
+            } else {
+                window.location.href = '../paw_ai_daily_briefing_4/code.html';
+            }
+        }
+
+        function prevStep() {
+            if (window.parent && typeof window.parent.loadScreen === 'function') {
+                window.parent.loadScreen('new_onboarding_personality_profile');
+            } else {
+                window.location.href = '../new_onboarding_personality_profile/code.html';
+            }
+        }
+    </script>
+</body></html>

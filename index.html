@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Paw World - Integrated Stitch OS Shell</title>
+  
+  <!-- Font Setup -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #5D4037;
+      --primary-dark: #2C160E;
+      --primary-light: #FFDBD0;
+      --bg-cream: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-hover: #F3F4F5;
+      --text-main: #191C1D;
+      --text-secondary: #504441;
+      --border-color: #EDEEEF;
+      --shadow-card: 0 10px 30px rgba(93, 64, 55, 0.04);
+      --shadow-lg: 0 16px 40px rgba(93, 64, 55, 0.08);
+      --font-ui: 'Plus Jakarta Sans', sans-serif;
+      
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg-cream: #09090B;
+      --surface: #18181B;
+      --surface-hover: #27272A;
+      --text-main: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --border-color: #27272A;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      
+      /* Premium Paw pattern watermark */
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm6.5 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-13 0c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM20 10c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5z' fill='%235d4037' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .app-container {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 320px;
+      background-color: var(--surface);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 100;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 24px;
+    }
+
+    .sidebar-menu-wrapper {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .sidebar-menu-wrapper::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-menu-wrapper::-webkit-scrollbar-thumb {
+      background-color: rgba(93, 64, 55, 0.15);
+      border-radius: 4px;
+    }
+
+    .menu-header {
+      padding: 16px 16px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      opacity: 0.9;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-left: 12px;
+      margin-right: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-main);
+      transform: translateX(4px);
+    }
+
+    .menu-item.active {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .menu-item i {
+      font-size: 16px;
+      width: 18px;
+      text-align: center;
+    }
+
+    /* Collapsible Group */
+    details {
+      margin-bottom: 4px;
+    }
+
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      outline: none;
+    }
+
+    details summary:hover {
+      background-color: var(--surface-hover);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: '\f107';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 11px;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .explorer-list {
+      padding: 4px 0 4px 12px;
+      border-left: 1px dashed var(--border-color);
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .explorer-item {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 8px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .explorer-item:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-main);
+      padding-left: 16px;
+    }
+
+    .explorer-item.active {
+      background-color: rgba(93, 64, 55, 0.08);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .user-role {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Main Content Wrapper */
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Sticky Top Header */
+    .top-bar {
+      height: 70px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 90;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Viewport Size Controls */
+    .viewport-controls {
+      display: flex;
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-color);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .viewport-btn {
+      background: none;
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .viewport-btn.active {
+      background-color: var(--surface);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-btn {
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    /* Interactive Viewport Frame */
+    .viewport-container {
+      flex-grow: 1;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .viewport-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .viewport-frame.phone {
+      width: 412px;
+      height: 844px;
+      max-height: calc(100vh - 120px);
+      border-radius: 36px;
+      border: 10px solid #2C160E;
+    }
+
+    .viewport-frame.tablet {
+      width: 768px;
+      height: 1024px;
+      max-height: calc(100vh - 120px);
+      border-radius: 28px;
+      border: 12px solid #2C160E;
+    }
+
+    .viewport-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: var(--bg-cream);
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      height: 65px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-color);
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 4px;
+      cursor: pointer;
+      height: 100%;
+      width: 60px;
+    }
+
+    .bottom-nav-item.active {
+      color: var(--primary);
+    }
+
+    .bottom-nav-item i {
+      font-size: 20px;
+    }
+
+    /* AI Assistant sliding drawer */
+    .ai-assistant-drawer {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 360px;
+      height: 100%;
+      background-color: var(--surface);
+      box-shadow: var(--shadow-lg);
+      border-left: 1px solid var(--border-color);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ai-assistant-drawer.open {
+      right: 0;
+    }
+
+    .ai-drawer-header {
+      padding: 20px;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-drawer-title {
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .ai-drawer-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .ai-drawer-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background-color: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-message {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 85%;
+    }
+
+    .ai-message.system {
+      background-color: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      align-self: flex-start;
+    }
+
+    .ai-message.user {
+      background-color: var(--primary);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .ai-message.assistant {
+      background-color: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .ai-drawer-input-row {
+      padding: 12px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-drawer-input-row input {
+      flex-grow: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+    }
+
+    .ai-drawer-input-row input:focus {
+      border-color: var(--primary);
+    }
+
+    .ai-drawer-send-btn, .ai-drawer-mic-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .ai-drawer-mic-btn {
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .ai-drawer-mic-btn.mic-pulse {
+      background-color: #EF4444;
+      color: white;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .floating-ai-badge {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      box-shadow: 0 6px 20px rgba(93, 64, 55, 0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      z-index: 150;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .floating-ai-badge:hover {
+      transform: scale(1.1);
+    }
+
+    /* Training Academy Drawer */
+    .academy-drawer {
+      position: fixed;
+      bottom: -320px;
+      left: 0;
+      width: 100%;
+      height: 300px;
+      background-color: var(--surface);
+      box-shadow: 0 -8px 32px rgba(93, 64, 55, 0.08);
+      border-top: 2px solid var(--primary);
+      z-index: 180;
+      display: flex;
+      flex-direction: column;
+      transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .academy-drawer.open {
+      bottom: 0;
+    }
+
+    .academy-header {
+      padding: 14px 24px;
+      background-color: var(--surface-hover);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .academy-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .academy-badge {
+      background-color: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .academy-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .academy-close-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .academy-body {
+      flex-grow: 1;
+      padding: 20px 24px;
+      display: flex;
+      gap: 24px;
+    }
+
+    .academy-info-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .academy-step-title {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .academy-step-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .academy-nav-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .academy-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .academy-btn.secondary {
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .academy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(93, 64, 55, 0.15);
+    }
+
+    .academy-steps-list {
+      width: 320px;
+      border-left: 1px solid var(--border-color);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-indicator:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .step-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .step-indicator.completed .step-dot {
+      background-color: #10B981;
+      border-color: #10B981;
+      color: white;
+    }
+
+    .step-indicator.active .step-dot {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .step-indicator.active .step-label {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Database state floating inspector */
+    .db-inspector {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .db-inspector.minimized {
+      opacity: 0.3;
+    }
+
+    .db-inspector:hover {
+      opacity: 1;
+    }
+
+    .db-badge {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .db-stat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Lock Screen Simulation */
+    .lock-screen-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(44, 22, 14, 0.96);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lock-screen-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lock-avatar-grid {
+      display: grid;
+      grid-template-cols: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+      max-width: 400px;
+    }
+
+    .lock-profile-card {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .lock-profile-card:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: absolute;
+        left: -320px;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .menu-toggle-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar {
+        padding: 0 16px;
+      }
+
+      .viewport-container {
+        padding: 0;
+      }
+
+      .viewport-frame {
+        border-radius: 0;
+        border: none !important;
+      }
+
+      .bottom-nav {
+        display: flex;
+      }
+
+      .db-inspector, .floating-ai-badge {
+        display: none;
+      }
+
+      .ai-assistant-drawer {
+        width: 100%;
+        right: -100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen Overlay -->
+  <div id="lock-screen" class="lock-screen-overlay">
+    <div style="font-size: 64px;">🐾</div>
+    <h1 style="font-size: 32px; font-weight: 800; margin-top: 10px;">Paw World</h1>
+    <p style="color: var(--text-secondary); margin-top: 6px;">Secure Prototype POS Login</p>
+    
+    <div class="lock-avatar-grid">
+      <div class="lock-profile-card" onclick="unlock('owner')">
+        <div class="avatar" style="background-color: #E28743;">G</div>
+        <div style="font-size: 13px; font-weight: 700;">Gulshan</div>
+        <div style="font-size: 10px; color: var(--text-secondary);">Owner</div>
+      </div>
+      <div class="lock-profile-card" onclick="unlock('counter')">
+        <div class="avatar" style="background-color: #76B5C5;">K</div>
+        <div style="font-size: 13px; font-weight: 700;">Khushbu</div>
+        <div style="font-size: 10px; color: var(--text-secondary);">Counter</div>
+      </div>
+      <div class="lock-profile-card" onclick="unlock('operations')">
+        <div class="avatar" style="background-color: #873E23;">A</div>
+        <div style="font-size: 13px; font-weight: 700;">Ashok</div>
+        <div style="font-size: 10px; color: var(--text-secondary);">Operations</div>
+      </div>
+      <div class="lock-profile-card" onclick="unlock('kennel')">
+        <div class="avatar" style="background-color: #1E3F66;">M</div>
+        <div style="font-size: 13px; font-weight: 700;">Madan</div>
+        <div style="font-size: 10px; color: var(--text-secondary);">Kennel</div>
+      </div>
+      <div class="lock-profile-card" onclick="unlock('medical')">
+        <div class="avatar" style="background-color: #E05353;">P</div>
+        <div style="font-size: 13px; font-weight: 700;">Parmesh</div>
+        <div style="font-size: 10px; color: var(--text-secondary);">Medical</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">
+          <i class="fas fa-paw"></i> Paw World
+        </span>
+      </div>
+      
+      <!-- Scrollable Menus grouped in Consolidated Core Hubs -->
+      <div class="sidebar-menu-wrapper">
+        <nav>
+          
+          <!-- Daily Operations -->
+          <div class="menu-header">Daily Operations</div>
+          <div class="menu-item active" onclick="loadScreen('paw_ai_daily_briefing_4')">
+            <i class="fas fa-th-large"></i> <span>Dashboard Briefing</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('task_center_branded')">
+            <i class="fas fa-tasks"></i> <span>Power World Task Centers & Alerts</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('hostel_occupancy_branded')">
+            <i class="fas fa-hotel"></i> <span>Hostel Boarding Map</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('daily_journal')">
+            <i class="fas fa-book"></i> <span>Daily Journal & Care Log</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('communication_center')">
+            <i class="fas fa-comments"></i> <span>Communication Inbox</span>
+          </div>
+
+          <!-- Management & POS -->
+          <div class="menu-header">Management & POS</div>
+          <div class="menu-item" onclick="loadScreen('pet_profile_branded')">
+            <i class="fas fa-dog"></i> <span>Pet Registry & Dossiers</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('pet_parent_onboarding_4')">
+            <i class="fas fa-user-plus"></i> <span>Customer Onboarding</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('generating_receipts_sales_entry_with_back')">
+            <i class="fas fa-shopping-basket"></i> <span>Point of Sale Register</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('inventory_dashboard')">
+            <i class="fas fa-warehouse"></i> <span>Inventory Management</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('suppliers')">
+            <i class="fas fa-truck-moving"></i> <span>Suppliers Ledger</span>
+          </div>
+
+          <!-- Administration (Gulshan Only) -->
+          <div class="menu-header">Administration</div>
+          <div class="menu-item" onclick="loadScreen('sales_performance_dashboard')">
+            <i class="fas fa-chart-line"></i> <span>Business Analytics</span>
+          </div>
+          <div class="menu-item" onclick="loadScreen('staff_performance')">
+            <i class="fas fa-user-check"></i> <span>Staff Registry & Logs</span>
+          </div>
+
+          <!-- Training Academy -->
+          <div class="menu-header">Training Academy</div>
+          <div class="menu-item" onclick="startAcademy()">
+            <i class="fas fa-graduation-cap"></i> <span style="font-weight: 700; color: var(--primary);">Start Academy Course</span>
+          </div>
+
+          <div style="height: 10px;"></div>
+
+      <!-- Footer User profile details --><!-- Footer User profile details -->
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar" id="sidebar-avatar">G</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebar-user-name">Gulshan</span>
+            <span class="user-role" id="sidebar-user-role">Owner</span>
+          </div>
+        </div>
+        <button class="action-btn" style="margin-left: auto;" onclick="lockPOS()" title="Lock POS Screen">
+          <i class="fas fa-lock"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content wrapper frame -->
+    <main class="main-content">
+      
+      <!-- Top sticky Header bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-toggle-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+          
+          <div class="viewport-controls">
+            <button class="viewport-btn active" id="vp-full" onclick="setViewportSize('full')">
+              <i class="fas fa-expand"></i> Full Screen
+            </button>
+            <button class="viewport-btn" id="vp-tablet" onclick="setViewportSize('tablet')">
+              <i class="fas fa-tablet-alt"></i> Tablet
+            </button>
+            <button class="viewport-btn" id="vp-phone" onclick="setViewportSize('phone')">
+              <i class="fas fa-mobile-alt"></i> Mobile
+            </button>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="action-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon" id="theme-icon"></i>
+          </button>
+          <button class="action-btn" onclick="loadScreen('paw_ai_daily_briefing_4')" title="Home Dashboard">
+            <i class="fas fa-home"></i>
+          </button>
+          <button class="action-btn" onclick="toggleAIDrawer()" title="PawAI Assistant Console">
+            <i class="fas fa-dog" style="color: var(--primary);"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Viewport Frame panel -->
+      <div class="viewport-container">
+        <div class="viewport-frame" id="viewport-frame">
+          <iframe id="app-viewport" src="paw_ai_daily_briefing_4/code.html"></iframe>
+        </div>
+      </div>
+
+      <!-- Database Statistics Inspector -->
+      <div class="db-inspector" id="db-inspector">
+        <div class="db-badge"><i class="fas fa-database"></i> PAWDB</div>
+        <div class="db-stat" id="db-stat-tasks">Tasks: 0</div>
+        <div class="db-stat" id="db-stat-stays">Stays: 0</div>
+        <div class="db-stat" id="db-stat-sales">Sales: 0</div>
+        <button style="background: none; border: none; cursor: pointer; color: var(--primary); font-size: 14px;" onclick="refreshDbStats()" title="Refresh DB Values">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a class="bottom-nav-item active" onclick="loadScreen('paw_ai_daily_briefing_4')">
+          <i class="fas fa-th-large"></i>
+          <span>Home</span>
+        </a>
+        <a class="bottom-nav-item" onclick="loadScreen('task_center_branded')">
+          <i class="fas fa-tasks"></i>
+          <span>Tasks</span>
+        </a>
+        <a class="bottom-nav-item" onclick="loadScreen('hostel_occupancy_branded')">
+          <i class="fas fa-hotel"></i>
+          <span>Hostel</span>
+        </a>
+        <a class="bottom-nav-item" onclick="toggleAIDrawer()">
+          <i class="fas fa-dog"></i>
+          <span>PawAI</span>
+        </a>
+        <a class="bottom-nav-item" onclick="startAcademy()">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Academy</span>
+        </a>
+      </nav>
+
+    </main>
+
+    <!-- AI Chat Drawer -->
+    <div class="ai-assistant-drawer" id="ai-assistant-drawer">
+      <div class="ai-drawer-header">
+        <span class="ai-drawer-title"><i class="fas fa-dog"></i> PawAI Assistant</span>
+        <button class="ai-drawer-close" onclick="toggleAIDrawer()">&times;</button>
+      </div>
+      <div class="ai-drawer-messages" id="ai-drawer-messages">
+        <div class="ai-message system">
+          Welcome to the **Paw World Stitch Console**! 🐾 I am your **PawAI Robo-Dog** assistant. You can speak or type operational instructions in English, Hindi, or Hinglish.
+          <br><br>
+          Examples:
+          <ul>
+            <li>*“Sold Drools 3kg cash for 2000 rupees”* (English)</li>
+            <li>*“Sheru (GSD) ko Madan ke under check-in karo”* (Hinglish)</li>
+            <li>*“अशोक को फ़ीड कैनल का कार्य सौंपें”* (Hindi)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-drawer-input-row">
+        <input type="text" id="ai-drawer-input" placeholder="Type instructions here..." onkeypress="handleAIDrawerKey(event)">
+        <button class="ai-drawer-mic-btn" id="ai-drawer-mic-btn" onclick="startVoiceInput()" title="Voice Input"><i class="fas fa-microphone"></i></button>
+        <button class="ai-drawer-send-btn" onclick="sendAIDrawerMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- Academy Course Drawer -->
+    <div class="academy-drawer" id="academy-drawer">
+      <div class="academy-header">
+        <div class="academy-title-row">
+          <span class="academy-badge">Staff Training Academy</span>
+          <span class="academy-title" id="academy-title">Module 1: Mastering Check-ins</span>
+        </div>
+        <button class="academy-close-btn" onclick="closeAcademy()">&times;</button>
+      </div>
+      <div class="academy-body">
+        <div class="academy-info-card">
+          <div>
+            <div class="academy-step-title" id="academy-step-title">1. Warm Greeting</div>
+            <div class="academy-step-desc" id="academy-step-desc">Review the check-in queue, greet the customer, and prepare the suite details. Make sure client contact is verified.</div>
+          </div>
+          <div class="academy-nav-controls">
+            <button class="academy-btn secondary" onclick="academyPrevStep()"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="academy-btn" onclick="academyNextStep()">Next Step <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        
+        <div class="academy-steps-list" id="academy-steps-list">
+          <!-- Step items loaded dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating AI Trigger (Desktop Only) -->
+    <button class="floating-ai-badge" onclick="toggleAIDrawer()">
+      <i class="fas fa-dog"></i>
+    </button>
+
+  </div>
+
+  <!-- Replicate core scripts -->
+  <script src="js/images.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="shell.js"></script>
+
+</body>
+</html>

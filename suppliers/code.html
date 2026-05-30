@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Suppliers Ledger & Charts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#442a22",
+            "primary-container": "#5d4037",
+            "on-primary-container": "#d4ada1",
+            "secondary-container": "#efdfdf",
+            "on-secondary-container": "#6d6262",
+            "background": "#f8f9fa",
+            "surface": "#f8f9fa",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "surface-container-high": "#e7e8e9",
+            "outline": "#827470"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .paw-pattern {
+      background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      opacity: 0.03;
+    }
+    .tab-btn.active {
+      background-color: #5d4037;
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+  <!-- Top Header bar -->
+  <header class="bg-surface-container-lowest sticky top-0 z-40 border-b flex justify-between items-center w-full px-6 py-4" style="border-color: #e7e8e9;">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+        <span class="material-symbols-outlined text-white text-2xl">local_shipping</span>
+      </div>
+      <div>
+        <h1 class="text-base font-bold text-primary leading-tight">Suppliers Manager</h1>
+        <p class="text-xs text-secondary">Manage Vendor Accounts & Procurement</p>
+      </div>
+    </div>
+    
+    <!-- Verified Badge -->
+    <span class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider bg-amber-100 text-amber-800">Procurement</span>
+  </header>
+
+  <!-- Sub-navigation Tabs -->
+  <div class="px-6 py-3 border-b flex gap-2 bg-surface-container-lowest" style="border-color: #e7e8e9;">
+    <button id="tab-ledger-btn" class="tab-btn active px-4 py-2 text-xs font-bold rounded-full text-secondary bg-surface-container-high" onclick="switchTab('ledger')">Ledger List</button>
+    <button id="tab-charts-btn" class="tab-btn px-4 py-2 text-xs font-bold rounded-full text-secondary hover:bg-surface-container-low" onclick="switchTab('charts')">Supplier Charts</button>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto px-6 mt-6">
+
+    <!-- ==================== TAB 1: LEDGER LIST ==================== -->
+    <div id="ledgerTabContent" class="space-y-6">
+      
+      <!-- Live Ledger Viewport (Target for shell.js) -->
+      <main class="space-y-4">
+        <!-- shell.js will sync and dynamically write supplier ledger entries here -->
+        <div class="text-center py-12 bg-white rounded-2xl border">
+          <span class="material-symbols-outlined text-4xl text-secondary animate-spin">sync</span>
+          <p class="text-xs text-secondary mt-2">Loading supplier ledger accounts...</p>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- ==================== TAB 2: SUPPLIER CHARTS ==================== -->
+    <div id="chartsTabContent" class="space-y-6 hidden">
+      
+      <!-- Stats Summary row -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border shadow-sm flex flex-col justify-between">
+          <span class="text-xs text-outline uppercase tracking-wider font-semibold">Total Partners</span>
+          <p class="text-3xl font-extrabold text-primary mt-2">14 Vendors</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border shadow-sm flex flex-col justify-between">
+          <span class="text-xs text-outline uppercase tracking-wider font-semibold">Active Reorders</span>
+          <p class="text-3xl font-extrabold text-primary mt-2">3 Shipments</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border shadow-sm flex flex-col justify-between">
+          <span class="text-xs text-outline uppercase tracking-wider font-semibold">Monthly Spend</span>
+          <p class="text-3xl font-extrabold text-primary mt-2">₹1,02,450</p>
+        </div>
+      </div>
+
+      <!-- Active Shipment Highlight Card -->
+      <div class="bg-primary-container text-on-primary-container p-6 rounded-2xl relative overflow-hidden shadow">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-primary rounded-full -translate-y-1/2 translate-x-1/2 opacity-25"></div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 z-10 relative">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl text-white">inventory_2</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-base text-white">Purely Organic Snacks Ltd</h3>
+              <p class="text-xs text-white/80 mt-0.5">Order #PO-99281 • ETA: June 04</p>
+            </div>
+          </div>
+          <button onclick="showToast('Tracking shipment #PO-99281...')" class="bg-white text-primary text-xs font-bold px-4 py-2 rounded-xl hover:bg-neutral-100 transition-colors flex items-center gap-1.5 active:scale-95">
+            <span class="material-symbols-outlined text-sm">map</span> Track Transit
+          </button>
+        </div>
+      </div>
+
+      <!-- Spend Graph Chart -->
+      <div class="bg-white p-5 rounded-2xl border shadow-sm space-y-4">
+        <h3 class="font-bold text-sm text-primary uppercase tracking-wider">Procurement Spend Trends</h3>
+        <div class="w-full h-36 relative flex items-end">
+          <svg viewBox="0 0 500 120" class="w-full h-full overflow-visible">
+            <path d="M 50,90 Q 150,70 250,55 T 450,30" fill="none" stroke="#5d4037" stroke-width="2.5"></path>
+            <circle cx="50" cy="90" r="4" fill="#5d4037"></circle>
+            <circle cx="180" cy="65" r="4" fill="#5d4037"></circle>
+            <circle cx="310" cy="50" r="4" fill="#5d4037"></circle>
+            <circle cx="450" cy="30" r="4" fill="#5d4037"></circle>
+            
+            <text x="50" y="112" font-size="9" fill="gray" text-anchor="middle">March</text>
+            <text x="180" y="112" font-size="9" fill="gray" text-anchor="middle">April</text>
+            <text x="310" y="112" font-size="9" fill="gray" text-anchor="middle">May</text>
+            <text x="450" y="112" font-size="9" fill="gray" text-anchor="middle">June (Est)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Major Supplier Catalog List -->
+      <div class="space-y-4">
+        <h3 class="font-bold text-sm text-primary uppercase tracking-wider">Major Vendor Contacts</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Supplier Card -->
+          <div class="bg-white p-5 rounded-2xl border shadow-sm space-y-3">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] font-bold px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full">Kibble Specialist</span>
+              <span class="material-symbols-outlined text-emerald-600">verified</span>
+            </div>
+            <h4 class="font-bold text-sm text-primary">Premium Kibble Co.</h4>
+            <div class="text-xs text-secondary space-y-1.5">
+              <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">person</span> Elena Rodriguez</p>
+              <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +1 (555) 012-3456</p>
+            </div>
+          </div>
+
+          <!-- Supplier Card -->
+          <div class="bg-white p-5 rounded-2xl border shadow-sm space-y-3">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] font-bold px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full">Bedding & Comfort</span>
+              <span class="material-symbols-outlined text-secondary">pending</span>
+            </div>
+            <h4 class="font-bold text-sm text-primary">Comfort Bedding Co.</h4>
+            <div class="text-xs text-secondary space-y-1.5">
+              <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">person</span> David Chen</p>
+              <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +1 (555) 234-5678</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-primary-container', 'text-white');
+        btn.classList.add('text-secondary', 'hover:bg-surface-container-low');
+      });
+      
+      const activeBtn = document.getElementById(`tab-${tab}-btn`);
+      activeBtn.classList.add('active', 'bg-primary-container', 'text-white');
+      activeBtn.classList.remove('text-secondary', 'hover:bg-surface-container-low');
+
+      document.getElementById('ledgerTabContent').classList.add('hidden');
+      document.getElementById('chartsTabContent').classList.add('hidden');
+
+      document.getElementById(`${tab}TabContent`).classList.remove('hidden');
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 flex items-center gap-2';
+      toast.innerHTML = `<span class="material-symbols-outlined text-sm">check_circle</span> ${message}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Paw World - Inventory Hub</title>
+  <script src="../js/data.js"></script>
+  <script src="../js/images.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#442a22",
+            "primary-container": "#5d4037",
+            "on-primary-container": "#d4ada1",
+            "secondary": "#655d5a",
+            "secondary-container": "#ece0dc",
+            "background": "#f8f9fa",
+            "surface": "#f8f9fa",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "surface-container-high": "#e7e8e9",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .paw-pattern {
+      background-image: radial-gradient(#442a22 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      opacity: 0.03;
+    }
+    .scanner-viewport {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYysOlUoBnRnXhT1jYPQ5YAvBiEtDZ8oAyTmxMLEkeIEbfS_gO0f4CExJIWrbCnrtzju8aLBj5O-pEO4-WjHu0pT4xJgjdlux6KLfIROJwRQVntf1smzO0JM3F7SwK9WxMujeVozE9sSRaPtrCFWuGAdHBTzw1JLUceujzBnwsCilBwN-k71wnmwDulgpCcjcmekr_XBZu6UL4I7VAgIdIA8irvE7ycvFQZSBKmJsCdoUZlw1aQFvoNxMaxFPf_PoIbuy8WzbQWWs');
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+    }
+    .scan-frame {
+      border: 4px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.4);
+    }
+    .scan-line {
+      height: 2px;
+      background: #e7bdb1;
+      box-shadow: 0 0 15px #e7bdb1;
+      animation: scan 2.5s infinite ease-in-out;
+    }
+    @keyframes scan {
+      0%, 100% { top: 0%; }
+      50% { top: 100%; }
+    }
+    .voice-pulse {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+    .tab-btn.active {
+      background-color: #5d4037;
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+  <!-- Top Header bar -->
+  <header class="bg-surface-container-lowest sticky top-0 z-40 border-b flex justify-between items-center w-full px-6 py-4" style="border-color: #e7e8e9;">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+        <span class="material-symbols-outlined text-white text-2xl">warehouse</span>
+      </div>
+      <div>
+        <h1 class="text-base font-bold text-primary leading-tight">Inventory Hub</h1>
+        <p class="text-xs text-secondary">Manage Stock Levels, Barcodes & Audits</p>
+      </div>
+    </div>
+    
+    <!-- Quick Scan trigger -->
+    <button onclick="switchTab('scan')" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:opacity-80 active:scale-95 transition-transform duration-200">
+      <span class="material-symbols-outlined text-primary">qr_code_scanner</span>
+    </button>
+  </header>
+
+  <!-- Sub-navigation Tabs -->
+  <div class="px-6 py-3 border-b flex gap-2 overflow-x-auto bg-surface-container-lowest" style="border-color: #e7e8e9;">
+    <button id="tab-levels-btn" class="tab-btn active px-4 py-2 text-xs font-bold rounded-full text-secondary bg-surface-container-high" onclick="switchTab('levels')">Stock Levels</button>
+    <button id="tab-scan-btn" class="tab-btn px-4 py-2 text-xs font-bold rounded-full text-secondary hover:bg-surface-container-low" onclick="switchTab('scan')">Barcode Scanner</button>
+    <button id="tab-audits-btn" class="tab-btn px-4 py-2 text-xs font-bold rounded-full text-secondary hover:bg-surface-container-low" onclick="switchTab('audits')">Stock Audits</button>
+    <button id="tab-alerts-btn" class="tab-btn px-4 py-2 text-xs font-bold rounded-full text-secondary hover:bg-surface-container-low" onclick="switchTab('alerts')">Alerts List</button>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto px-6 mt-6">
+
+    <!-- ==================== TAB 1: STOCK LEVELS ==================== -->
+    <div id="levelsTabContent" class="space-y-6">
+      
+      <!-- Key Metrics Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Stock Value card -->
+        <div class="bg-primary-container text-on-primary-container rounded-2xl p-6 relative overflow-hidden shadow-md">
+          <div class="paw-pattern absolute inset-0 pointer-events-none"></div>
+          <div class="z-10 relative">
+            <p class="text-xs opacity-80 mb-1">Total Stock Value</p>
+            <h2 class="text-3xl font-extrabold text-white">₹1,42,580</h2>
+            <div class="flex items-center gap-1.5 mt-3 text-xs">
+              <span class="bg-white/20 px-2 py-0.5 rounded-full font-bold">+12% this month</span>
+              <span class="material-symbols-outlined text-sm">trending_up</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/5 text-9xl">payments</span>
+        </div>
+
+        <!-- Alert Summary card -->
+        <div onclick="switchTab('alerts')" class="bg-error-container text-on-error-container rounded-2xl p-6 relative overflow-hidden shadow-sm cursor-pointer hover:opacity-95 transition-opacity">
+          <div class="z-10 relative">
+            <p class="text-xs mb-1">Low Stock Alerts</p>
+            <h2 class="text-3xl font-extrabold text-error">12 Items</h2>
+            <p class="text-xs text-secondary mt-3">Action required immediately</p>
+          </div>
+          <span class="material-symbols-outlined absolute -bottom-2 -right-2 text-on-error-container/10 text-8xl">warning</span>
+        </div>
+      </div>
+
+      <!-- Live Stock Grid dynamic viewport (Target for shell.js) -->
+      <main class="space-y-4">
+        <!-- shell.js will sync and dynamically write inventory catalog items here -->
+        <div class="text-center py-12 bg-white rounded-2xl border">
+          <span class="material-symbols-outlined text-4xl text-secondary animate-spin">sync</span>
+          <p class="text-xs text-secondary mt-2">Loading live inventory database...</p>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- ==================== TAB 2: BARCODE SCANNER ==================== -->
+    <div id="scanTabContent" class="space-y-6 hidden">
+      
+      <!-- Scan Viewport -->
+      <div class="relative w-full h-[320px] overflow-hidden rounded-2xl scanner-viewport">
+        <!-- Scan box overlap overlay -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="relative w-48 h-48 rounded-xl scan-frame">
+            <div class="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-primary-fixed-dim rounded-tl"></div>
+            <div class="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-primary-fixed-dim rounded-tr"></div>
+            <div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-primary-fixed-dim rounded-bl"></div>
+            <div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-primary-fixed-dim rounded-br"></div>
+            <div class="absolute w-full scan-line top-0 z-10"></div>
+          </div>
+        </div>
+        <!-- Scanning indicator hint -->
+        <div class="absolute top-6 left-0 w-full text-center px-4">
+          <span class="bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-xs font-semibold">
+            Point camera to center the barcode
+          </span>
+        </div>
+      </div>
+
+      <!-- Scanned Item Profile -->
+      <div class="bg-white rounded-2xl p-5 border shadow-sm space-y-4">
+        <div class="flex gap-4">
+          <!-- Product image -->
+          <div class="w-20 h-20 rounded-xl bg-surface-container flex-shrink-0 overflow-hidden border">
+            <img alt="Royal Canin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-t8QVXDiOKCkpfgivsKDtE5iSiRAuolpYCKp04A4F6pxE2CSjt_2KSCTh_lLODPIP2kV1jPyE82TMPbTXkD0nWUMXoGqDmzQp6oxhRyMsRvN6ATTd0z4O6QjQtZpvZ9Ott94QsL2g579RjBWzeAt-wzEPOkleQMvY1qkJGYtp76SJO-sZcmh0sjafF_mG3hNvKQ8pcIK7_ws476ClpzZEuUvWScBRjfMWCFXdIEM4LTx1Tbh2BhAVgvVvZFHF4lLE38C39MWb0qM"/>
+          </div>
+          <div class="flex-grow space-y-1">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[11px] text-secondary font-bold uppercase tracking-wider">Last Scanned Product</p>
+                <h3 class="text-base font-bold text-primary">Royal Canin Maxi 2kg</h3>
+              </div>
+              <span class="bg-secondary-container text-primary px-2.5 py-0.5 rounded-full text-xs font-bold">Dog Food</span>
+            </div>
+            <div class="flex items-center gap-4 pt-2">
+              <div>
+                <p class="text-[10px] text-secondary">Retail Price</p>
+                <p class="font-bold text-primary">₹2,850</p>
+              </div>
+              <div class="h-6 w-px bg-outline-variant"></div>
+              <div>
+                <p class="text-[10px] text-secondary">In Stock</p>
+                <p class="font-bold text-emerald-700">12 Units</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Actions -->
+        <div class="flex gap-2 pt-2 border-t">
+          <button onclick="quickAddStock()" class="flex-1 py-2.5 bg-primary text-white rounded-xl text-xs font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">add_box</span> Add Stock
+          </button>
+          <button onclick="switchTab('audits')" class="flex-1 py-2.5 border rounded-xl text-xs font-bold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">assignment_turned_in</span> Perform Audit
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 3: STOCK AUDITS ==================== -->
+    <div id="auditsTabContent" class="space-y-6 hidden">
+      
+      <!-- Audits Summary info -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border shadow-sm">
+        <div>
+          <h2 class="text-base font-bold text-primary">Live Physical Audit</h2>
+          <p class="text-xs text-secondary">Verify expected counts against actual shelf items</p>
+        </div>
+        <div class="flex gap-4 text-xs font-semibold">
+          <div class="text-center">
+            <span class="block text-secondary">Expected</span>
+            <span class="text-base font-bold text-primary">110 Items</span>
+          </div>
+          <div class="text-center border-l pl-4">
+            <span class="block text-secondary">Discrepancy</span>
+            <span class="text-base font-bold text-red-600">2 Alerts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Items Listing Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Audit 1 -->
+        <div class="bg-white p-5 rounded-2xl border shadow-sm space-y-3 relative">
+          <span class="absolute top-4 right-4 bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-xs">check_circle</span> Match
+          </span>
+          <h3 class="font-bold text-sm text-primary">Orijen Fit & Trim 5.4kg</h3>
+          <p class="text-[10px] text-secondary">SKU: PW-DF-001</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-low p-2.5 rounded-xl">
+              <span class="text-[10px] text-secondary block">System Expected</span>
+              <span class="text-lg font-bold">12</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-secondary block mb-1">Physical Count</span>
+              <input class="w-full bg-white border border-gray-300 rounded-xl py-1.5 px-3 text-center text-sm font-bold focus:ring-primary focus:border-primary" type="number" value="12"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm space-y-3 relative">
+          <span class="absolute top-4 right-4 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-xs">warning</span> Discrepancy
+          </span>
+          <h3 class="font-bold text-sm text-primary">Applaws Wild Caviar Pate (Can)</h3>
+          <p class="text-[10px] text-secondary">SKU: PW-CF-003</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-low p-2.5 rounded-xl">
+              <span class="text-[10px] text-secondary block">System Expected</span>
+              <span class="text-lg font-bold">15</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-secondary block mb-1">Physical Count</span>
+              <input class="w-full bg-white border-2 border-red-500 rounded-xl py-1.5 px-3 text-center text-sm font-bold text-red-600 focus:ring-red-500 focus:border-red-500" type="number" value="12"/>
+            </div>
+          </div>
+          <p class="text-[10px] text-red-600 font-semibold">-3 units missing from system records</p>
+        </div>
+      </div>
+
+      <!-- Audit Finalize Actions -->
+      <div class="flex justify-end gap-2 pt-4">
+        <button onclick="saveAuditProgress()" class="px-6 py-3 border rounded-xl text-xs font-bold hover:bg-surface-container-low transition-colors">
+          Save Progress
+        </button>
+        <button onclick="finalizeAudit()" class="px-6 py-3 bg-primary text-white text-xs font-bold rounded-xl shadow hover:opacity-90 transition-opacity">
+          Finalize Audit & Submit
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 4: ALERTS LIST ==================== -->
+    <div id="alertsTabContent" class="space-y-6 hidden">
+      
+      <div class="bg-white rounded-2xl p-5 border shadow-sm">
+        <h3 class="font-bold text-base mb-4 text-primary">Urgent Stock replenishment list</h3>
+        <div class="space-y-4">
+          <!-- Alert 1 -->
+          <div class="flex items-center justify-between p-4 bg-red-50/50 border border-red-100 rounded-2xl">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-red-600 mt-0.5">warning</span>
+              <div>
+                <h4 class="font-bold text-sm text-primary">Applaws Wild Caviar Pate (Can)</h4>
+                <p class="text-xs text-secondary mt-0.5">Current Stock: 0 cans (Critical alert threshold: 15)</p>
+              </div>
+            </div>
+            <button onclick="reorderItem('Applaws Wild Caviar')" class="px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:opacity-90 transition-opacity">
+              Reorder
+            </button>
+          </div>
+
+          <!-- Alert 2 -->
+          <div class="flex items-center justify-between p-4 bg-amber-50/50 border border-amber-100 rounded-2xl">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-amber-600 mt-0.5">priority_high</span>
+              <div>
+                <h4 class="font-bold text-sm text-primary">Hermes Gold-Studded Leather Collar</h4>
+                <p class="text-xs text-secondary mt-0.5">Current Stock: 2 units (Alert threshold: 3)</p>
+              </div>
+            </div>
+            <button onclick="reorderItem('Hermes Collar')" class="px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:opacity-90 transition-opacity">
+              Reorder
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Tab switching logic
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-primary-container', 'text-white');
+        btn.classList.add('text-secondary', 'hover:bg-surface-container-low');
+      });
+      
+      const activeBtn = document.getElementById(`tab-${tab}-btn`);
+      activeBtn.classList.add('active', 'bg-primary-container', 'text-white');
+      activeBtn.classList.remove('text-secondary', 'hover:bg-surface-container-low');
+
+      document.getElementById('levelsTabContent').classList.add('hidden');
+      document.getElementById('scanTabContent').classList.add('hidden');
+      document.getElementById('auditsTabContent').classList.add('hidden');
+      document.getElementById('alertsTabContent').classList.add('hidden');
+
+      document.getElementById(`${tab}TabContent`).classList.remove('hidden');
+    }
+
+    // Interactions mock toast
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 flex items-center gap-2';
+      toast.innerHTML = `<span class="material-symbols-outlined text-sm">check_circle</span> ${message}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
+    function getSupplierForBrand(brandName, suppliers) {
+      brandName = (brandName || '').toLowerCase();
+      if (brandName.includes('zoetis') || brandName.includes('himalaya')) {
+        return suppliers.find(s => s.name.toLowerCase().includes('himalaya')) || suppliers[1] || suppliers[0];
+      } else if (brandName.includes('drools')) {
+        return suppliers.find(s => s.name.toLowerCase().includes('drools')) || suppliers[2] || suppliers[0];
+      } else {
+        return suppliers.find(s => s.name.toLowerCase().includes('deluxe')) || suppliers[0];
+      }
+    }
+
+    window.renderInventory = function() {
+      const inventory = PawDB.list('inventory');
+      const suppliers = PawDB.list('suppliers');
+      
+      // Update Stock Levels tab view
+      const invList = document.querySelector('main');
+      if (invList) {
+        invList.innerHTML = `
+          <div class="space-y-4">
+            <h2 class="text-lg font-bold text-primary mb-3">Inventory Catalog Monitor</h2>
+            ${inventory.map(i => {
+              let badgeColor = 'bg-emerald-100 text-emerald-700';
+              const isLow = i.stock <= i.minStock || i.status === 'low';
+              const isCritical = i.stock === 0 || i.status === 'critical';
+              if (isLow) badgeColor = 'bg-orange-100 text-orange-700';
+              if (isCritical) badgeColor = 'bg-red-100 text-red-700';
+              
+              const displayStatus = isCritical ? 'CRITICAL' : (isLow ? 'LOW' : 'SUFFICIENT');
+              return `
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-between shadow-sm hover:scale-[1.01] transition-transform duration-200">
+                  <div>
+                    <h4 class="font-bold text-primary text-sm">${i.name}</h4>
+                    <p class="text-xs text-secondary">Brand: ${i.brand} • Category: ${i.category}</p>
+                    <div class="flex gap-2 mt-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${displayStatus}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-primary">In Stock: ${i.stock} (Min: ${i.minStock})</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-sm font-bold text-primary">₹${i.sellPrice}</p>
+                    <p class="text-[10px] text-secondary">Cost: ₹${i.buyPrice}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+      
+      // Update low stock alerts count card
+      const lowStockCount = inventory.filter(i => i.stock <= i.minStock || i.status === 'low' || i.status === 'critical').length;
+      const alertSummaryText = document.querySelector('.bg-error-container h2');
+      if (alertSummaryText) {
+        alertSummaryText.textContent = `${lowStockCount} Items`;
+      }
+
+      // Update Alerts List tab content
+      const alertsContainer = document.querySelector('#alertsTabContent');
+      if (alertsContainer) {
+        const lowStockItems = inventory.filter(i => i.stock <= i.minStock || i.status === 'low' || i.status === 'critical');
+        if (lowStockItems.length === 0) {
+          alertsContainer.innerHTML = `
+            <div class="bg-white rounded-2xl p-6 border shadow-sm text-center">
+              <span class="material-symbols-outlined text-4xl text-emerald-600 mb-2">check_circle</span>
+              <h3 class="font-bold text-base text-primary">All stock levels are sufficient</h3>
+              <p class="text-xs text-secondary mt-1">No pending replenishment requests.</p>
+            </div>
+          `;
+        } else {
+          alertsContainer.innerHTML = `
+            <div class="bg-white rounded-2xl p-5 border shadow-sm">
+              <h3 class="font-bold text-base mb-4 text-primary">Urgent Stock Replenishment List</h3>
+              <div class="space-y-4">
+                ${lowStockItems.map(i => {
+                  const supplier = getSupplierForBrand(i.brand, suppliers);
+                  const message = `Hello ${supplier.name}, we would like to reorder ${i.name} (Brand: ${i.brand}) for Paw World. Current stock is ${i.stock} and our alert threshold is ${i.minStock}. Please confirm availability.`;
+                  const waLink = `https://wa.me/${supplier.phone}?text=${encodeURIComponent(message)}`;
+                  const isCritical = i.stock === 0 || i.status === 'critical';
+                  const alertBg = isCritical ? 'bg-red-50/50 border-red-100' : 'bg-amber-50/50 border-amber-100';
+                  const alertIcon = isCritical ? 'warning' : 'priority_high';
+                  const alertIconColor = isCritical ? 'text-red-600' : 'text-amber-600';
+                  return `
+                    <div class="flex items-center justify-between p-4 ${alertBg} border rounded-2xl">
+                      <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined ${alertIconColor} mt-0.5">${alertIcon}</span>
+                        <div>
+                          <h4 class="font-bold text-sm text-primary">${i.name}</h4>
+                          <p class="text-xs text-secondary mt-0.5">Current Stock: ${i.stock} (Min threshold: ${i.minStock})</p>
+                          <p class="text-[10px] text-primary/70 font-semibold mt-1">Supplier: ${supplier.name} (${supplier.phone})</p>
+                        </div>
+                      </div>
+                      <a href="${waLink}" target="_blank" class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:opacity-90 transition-opacity flex items-center gap-1.5 no-underline">
+                        <span class="material-symbols-outlined text-xs">chat</span> Refill
+                      </a>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function quickAddStock() {
+      const inventory = PawDB.list('inventory');
+      const lowItem = inventory.find(i => i.stock <= i.minStock || i.status === 'low' || i.status === 'critical');
+      if (lowItem) {
+        lowItem.stock += 10;
+        lowItem.status = 'sufficient';
+        PawDB.set('inventory', inventory);
+        showToast(`Added 10 units to ${lowItem.name}!`);
+      } else {
+        // Fallback to first item
+        if (inventory.length > 0) {
+          inventory[0].stock += 10;
+          PawDB.set('inventory', inventory);
+          showToast(`Added 10 units to ${inventory[0].name}!`);
+        } else {
+          showToast('No inventory items found!');
+        }
+      }
+      renderInventory();
+      if (window.parent && typeof window.parent.refreshDbStats === 'function') {
+        window.parent.refreshDbStats();
+      }
+    }
+
+    function saveAuditProgress() {
+      showToast('Audit count progress saved locally.');
+    }
+
+    function finalizeAudit() {
+      showToast('Physical count audited successfully! Ledger synchronized.');
+      switchTab('levels');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderInventory();
+    });
+  </script>
+</body>
+</html>

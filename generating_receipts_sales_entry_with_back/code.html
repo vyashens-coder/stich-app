@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Check-ins: Sales Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#675c5c",
+                        "on-tertiary-fixed-variant": "#334b49",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#827470",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#77574d",
+                        "secondary-fixed": "#efdfdf",
+                        "on-tertiary-fixed": "#061f1e",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#4e4445",
+                        "on-primary-fixed": "#2c160e",
+                        "tertiary": "#1c3433",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#334b49",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "on-surface-variant": "#504441",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#a0bab7",
+                        "tertiary-fixed": "#cde8e5",
+                        "primary-container": "#5d4037",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#b1ccc9",
+                        "on-secondary-fixed": "#221a1a",
+                        "secondary-fixed-dim": "#d2c3c3",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary-container": "#efdfdf",
+                        "inverse-primary": "#e7bdb1",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#442a22",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-container": "#d4ada1",
+                        "on-secondary-container": "#6d6262",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "outline-variant": "#d4c3be",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            /* Subtle Paw Print Texture Pattern using CSS */
+            background-image: radial-gradient(#442a22 0.5px, transparent 0.5px), radial-gradient(#442a22 0.5px, #f8f9fa 0.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-attachment: fixed;
+            opacity: 0.98;
+        }
+        .paw-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: url("https://www.transparenttextures.com/patterns/paws.png");
+            opacity: 0.03;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-fixed-dim selection:text-primary">
+<div class="paw-overlay"></div>
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-on-background shadow-none">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary dark:text-primary-fixed-dim hover:bg-surface-container transition-all active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">Mastering Check-ins</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full">Step 1 of 4</span>
+<button class="text-on-surface-variant dark:text-surface-variant active:scale-95 transition-transform hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-base md:py-md mb-xl">
+<!-- Hero Instruction -->
+<section class="mb-lg">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-xs">Sales Entry</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl">Efficiently manage retail items and hostel services. Ensure every guest receives the best experience by accurately documenting their purchases.</p>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Search & Quick Add (Bento Style) -->
+<div class="md:col-span-4 space-y-gutter">
+<!-- Quick Add Card -->
+<div class="glass-card p-md rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center gap-3 mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Quick Add</h3>
+</div>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-surface-variant border rounded-lg px-4 py-3 pl-11 focus:outline-none focus:border-primary transition-all" placeholder="Search item or scan..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+</div>
+<div class="mt-md space-y-2">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="text-on-surface font-medium">Standard Leash</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="add_circle">add_circle</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="text-on-surface font-medium">Extra Treats Pack</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Pro Tip Card -->
+<div class="bg-primary text-on-primary p-md rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[64px]" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h4 class="font-label-md text-label-md uppercase tracking-widest text-primary-fixed">Pro Tip</h4>
+</div>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+                        Always verify current inventory levels in the warehouse system before finalizing high-value hostel services or bulk retail sales. This avoids overbooking service capacity.
+                    </p>
+</div>
+<!-- Visual Asset -->
+<div class="rounded-xl overflow-hidden aspect-video relative group">
+<img alt="Pet boutique interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious pet boutique interior with clean white shelves, modern lighting, and curated pet products. The aesthetic is Cloud White and minimalist, featuring soft organic wooden textures and high-end retail displays. Professional studio lighting creates a calm, high-end corporate atmosphere with warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGHjhbrY--ZWn6kR2Ufag9EWmC_xbi-2M7x5UI7uILIdgx1np5-GqVwgsir-jtoitygBxLGTtar03py-Flc6Hae4n9QLCcO0G7mHWI9HvAvGvQMCcU_FlujhuHItxx5ZdBrowkiaZ0KJpQOJRhbMQZE6pBelHmdTNcG3WKE0Ro2uDb3JsmDJeVnbn87n2zl-xPvWHOTCsvg0YGMk_E5GrJ95P_a4lE0HzU4AJN7TV5IZOPSq4QGjstuYRPuZEbJnLZCPlRrL_5Rk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-md">
+<span class="text-white font-label-md text-label-md">Pet Hostel Retail Zone</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Scannable Item List (Main Content) -->
+<div class="md:col-span-8">
+<div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(93,64,55,0.06)] overflow-hidden">
+<div class="p-md border-b border-surface-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-primary">Service &amp; Retail Log</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                                Filter
+                            </button>
+</div>
+</div>
+<div class="divide-y divide-surface-cool-grey">
+<!-- Item 1 -->
+<div class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container flex items-center justify-center text-primary overflow-hidden">
+<img alt="Dog leash" class="w-full h-full object-cover" data-alt="Close up of a premium handcrafted leather dog leash resting on a clean white surface. Soft ambient lighting creates subtle shadows. The aesthetic is professional and tactile, highlighting the quality of the material and the corporate retail vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw9nP4kFfTldnmBFZE2SknLKhm5K6zCZvfi73q2JWQuiu8o10RlDvndc9vETMmtQwj57stGeqX1H-fesQn8OGqF4ZU8V-gcnlL5YRZzKIVbcSuAmeTFirJfFfT6MId7Y3lYwCxBwZRNPOwVynsu5M8IvtwT9NNAc4vA0vGeVvHyC2VqOuycvURc9Pnt9dMBo6GL4GmgeXtyT2KyEgwGFiXPUxs-x0V0QGguDgApVdy-ItSEoT5feP4NSTDIkugiwXyDotkjg3p5zw"/>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary">Luxury Leather Collar</h4>
+<p class="text-on-surface-variant text-caption">SKU: RETAIL-042 • Size: Medium</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold">12 IN STOCK</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-primary">$45.00</p>
+<p class="text-caption text-outline">Unit Price</p>
+</div>
+<div class="flex items-center border border-surface-variant rounded-full p-1 bg-surface-bright">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="px-4 font-bold text-primary">1</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="bedroom_child">bedroom_child</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary">Hostel Suite Upgrade</h4>
+<p class="text-on-surface-variant text-caption">SERVICE-102 • Nightly Service</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold">LIMITED CAPACITY</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-primary">$120.00</p>
+<p class="text-caption text-outline">Per Night</p>
+</div>
+<div class="flex items-center border border-surface-variant rounded-full p-1 bg-surface-bright">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="px-4 font-bold text-primary">2</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container flex items-center justify-center text-primary overflow-hidden">
+<img alt="Dog treats" class="w-full h-full object-cover" data-alt="Artisanal organic dog treats arranged beautifully in a glass jar. The lighting is soft and natural, emphasizing the professional and organic quality. The background is a clean Cloud White, maintaining the modern corporate brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf0xpFj2kc4EJWMhVadNATIpeMqMwy6fCXxjAhaU6P1oCdMrdkIO1tgzUogFqADkmZ1PRG0wy70mccGfChTWficwJKgHB6cCkx29U7N__-GPPgeB7FIishxrS9K8_mAvb_H3jND-qWWH8-J-dM8CspeA4JCkCuJCJJ8ypiX4-qLlNm__nxVUsowIwkpcEgoy63ir-6_UducYxl2TcUHglTi3ZGUL6rpvOLBVzWJtw7n0f182lFbBxRG9FdlcKXeY_v9BvubTsbxd0"/>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary">Organic Wellness Treats</h4>
+<p class="text-on-surface-variant text-caption">RETAIL-088 • 250g Jar</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold">45 IN STOCK</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-primary">$18.50</p>
+<p class="text-caption text-outline">Unit Price</p>
+</div>
+<div class="flex items-center border border-surface-variant rounded-full p-1 bg-surface-bright">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="px-4 font-bold text-primary">1</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-outline">TOTAL ESTIMATE</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">$303.50</span>
+</div>
+<button class="w-full md:w-auto px-xl py-md bg-primary text-on-primary rounded-lg font-headline-sm text-headline-sm shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_31}}'">
+                            Next Step
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-xl px-2 pb-safe bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(93,64,55,0.06)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="front_hand">front_hand</span>
+<span class="font-label-md text-label-md">Greeting</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="document_scanner">document_scanner</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bedroom_child">bedroom_child</span>
+<span class="font-label-md text-label-md">Room</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md">Review</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for quantity buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const icon = button.querySelector('.material-symbols-outlined');
+                if (icon && (icon.innerText === 'add' || icon.innerText === 'remove')) {
+                    const span = button.parentElement.querySelector('span:not(.material-symbols-outlined)');
+                    let val = parseInt(span.innerText);
+                    if (icon.innerText === 'add') val++;
+                    if (icon.innerText === 'remove' && val > 0) val--;
+                    span.innerText = val;
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paw World | Communication Hub</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Quicksand:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;family=Quicksand:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#802b0d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "outline-variant": "#d4c3be",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-primary-container": "#d4ada1",
+                        "primary": "#442a22",
+                        "inverse-primary": "#e7bdb1",
+                        "on-background": "#1c1c13",
+                        "inverse-surface": "#323126",
+                        "inverse-on-surface": "#f5f1e1",
+                        "background": "#f8f9fa",
+                        "secondary-container": "#ece0dc",
+                        "secondary-fixed-dim": "#cfc4c0",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ece0dc",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "on-secondary-container": "#6b6360",
+                        "tertiary-fixed": "#ffdbd0",
+                        "outline": "#827470",
+                        "on-secondary-fixed": "#201a18",
+                        "surface-container-low": "#f3f4f5",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-container": "#ff9c7e",
+                        "surface-dim": "#d9dadb",
+                        "surface-tint": "#77574d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "secondary": "#655d5a",
+                        "primary-container": "#5d4037",
+                        "on-surface": "#1c1c13",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#4c4542",
+                        "tertiary": "#5f1700",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#504441",
+                        "on-primary-fixed": "#2c160e",
+                        "on-tertiary-fixed-variant": "#7f2a0d",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "card-padding": "24px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-pet": ["Quicksand"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Quicksand"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-pet": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 15c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm10 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-5 5c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3zm-7 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm14 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z' fill='%23442a22' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .mic-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(68, 42, 34, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(68, 42, 34, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(68, 42, 34, 0); }
+        }
+        .scalloped-edge {
+            clip-path: polygon(0% 0%, 5% 2%, 10% 0%, 15% 2%, 20% 0%, 25% 2%, 30% 0%, 35% 2%, 40% 0%, 45% 2%, 50% 0%, 55% 2%, 60% 0%, 65% 2%, 70% 0%, 75% 2%, 80% 0%, 85% 2%, 90% 0%, 95% 2%, 100% 0%, 100% 100%, 95% 98%, 90% 100%, 85% 98%, 80% 100%, 75% 98%, 70% 100%, 65% 98%, 60% 100%, 55% 98%, 50% 100%, 45% 98%, 40% 100%, 35% 98%, 30% 100%, 25% 98%, 20% 100%, 15% 98%, 10% 100%, 5% 98%, 0% 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm h-16">
+<div class="flex items-center justify-between px-container-margin h-full w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A warm and friendly headshot of a female pet shop owner with a gentle smile, set against a blurred background of a cozy, sun-filled pet boutique. The lighting is soft and natural, emphasizing a professional yet approachable personality. The overall aesthetic is clean and high-end, matching a luxury pet-care brand's visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURL59Uo4jd17hNWi6RuDupRR4akrGSBFD6vO8hVVFMU9em74P8MWnxYm1TqlHkGOo2jIJVSN7KiBEQrq1FFbF_v7vQ74FnDcp6OrCY3Pc9xRl8XYLty8pAZdv_LPvWpTb80fKySvZkoSo6KXY-7LISzEeNeO3Yf8lK3kHxwB9OMR7skThy_6iB0jrl0SWikYyH3zz-GsHoyFmVf2nPkaAf0LoDUimDBFLY-OZro0JKJjzwz7iFxFpN-VZx-NJ2Nz66F-egOoGtyg"/>
+</div>
+<h1 class="font-display-pet text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">Paw World</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200" style="font-variation-settings: 'FILL' 0;">notifications</button>
+<div class="relative group">
+<button class="p-2 bg-primary text-on-primary rounded-full mic-pulse active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined block" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-section-gap flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-2">Message Center</h2>
+<p class="text-on-surface-variant font-label-sm">Manage all pet owner conversations in one unified place.</p>
+</div>
+<!-- Quick Broadcast Button -->
+<button class="flex items-center gap-2 bg-tertiary text-on-tertiary px-6 py-3 rounded-full font-label-sm shadow-lg hover:opacity-90 active:scale-95 transition-all" onclick="toggleBroadcastModal()">
+<span class="material-symbols-outlined">campaign</span>
+                Quick Broadcast
+            </button>
+</section>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Sidebar: Navigation & Filters (3 columns) -->
+<aside class="lg:col-span-3 space-y-6">
+<div class="bg-surface-container-low rounded-lg p-card-padding border border-outline-variant/30">
+<h3 class="font-label-sm text-primary uppercase tracking-widest mb-4">Channels</h3>
+<nav class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-primary text-on-primary shadow-sm transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">all_inbox</span>
+<span class="font-label-sm">Unified Inbox</span>
+</div>
+<span class="bg-on-primary text-primary px-2 py-0.5 rounded-full text-xs font-bold">12</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-sm">WhatsApp</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">sms</span>
+<span class="font-label-sm">SMS Updates</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-sm">Staff Notes</span>
+</button>
+</nav>
+</div>
+<!-- Recent Broadcast Stats -->
+<div class="bg-surface-container rounded-lg p-card-padding border border-outline-variant/20 paw-pattern relative overflow-hidden">
+<h3 class="font-label-sm text-primary mb-4">Active Pet Status</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Vaccinated</span>
+<span class="text-xs font-bold text-primary">88%</span>
+</div>
+<div class="h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full flex justify-end items-center" style="width: 88%">
+<span class="material-symbols-outlined text-[10px] text-on-primary mr-0.5">pets</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content: Message Feed (9 columns) -->
+<div class="lg:col-span-9 space-y-4">
+<!-- Search Bar -->
+<div class="flex items-center gap-4 mb-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary/20 font-body-md text-on-surface" placeholder="Search by pet name or owner..." type="text"/>
+</div>
+<button class="p-3 bg-surface-container-high rounded-full text-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Inbox List (Bento-ish Layout) -->
+<div class="space-y-4">
+<!-- Message 1: WhatsApp -->
+<div class="bg-surface-container-lowest p-card-padding rounded-lg shadow-sm border border-outline-variant/10 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">chat</span>
+</div>
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined text-3xl">pets</span>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-5 h-5 rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-2 z-10">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-lg-mobile text-primary">Luna's Owner <span class="text-sm font-normal text-on-surface-variant">(WhatsApp)</span></h4>
+<span class="text-xs text-outline font-label-sm">2m ago</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 max-w-2xl">Hi there! Just checking in on Luna's grooming appointment. Is she ready to be picked up yet? 🐾</p>
+<!-- AI Suggested Responses -->
+<div class="pt-4 flex flex-wrap gap-2">
+<span class="text-[10px] text-tertiary-fixed-dim uppercase tracking-tighter block mb-2 w-full font-bold">Paw AI Suggested:</span>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all active:scale-95 border border-primary/5">Yes, Luna is ready!</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all active:scale-95 border border-primary/5">15 more minutes</button>
+<button class="flex items-center gap-1 bg-surface text-primary px-4 py-2 rounded-full text-xs font-bold border border-primary/20 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-sm">edit</span> Custom Reply
+                                </button>
+</div>
+</div>
+</div>
+<!-- Message 2: SMS -->
+<div class="bg-surface-container-lowest p-card-padding rounded-lg shadow-sm border border-outline-variant/10 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow group">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">sms</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-lg-mobile text-primary">Cooper's Mom <span class="text-sm font-normal text-on-surface-variant">(SMS)</span></h4>
+<span class="text-xs text-outline font-label-sm">45m ago</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 max-w-2xl">Can you confirm if Cooper's favorite brand of kibble arrived in stock? We're running low!</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold rounded-full">
+<span class="material-symbols-outlined text-xs mr-1">inventory_2</span> High Priority
+                                </span>
+</div>
+</div>
+</div>
+<!-- Message 3: Staff Note -->
+<div class="bg-surface-container-low p-card-padding rounded-lg border-2 border-dashed border-outline-variant/50 flex flex-col md:flex-row gap-6 group">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">badge</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-lg-mobile text-primary">Staff Note: Bella <span class="text-sm font-normal text-on-surface-variant">(Internal)</span></h4>
+<span class="text-xs text-outline font-label-sm">1h ago</span>
+</div>
+<p class="italic text-on-surface-variant line-clamp-2 max-w-2xl">"Bella seems a bit shy today. Added a few extra treats to her bowl during playtime. Monitor her water intake." - Gulshan</p>
+</div>
+</div>
+<!-- Message 4: Receipt Confirmation -->
+<div class="bg-white p-card-padding rounded-lg shadow-sm scalloped-edge border border-outline-variant/10 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">receipt_long</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-lg-mobile text-primary">Payment Confirmed <span class="text-sm font-normal text-on-surface-variant">(System)</span></h4>
+<span class="text-xs text-outline font-label-sm">3h ago</span>
+</div>
+<div class="flex items-center gap-4 py-2 border-y border-dashed border-outline-variant/30 my-2">
+<div class="text-xs font-bold text-primary">ORDER #9921</div>
+<div class="flex items-center text-[10px] text-primary">
+<span class="material-symbols-outlined text-[10px]">pets</span>
+<span class="material-symbols-outlined text-[10px]">pets</span>
+<span class="material-symbols-outlined text-[10px]">pets</span>
+</div>
+<div class="text-xs font-bold text-primary ml-auto">$124.50</div>
+</div>
+<p class="text-[11px] text-outline">Automated receipt sent to Duke's family via Email and SMS.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] z-50 rounded-t-lg">
+<div class="flex justify-around items-center px-4 py-3 pb-safe max-w-7xl mx-auto">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-full transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm mt-1">Sales</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-full transition-all">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-sm text-label-sm mt-1">Hostel</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-full transition-all">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-full transition-all">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm mt-1">More</span>
+</button>
+</div>
+</nav>
+<!-- Quick Broadcast Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[100] hidden bg-primary/20 backdrop-blur-sm flex items-center justify-center p-container-margin" id="broadcastModal">
+<div class="bg-surface rounded-lg w-full max-w-lg shadow-xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-card-padding border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-headline-lg-mobile text-primary">Quick Broadcast</h3>
+<button class="material-symbols-outlined text-outline hover:text-primary" onclick="toggleBroadcastModal()">close</button>
+</div>
+<div class="p-card-padding space-y-6">
+<div class="space-y-2">
+<label class="font-label-sm text-primary">Target Audience</label>
+<div class="flex gap-2">
+<span class="px-4 py-2 bg-secondary-container text-primary rounded-full text-xs font-bold border border-primary/10">All Customers</span>
+<span class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-bold border border-transparent">Grooming Only</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-primary">Message</label>
+<textarea class="w-full h-32 bg-surface-container-low border-none rounded-lg p-4 font-body-md text-on-surface focus:ring-2 focus:ring-primary/20" placeholder="Write your shop-wide update here..."></textarea>
+</div>
+<div class="bg-primary-container/30 p-4 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-xs text-on-primary-fixed-variant leading-relaxed">Broadcasts are sent via SMS and WhatsApp Business API. Standard carrier rates apply.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold flex items-center justify-center gap-2 shadow-lg hover:opacity-90 active:scale-95 transition-all">
+                    Send Broadcast <span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleBroadcastModal() {
+            const modal = document.getElementById('broadcastModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Voice pulse animation logic (simulated)
+        const micBtn = document.querySelector('.mic-pulse');
+        micBtn.addEventListener('click', () => {
+            micBtn.classList.add('scale-110');
+            setTimeout(() => {
+                micBtn.classList.remove('scale-110');
+            }, 500);
+        });
+    </script>
+</body></html>

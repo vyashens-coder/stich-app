@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Check-in Confirmation | Paw AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#edeeef",
+                      "on-tertiary-container": "#a0bab7",
+                      "surface-container-highest": "#e1e3e4",
+                      "primary-fixed": "#ffdbd0",
+                      "surface-dim": "#d9dadb",
+                      "outline": "#827470",
+                      "inverse-surface": "#2e3132",
+                      "surface-tint": "#77574d",
+                      "on-secondary-fixed-variant": "#4e4445",
+                      "primary-fixed-dim": "#e7bdb1",
+                      "on-primary-fixed-variant": "#5d4037",
+                      "surface": "#f8f9fa",
+                      "background": "#f8f9fa",
+                      "tertiary": "#1c3433",
+                      "inverse-primary": "#e7bdb1",
+                      "surface-container-low": "#f3f4f5",
+                      "on-tertiary-fixed": "#061f1e",
+                      "on-secondary-container": "#6d6262",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#334b49",
+                      "tertiary-fixed": "#cde8e5",
+                      "surface-bright": "#f8f9fa",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-surface": "#191c1d",
+                      "surface-container-high": "#e7e8e9",
+                      "on-primary-container": "#d4ada1",
+                      "outline-variant": "#d4c3be",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1d",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#334b49",
+                      "on-secondary-fixed": "#221a1a",
+                      "secondary-fixed-dim": "#d2c3c3",
+                      "secondary": "#675c5c",
+                      "tertiary-fixed-dim": "#b1ccc9",
+                      "surface-variant": "#e1e3e4",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#504441",
+                      "on-primary-fixed": "#2c160e",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#5d4037",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#efdfdf",
+                      "primary": "#442a22",
+                      "secondary-fixed": "#efdfdf"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "caption": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-soft {
+            box-shadow: 0px 4px 20px rgba(93, 64, 55, 0.06);
+        }
+        body {
+            background-color: #f8f9fa; /* Cloud White foundation */
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-[0_20px_40px_rgba(119,87,77,0.05)]">
+<div class="flex justify-between items-center w-full px-4 md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Paw AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-primary-container/10">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a cheerful man with a warm smile, representing a premium pet service provider. He is dressed in a clean, casual outfit against a soft-focus studio background. The lighting is high-key and natural, emphasizing a bright, trustworthy, and modern corporate aesthetic with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIwPSYt1JZw7WoVxQozLK7eEjx4dgZE1Ykn8J-iGt2OII4rUi4QsIf80WFwaYBe4np4j-EYbyNSISD2PWGX1fRjOpMdxeCwLf1lloXqJS7vsmegVawMARvX67zptE-midXi5aOEhlCSrWnTt-nDhnzUHVdcFR6CnMZq0zNJz1z0jwWmcIn37xGXpvDzyXqRyIh6xI1TInBDv2bbeRK-2xK_7xZP5iGcjUsHliNp80v7NR46LXt15U9-nlqeUGJhfq__fX1Rkoup8k"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="notifications">notifications</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 md:px-margin-desktop max-w-4xl mx-auto">
+<!-- Progress Indicator -->
+<div class="mb-8 flex items-center justify-center gap-2">
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-4 rounded-full bg-outline-variant"></div>
+</div>
+<div class="text-center mb-10">
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Final Assignment</h2>
+<p class="text-on-surface-variant font-body-md">Review and confirm Bruno's room assignment for check-in.</p>
+</div>
+<!-- Check-in Confirmation Card Cluster -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left: Pet & Room Details (Bento-style Card) -->
+<div class="md:col-span-7 space-y-6">
+<!-- Pet Identity Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-soft flex items-center gap-6 border-l-4 border-primary">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution photo of a friendly, small French Bulldog named Bruno. The pet is sitting comfortably in a well-lit, minimalist modern apartment with clean white walls and warm wooden floors. The photography style is editorial, with a shallow depth of field and soft, golden hour lighting creating a warm and welcoming atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMAFe9nzIkbCXHNZXwej8YpA5Cs07ZPfefWPBqGZnm6Hup0uSg4_d2qnyCkHkiptVTW798Us6J64LopYO2QyX70tCRXuDF6bPS_cq-D2UamSUH92O2jSoTrqbVCXGAScZ_tsbS91t_XGeWScYaXbrmQZqs_msPFcYD7HU6Dppt9kD5-wf1IffvvqG4-6Po_j9fBHPHTIxAXkbslYbJiSHUoaBs_V7FNJle2uyH0Zn9TpO4RzzWSYyxj3bG7jUIGYkll_Tsb1uH-qg"/>
+</div>
+<div>
+<span class="inline-block px-3 py-1 bg-secondary-container text-primary text-label-md font-label-md rounded-full mb-2">Guest: Bruno</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Standard Suite #402</h3>
+<p class="text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            Oct 24 - Oct 28 (4 Nights)
+                        </p>
+</div>
+</div>
+<!-- Room Category Detail -->
+<div class="bg-surface-container p-6 rounded-xl space-y-4">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Assigned Category</h4>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="pets">pets</span>
+</div>
+<div>
+<p class="font-body-lg text-primary font-bold">Premium Canine Wing</p>
+<p class="text-caption text-on-surface-variant">Includes climate control, memory foam bedding, and twice-daily personal playtime sessions in the garden.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Action & Toggles -->
+<div class="md:col-span-5 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-soft border border-outline-variant/30">
+<h4 class="font-headline-sm text-primary mb-6">Check-in Preferences</h4>
+<!-- Special Care Toggle -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg mb-4 hover:bg-surface-container-high transition-colors cursor-pointer group" onclick="toggleSpecialCare()">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<span class="font-body-md font-semibold text-primary">Special Care Required</span>
+</div>
+<!-- Toggle Switch -->
+<div class="w-12 h-6 bg-outline-variant rounded-full relative transition-colors duration-300" id="care-toggle">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all duration-300" id="care-knob"></div>
+</div>
+</div>
+<!-- Care Note (Hidden by default) -->
+<div class="hidden animate-in fade-in slide-in-from-top-4 duration-300 mb-4" id="care-note">
+<label class="block text-caption font-bold text-on-surface-variant mb-2">CARE INSTRUCTIONS</label>
+<textarea class="w-full bg-surface border-outline-variant rounded-lg p-3 text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none h-24" placeholder="e.g. Daily medication at 8 AM, gluten-free diet..."></textarea>
+</div>
+<!-- Summary -->
+<div class="space-y-3 py-4 border-t border-surface-container-highest">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Base Rate</span>
+<span class="font-semibold">$240.00</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Service Fee</span>
+<span class="font-semibold">$12.50</span>
+</div>
+<div class="flex justify-between text-headline-sm border-t border-surface-container-highest pt-3 mt-2">
+<span class="text-primary font-bold">Total</span>
+<span class="text-primary font-bold">$252.50</span>
+</div>
+</div>
+<!-- Confirm Button -->
+<button class="w-full mt-4 py-4 bg-primary text-white font-bold rounded-lg shadow-soft hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
+                        Confirm Check-in
+                    </button>
+<p class="text-center text-caption text-on-surface-variant mt-4 px-4">
+                        By confirming, you agree to the pet boarding service terms and conditions.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Room Features Grid -->
+<section class="mt-12">
+<h4 class="font-headline-sm text-primary mb-6">Suite Features</h4>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 bg-secondary-container/50 rounded-xl flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="ac_unit">ac_unit</span>
+<p class="text-caption font-bold text-primary uppercase">Climate Control</p>
+</div>
+<div class="p-4 bg-secondary-container/50 rounded-xl flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="videocam">videocam</span>
+<p class="text-caption font-bold text-primary uppercase">24/7 Cam Access</p>
+</div>
+<div class="p-4 bg-secondary-container/50 rounded-xl flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="water_drop">water_drop</span>
+<p class="text-caption font-bold text-primary uppercase">Fresh Filtration</p>
+</div>
+<div class="p-4 bg-secondary-container/50 rounded-xl flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bed">bed</span>
+<p class="text-caption font-bold text-primary uppercase">Orthopedic Bed</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Interactive script -->
+<script>
+        let isSpecialCareActive = false;
+
+        function toggleSpecialCare() {
+            isSpecialCareActive = !isSpecialCareActive;
+            const toggleBg = document.getElementById('care-toggle');
+            const toggleKnob = document.getElementById('care-knob');
+            const noteArea = document.getElementById('care-note');
+
+            if (isSpecialCareActive) {
+                toggleBg.classList.remove('bg-outline-variant');
+                toggleBg.classList.add('bg-primary');
+                toggleKnob.classList.add('translate-x-6');
+                noteArea.classList.remove('hidden');
+            } else {
+                toggleBg.classList.add('bg-outline-variant');
+                toggleBg.classList.remove('bg-primary');
+                toggleKnob.classList.remove('translate-x-6');
+                noteArea.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

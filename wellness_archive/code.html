@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luna's Wellness Archive</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#5D4037",
+            "background-light": "#f8f9fa",
+            "background-dark": "#2C160E",
+            // Custom mapped colors based on PRD
+            "forest": "#191C1D",
+            "dusty-sage": "#504441",
+            "soft-sage": "#8D6E63",
+            "border-color": "#E6E4E0",
+          },
+          fontFamily: {
+            "display": ["Newsreader", "serif"],
+            "sans": ["Karla", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem", 
+            "lg": "1rem", 
+            "xl": "1.5rem", 
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: theme('colors.background-light');
+      color: theme('colors.forest');
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    /* Animation for sequential fade-in */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .timeline-item {
+      opacity: 0;
+      animation: fadeSlideIn 0.6s ease-out forwards;
+    }
+    
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    
+    /* Hide scrollbar for clean look */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Smooth expand transition */
+    .expandable-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    
+    .expandable-content.expanded {
+      grid-template-rows: 1fr;
+    }
+    
+    .expandable-inner {
+      overflow: hidden;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen font-sans bg-background-light selection:bg-soft-sage selection:text-forest">
+<!-- Minimal Header (Back-to-Main Exception for Focused View) -->
+<header class="sticky top-0 z-10 flex items-center justify-between px-6 py-5 bg-background-light/90 backdrop-blur-md border-b border-border-color/50">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 transition-colors group" onclick="window.history.back()">
+<span class="material-symbols-outlined text-forest group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-display text-2xl font-medium tracking-tight text-forest">Luna's Archive</h1>
+<span class="font-sans text-xs font-medium uppercase tracking-[0.05em] text-dusty-sage mt-0.5">October 12, 2023</span>
+</div>
+<div class="size-10"></div> <!-- Spacer for centering -->
+</header>
+<main class="px-6 py-10 max-w-lg mx-auto">
+<!-- Timeline Container -->
+<div class="relative">
+<!-- Continuous Timeline Line -->
+<div class="absolute left-[5px] top-2 bottom-0 w-[2px] bg-border-color rounded-full"></div>
+<div class="flex flex-col space-y-8 relative z-10">
+<!-- Timeline Item 1 (Expanded) -->
+<div class="timeline-item flex group cursor-pointer" onclick="toggleExpand(this)">
+<!-- Node -->
+<div class="relative shrink-0 w-3 h-3 rounded-full bg-primary mt-1.5 ml-[0.5px] shadow-[0_0_0_4px_theme('colors.background-light')] group-hover:scale-110 transition-transform"></div>
+<!-- Content -->
+<div class="ml-6 flex-1">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-display text-xl font-medium text-forest tracking-tight">Morning Nutrition</h3>
+<span class="font-sans text-xs font-medium uppercase tracking-[0.05em] text-dusty-sage">08:30 AM</span>
+</div>
+<p class="font-display italic text-lg text-dusty-sage leading-relaxed">
+              Ate full portion; mood appears calm and relaxed.
+            </p>
+<!-- Expanded Area -->
+<div class="expandable-content expanded mt-4">
+<div class="expandable-inner">
+<div class="bg-white p-4 rounded-lg border border-border-color shadow-sm">
+<p class="font-sans text-sm text-forest leading-[1.6] mb-3">
+                    Luna finished her entire bowl of kibble mixed with wet food. She rested quietly in her bed immediately after. No signs of anxiety observed during the morning routine.
+                  </p>
+<div class="relative w-full h-40 rounded-lg overflow-hidden bg-soft-sage/20">
+<img alt="A serene photo of a Beagle dog resting peacefully on a soft, natural linen bed. The room is softly lit with warm, natural morning sunlight casting gentle shadows. The aesthetic is clean, minimalist, and editorial, with a color palette of warm whites, soft sages, and terracotta accents. The mood is completely calm and stress-free." class="object-cover w-full h-full" data-alt="A serene photo of a Beagle dog resting peacefully on a soft, natural linen bed. The room is softly lit with warm, natural morning sunlight casting gentle shadows. The aesthetic is clean, minimalist, and editorial, with a color palette of warm whites, soft sages, and terracotta accents. The mood is completely calm and stress-free." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYQ_kbzQ7U_4m6nZXWsNRdho82wKwXvOgyQk5GOXDvlIpH8nki3oUZ5or7By9xrlkqs89aVoH3AEvIDkv6FzJppgD4h2ebyk_FmUgjfxJQorUeiPhWgtdk7ZfOIYbCFNOX45yhtJF7n0kq68AqjhAdRrVz4t6NDqpE8JojnoHapnamuSr6daZWISmzsMyIN-td1pfIih2RoYVN76njwTCm3w2IBgzkM7K138JP2PWdqV_W1GxAfHlenGHV8LUykpNbMr9RP6O-66M"/>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-soft-sage/20 text-forest font-sans text-xs font-medium uppercase tracking-[0.05em]">
+<span class="material-symbols-outlined text-[14px] mr-1">restaurant</span> Ate Full
+                    </span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-soft-sage/20 text-forest font-sans text-xs font-medium uppercase tracking-[0.05em]">
+<span class="material-symbols-outlined text-[14px] mr-1">mood</span> Calm
+                    </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="timeline-item flex group cursor-pointer" onclick="toggleExpand(this)">
+<div class="relative shrink-0 w-3 h-3 rounded-full bg-border-color mt-1.5 ml-[0.5px] shadow-[0_0_0_4px_theme('colors.background-light')] group-hover:bg-primary transition-colors"></div>
+<div class="ml-6 flex-1">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-display text-xl font-medium text-forest tracking-tight">Midday Check-in</h3>
+<span class="font-sans text-xs font-medium uppercase tracking-[0.05em] text-dusty-sage">12:00 PM</span>
+</div>
+<p class="font-display italic text-lg text-dusty-sage leading-relaxed">
+              Resting quietly in the sunroom.
+            </p>
+<div class="expandable-content mt-0">
+<div class="expandable-inner">
+<div class="bg-white p-4 rounded-lg border border-border-color shadow-sm mt-4">
+<p class="font-sans text-sm text-forest leading-[1.6]">
+                    Found Luna napping in the sunbeam by the east window. She acknowledged me with a tail wag but didn't want to get up. Offered water, which she drank.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="timeline-item flex group cursor-pointer" onclick="toggleExpand(this)">
+<div class="relative shrink-0 w-3 h-3 rounded-full bg-border-color mt-1.5 ml-[0.5px] shadow-[0_0_0_4px_theme('colors.background-light')] group-hover:bg-primary transition-colors"></div>
+<div class="ml-6 flex-1">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-display text-xl font-medium text-forest tracking-tight">Afternoon Stroll</h3>
+<span class="font-sans text-xs font-medium uppercase tracking-[0.05em] text-dusty-sage">02:15 PM</span>
+</div>
+<p class="font-display italic text-lg text-dusty-sage leading-relaxed">
+              Energetic walk around the gardens.
+            </p>
+<div class="expandable-content mt-0">
+<div class="expandable-inner">
+<div class="bg-white p-4 rounded-lg border border-border-color shadow-sm mt-4">
+<p class="font-sans text-sm text-forest leading-[1.6]">
+                    Very enthusiastic during the 20-minute walk in the sensory garden. Stopped frequently to sniff the lavender bushes. Eliminated normally.
+                  </p>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-soft-sage/20 text-forest font-sans text-xs font-medium uppercase tracking-[0.05em]">
+<span class="material-symbols-outlined text-[14px] mr-1">pets</span> Walked
+                    </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4 (Future/Pending indicated by hollow circle) -->
+<div class="timeline-item flex group opacity-60">
+<div class="relative shrink-0 w-3 h-3 rounded-full border-2 border-border-color bg-background-light mt-1.5 ml-[0.5px] shadow-[0_0_0_4px_theme('colors.background-light')]"></div>
+<div class="ml-6 flex-1">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-display text-xl font-medium text-forest tracking-tight">Evening Rest</h3>
+<span class="font-sans text-xs font-medium uppercase tracking-[0.05em] text-dusty-sage">08:00 PM</span>
+</div>
+<p class="font-display italic text-lg text-dusty-sage leading-relaxed">
+              Pending...
+            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    function toggleExpand(element) {
+      // Find the expandable content within the clicked item
+      const content = element.querySelector('.expandable-content');
+      if (!content) return;
+
+      // Check if it's already expanded
+      const isExpanded = content.classList.contains('expanded');
+
+      // Optional: Close all others (accordion style)
+      // document.querySelectorAll('.expandable-content.expanded').forEach(el => {
+      //   if (el !== content) el.classList.remove('expanded');
+      // });
+      
+      // Toggle current
+      if (isExpanded) {
+        content.classList.remove('expanded');
+        // Revert node color if it was primary and not the first one (just for demo polish)
+        const node = element.querySelector('.rounded-full');
+        if(!element.isSameNode(document.querySelector('.timeline-item'))) {
+            node.classList.remove('bg-primary');
+            node.classList.add('bg-border-color');
+        }
+      } else {
+        content.classList.add('expanded');
+        // Set node color to primary
+        const node = element.querySelector('.rounded-full');
+        node.classList.remove('bg-border-color');
+        node.classList.add('bg-primary');
+      }
+    }
+  </script>
+</body></html>
